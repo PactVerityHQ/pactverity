@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { TokenReadiness } from "../../components/token-readiness";
 
 export const metadata: Metadata = {
   title: "How to buy",
-  description: "The future safe purchase process for the proposed PactLayer token on Solana.",
+  description: "The future purchase-safety process for the proposed PactLayer token on Solana.",
+  openGraph: { title: "PactLayer purchase status — unavailable", description: "Learn the future verification steps. No PactLayer token, mint or sale exists today." },
+  twitter: { card: "summary", title: "PactLayer purchase status — unavailable", description: "Education is live. Trading is not." },
 };
 
 const steps = [
@@ -20,15 +22,15 @@ export default function BuyPage() {
   return (
     <PageFrame>
       <PageHero index="03" label="How to buy" title="Learn the process. Do not buy yet." intro="The PactLayer token has not been issued. This page explains the intended Solana purchase process and will only activate a swap after strict launch checks are complete." aside={<div className="page-hero-aside"><span>Purchase status</span><strong>Disabled</strong><i /><span>Reason</span><strong>No token mint</strong></div>} />
-      <StatusBanner tone="dark"><strong>Important:</strong><span>There is no presale, mint address, contract address, private allocation or official exchange listing.</span></StatusBanner>
+      <StatusBanner tone="dark"><strong>Important:</strong><span>There is no presale, active private sale, mint address, contract address or official exchange listing.</span></StatusBanner>
       <section className="content-section shell">
-        <SectionTitle index="01 / Future process" title="Six checks before one signature." text="When the token is genuinely live, this website will link to the official Jupiter swap interface rather than taking custody of user funds." />
+        <SectionTitle index="01 / Future process" title="Six checks before one signature." text="If a token launches and an eligible route exists, this website may link to a disclosed non-custodial Jupiter swap route rather than taking custody of user funds." />
         <div className="buy-steps">
           {steps.map(([number, title, text]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="02 / Readiness" title="Check without connecting." text="A wallet is not required to read PactLayer information. This safe check does not request account access." />
+        <SectionTitle index="02 / Readiness" title="Check without connecting." text="A wallet is not required to read PactLayer information. This basic read-only check does not request account access." />
         <TokenReadiness />
       </section>
       <section className="content-section shell">
@@ -38,11 +40,16 @@ export default function BuyPage() {
           <li>Name, symbol, decimals and metadata match the published specification.</li>
           <li>Mint, freeze, metadata and treasury authorities match public disclosures.</li>
           <li>Independent security work is complete and real reports are linked.</li>
-          <li>An executable Jupiter route and genuine market liquidity exist.</li>
+          <li>A functioning route exists with disclosed liquidity, price-impact and slippage risks.</li>
           <li>The complete mint address appears beside every purchase action.</li>
         </ul>
         <button className="button purchase-disabled" disabled type="button" aria-describedby="purchase-reason">Swap on Jupiter — unavailable</button>
         <p id="purchase-reason" className="disabled-reason">Disabled because the PactLayer token does not yet exist.</p>
+        <div className="callout buy-risk-callout">
+          <h3>A future swap could result in total loss.</h3>
+          <p>Token volatility, limited liquidity, slippage, smart-contract failure, wallet risk, third-party services and access restrictions can all affect a transaction. Availability in one place does not mean you are eligible to participate.</p>
+          <NextLink href="/risks">Read the risk disclosure</NextLink>
+        </div>
       </section>
       <section className="content-section shell">
         <SectionTitle index="04 / Scam protection" title="No one needs your recovery phrase." text="A legitimate wallet transaction can be approved without revealing private keys or seed words." />

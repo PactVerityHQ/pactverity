@@ -36,11 +36,11 @@ export default function ProtocolPage() {
       <div className="content-section shell">
         <div className="plain-language">
           <span>In plain English</span>
-          <p>The buyer&apos;s money waits safely while the seller does the work. A verifier checks the agreed proof, then the payment or refund follows the rules.</p>
+          <p>The buyer&apos;s payment is intended to remain in stablecoin escrow while the seller does the work. A verifier checks the agreed proof, then settlement follows the recorded rules.</p>
         </div>
       </div>
       <section className="content-section shell">
-        <SectionTitle index="02 / Participants" title="Clear roles. Clear responsibilities." text="The protocol separates payment, delivery and verification so no single participant controls the entire outcome." />
+        <SectionTitle index="02 / Participants" title="Clear roles. Clear responsibilities." text="The protocol separates payment, delivery and verification to reduce reliance on any single participant." />
         <div className="content-grid-3">
           {roles.map(([index, title, text]) => (
             <article className="content-card" key={title}>
@@ -53,6 +53,7 @@ export default function ProtocolPage() {
       <section className="content-section shell">
         <SectionTitle index="03 / Lifecycle" title="Define → bond → verify → settle." text="Every job starts with explicit terms. The blockchain enforces the result supplied by the evidence process; it cannot understand arbitrary work by itself." />
         <table className="data-table">
+          <caption className="sr-only">The planned PactLayer service transaction lifecycle</caption>
           <tbody>
             {lifecycle.map(([stage, detail], index) => (
               <tr key={stage}><th>{String(index + 1).padStart(2, "0")} / {stage}</th><td>{detail}</td></tr>

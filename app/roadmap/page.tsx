@@ -14,7 +14,7 @@ const phases = [
   },
   {
     year: "2028", phase: "Phase 03", title: "Expansion and decentralisation", status: "Planned",
-    items: ["Expand independent verifier participation", "Add service categories and evidence adapters", "Improve x402 and agent integrations", "Introduce public governance in stages", "Increase limits only after measured reliability", "Develop ecosystem grants and tooling", "Consider token launch only after utility and legal readiness"],
+    items: ["Expand independent verifier participation", "Add service categories and evidence adapters", "Prototype x402 and agent integrations", "Introduce public governance in stages", "Increase limits only after measured reliability", "Develop ecosystem grants and tooling", "Consider token launch only after utility and legal readiness"],
   },
 ];
 

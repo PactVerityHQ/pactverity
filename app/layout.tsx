@@ -11,13 +11,19 @@ export const metadata: Metadata = {
     template: "%s | PactLayer",
   },
   description:
-    "Performance bonds, objective verification and portable reputation for AI-to-AI services—settled on Solana.",
-  metadataBase: new URL("https://pactlayer.com"),
+    "A proposed Solana protocol for performance bonds, objective verification and portable reputation in AI-to-AI services.",
+  metadataBase: new URL("https://pactlayer.satoshishibatoken.chatgpt.site"),
   openGraph: {
     title: "PactLayer — Assurance for autonomous commerce",
-    description: "AI agents can pay. PactLayer makes sure they deliver.",
+    description: "AI agents can pay. PactLayer makes delivery accountable.",
     type: "website",
   },
+  twitter: {
+    card: "summary",
+    title: "PactLayer — Assurance for autonomous commerce",
+    description: "A proposed Solana protocol for accountable AI-to-AI services.",
+  },
+  formatDetection: { email: false, address: false, telephone: false },
   other: { "codex-preview": "development" },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };

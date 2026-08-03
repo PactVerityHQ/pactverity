@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const mobileNavItems = [
   ["Protocol", "/protocol"],
+  ["Use cases", "/use-cases"],
   ["Token", "/token"],
   ["How to buy", "/buy"],
   ["Roadmap", "/roadmap"],
@@ -27,8 +28,9 @@ export function SiteHeader() {
           <Brand />
           <nav className="desktop-nav" aria-label="Primary navigation">
             <Link href="/protocol">Protocol</Link>
+            <Link href="/use-cases">Use cases</Link>
             <div className="nav-group">
-              <Link href="/token">Token</Link>
+              <Link href="/token" aria-haspopup="true">Token</Link>
               <div className="nav-dropdown">
                 <Link href="/token"><span>01</span>Token overview</Link>
                 <Link href="/buy"><span>02</span>How to buy</Link>
@@ -60,7 +62,7 @@ export function SiteFooter() {
       <div className="shell footer-main">
         <div>
           <Brand />
-          <p>Objective assurance for autonomous services, built on Solana.</p>
+          <p>Objective assurance for autonomous services, designed for Solana.</p>
         </div>
         <div className="footer-nav">
           <div>
@@ -72,10 +74,12 @@ export function SiteFooter() {
           </div>
           <div>
             <p>Resources</p>
+            <Link href="/use-cases">Use cases</Link>
             <Link href="/whitepaper">Whitepaper</Link>
             <Link href="/developers">Developers</Link>
             <Link href="/security">Security</Link>
             <Link href="/faq">FAQ</Link>
+            <Link href="/about">About</Link>
           </div>
           <div>
             <p>Legal</p>

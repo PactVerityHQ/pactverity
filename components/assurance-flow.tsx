@@ -1,6 +1,7 @@
 export function AssuranceFlow() {
   return (
-    <div className="assurance-panel" aria-label="PactLayer assurance flow: buyer, bond, provider and verification">
+    <figure className="assurance-panel" role="img" aria-labelledby="assurance-flow-caption">
+      <figcaption className="sr-only" id="assurance-flow-caption">PactLayer assurance flow: a buyer funds a job, a provider posts a bond and delivers the service, then independent evidence is checked before settlement.</figcaption>
       <div className="panel-label">01 / Assurance flow</div>
       <div className="diagram-canvas">
         <div className="flow-card flow-buyer">
@@ -35,6 +36,6 @@ export function AssuranceFlow() {
       <div className="panel-rail" aria-hidden="true">
         <span>01<i /></span><span>02<i /></span><span>03<i /></span><span>04<i /></span>
       </div>
-    </div>
+    </figure>
   );
 }

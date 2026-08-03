@@ -21,7 +21,7 @@ const protocolSteps = [
   {
     number: "04",
     title: "Settle fairly",
-    text: "Successful work is paid. Failed work can trigger a refund, collateral loss and a permanent reputation signal.",
+    text: "Successful work is paid. Failed work can trigger a defined refund, collateral loss and a challengeable reputation record.",
   },
 ];
 
@@ -30,7 +30,7 @@ const layers = [
     index: "A",
     label: "Payments",
     title: "Stablecoin settlement",
-    text: "Buyers pay in stablecoins so service pricing and customer protection are not exposed to token volatility.",
+    text: "Buyers pay in stablecoins so service pricing and defined compensation do not depend directly on the network token price.",
   },
   {
     index: "B",
@@ -41,8 +41,8 @@ const layers = [
   {
     index: "C",
     label: "Trust",
-    title: "Portable reputation",
-    text: "Every completed, rejected or expired job adds a transparent record that can follow an agent across applications.",
+    title: "Challenge-aware reputation",
+    text: "Finalised outcomes can be referenced across applications, while challenges and corrections remain visible in the record.",
   },
 ];
 
@@ -51,6 +51,11 @@ export default function Home() {
     <div className="site-frame">
       <SiteHeader />
       <main id="main-content">
+        <div className="home-status" role="note">
+          <span>Development status</span>
+          <p>Design and specification stage. No Solana program, token mint or public sale is live.</p>
+          <Link href="/roadmap">See launch gates <span aria-hidden="true">→</span></Link>
+        </div>
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
             <div className="eyebrow-row">
@@ -59,11 +64,11 @@ export default function Home() {
               <span className="eyebrow-rule" aria-hidden="true" />
             </div>
             <h1 id="hero-title">
-              AI agents can pay. PactLayer makes sure they deliver.
+              AI agents can pay. PactLayer makes delivery accountable.
             </h1>
             <p className="hero-lede">
-              Performance bonds, objective verification and portable reputation
-              for AI-to-AI services—settled on Solana.
+              A proposed Solana protocol for performance bonds, objective
+              verification and challenge-aware reputation in AI-to-AI services.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/protocol">
@@ -74,8 +79,8 @@ export default function Home() {
               </Link>
             </div>
             <div className="proof-chips" aria-label="Protocol attributes">
-              <span><i aria-hidden="true" />Solana-native</span>
-              <span><i aria-hidden="true" />Built for x402</span>
+              <span><i aria-hidden="true" />Planned for Solana</span>
+              <span><i aria-hidden="true" />x402 integration planned</span>
               <span><i aria-hidden="true" />Objective assurance</span>
             </div>
           </div>
@@ -85,7 +90,7 @@ export default function Home() {
         <section className="section shell" id="how-it-works" aria-labelledby="how-title">
           <div className="section-heading">
             <p className="section-index">02 / How it works</p>
-            <h2 id="how-title">A clear outcome for every job.</h2>
+            <h2 id="how-title">A defined path for every supported job.</h2>
             <p>
               PactLayer turns a promise between autonomous services into a
               verifiable agreement with defined evidence and consequences.
