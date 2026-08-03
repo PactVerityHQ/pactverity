@@ -53,7 +53,7 @@ export default function Home() {
       <main id="main-content">
         <div className="home-status" role="note">
           <span>Development status</span>
-          <p>Design and specification stage. No Solana program, token mint or public sale is live.</p>
+          <p>50,000,000 PACT configuration ready. Owner-signed mint creation and public sale are not live.</p>
           <Link href="/roadmap">See launch gates <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
@@ -139,8 +139,10 @@ export default function Home() {
             <p>
               The PactLayer token is designed as slashable working collateral
               for providers and verifiers—not as the payment customers are
-              forced to use. The token is not yet available for purchase.
+              forced to use. PACT is configured with a 50 million fixed cap;
+              the mainnet mint and purchase function are not yet active.
             </p>
+            <p>SOL is planned for buying PACT; supported stablecoins are planned for paying for PactLayer-protected services. These are separate flows.</p>
             <Link className="text-link" href="/token">
               View token utility and launch status <span aria-hidden="true">→</span>
             </Link>
@@ -151,10 +153,11 @@ export default function Home() {
               <span>Pre-launch</span>
             </div>
             <dl>
-              <div><dt>Network</dt><dd>Solana</dd></div>
-              <div><dt>Mint address</dt><dd>Not issued</dd></div>
+              <div><dt>Network</dt><dd>Solana mainnet</dd></div>
+              <div><dt>Symbol / supply</dt><dd>PACT / 50M</dd></div>
+              <div><dt>Mint address</dt><dd>Creation pending</dd></div>
               <div><dt>Public sale</dt><dd>Not open</dd></div>
-              <div><dt>Official status</dt><dd>Product development</dd></div>
+              <div><dt>Purchase asset</dt><dd>SOL planned</dd></div>
             </dl>
             <p className="status-note">
               PactLayer will never ask you to send funds to an unpublished wallet.

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const developmentPreviewMeta =
@@ -15,7 +16,9 @@ const env = {
 };
 
 const ctx = {
-  waitUntil() {},
+  waitUntil(promise) {
+    void Promise.resolve(promise).catch(() => {});
+  },
   passThroughOnException() {},
 };
 
@@ -35,6 +38,8 @@ test("renders development preview metadata and security headers", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.equal(response.headers.get("x-frame-options"), "DENY");
+  assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
+  assert.match(response.headers.get("content-security-policy") ?? "", /connect-src[^;]*api\.mainnet-beta\.solana\.com/);
   assert.match(await response.text(), developmentPreviewMeta);
 });
 
@@ -55,20 +60,58 @@ test("renders every public content route", async () => {
 test("keeps token purchase disabled and disclosures visible", async () => {
   const buyResponse = await fetchRoute("/buy");
   const buyHtml = await buyResponse.text();
-  assert.match(buyHtml, /Swap on Jupiter — unavailable/i);
-  assert.match(buyHtml, /token has not been issued/i);
-  assert.match(buyHtml, /future swap could result in total loss/i);
+  assert.match(buyHtml, /Buy PACT with SOL — unavailable/i);
+  assert.match(buyHtml, /mint has not been created/i);
+  assert.match(buyHtml, /future SOL purchase could result in total loss/i);
 
   const tokenResponse = await fetchRoute("/token");
   const tokenHtml = await tokenResponse.text();
-  assert.match(tokenHtml, /No official PactLayer token is available/i);
-  assert.match(tokenHtml, /Official mint[^<]*<\/span><strong>None/i);
+  assert.match(tokenHtml, /No official PACT mint or purchase contract is live/i);
+  assert.match(tokenHtml, /Official mint[^<]*<\/span><strong>Not published/i);
+  assert.match(tokenHtml, /50,000,000/);
+
+  const whitepaperResponse = await fetchRoute("/whitepaper");
+  const whitepaperHtml = await whitepaperResponse.text();
+  assert.doesNotMatch(`${buyHtml}${tokenHtml}${whitepaperHtml}`, /Jupiter|100 million/i);
+});
+
+test("renders the no-index owner console without exposing wallet secrets", async () => {
+  const response = await fetchRoute("/owner/launch");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /PACT mainnet launch console/i);
+  assert.match(html, /name=["']robots["'][^>]*content=["'][^"']*noindex/i);
+  assert.match(html, /50,000,000/);
+  assert.doesNotMatch(html, /seed phrase[^<]*(input|textarea)/i);
+});
+
+test("pins the irreversible mint and recovery invariants in source", async () => {
+  const [ownerSource, configSource, packageSource] = await Promise.all([
+    readFile(new URL("../components/owner-token-launch.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../lib/token-config.ts", import.meta.url), "utf8"),
+    readFile(new URL("../package.json", import.meta.url), "utf8"),
+  ]);
+  const packageJson = JSON.parse(packageSource);
+
+  assert.match(configSource, /totalSupplyRaw:\s*"50000000000000000"/);
+  assert.match(configSource, /mainnetMintEnabled:\s*false/);
+  assert.match(ownerSource, /freezeAuthority:\s*null/);
+  assert.match(ownerSource, /amount:\s*TOTAL_SUPPLY_RAW/);
+  assert.match(ownerSource, /authorityType:\s*AuthorityType\.MintTokens/);
+  assert.match(ownerSource, /downloadRecoveryRecord\(prepared\)/);
+  assert.match(ownerSource, /async function importRecoveryAddress/);
+  assert.match(ownerSource, /const fresh = await inspectMint\(client, record\.mint\)/);
+  assert.equal(packageJson.dependencies.react, "19.2.8");
+  assert.equal(packageJson.dependencies["react-dom"], "19.2.8");
+  assert.equal(packageJson.devDependencies["react-server-dom-webpack"], "19.2.8");
 });
 
 test("serves discovery files and a custom 404", async () => {
   const robots = await fetchRoute("/robots.txt");
   assert.equal(robots.status, 200);
-  assert.match(await robots.text(), /Sitemap: https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/sitemap\.xml/i);
+  const robotsText = await robots.text();
+  assert.match(robotsText, /Disallow: \/owner\//i);
+  assert.match(robotsText, /Sitemap: https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/sitemap\.xml/i);
 
   const sitemap = await fetchRoute("/sitemap.xml");
   assert.equal(sitemap.status, 200);

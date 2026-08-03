@@ -4,9 +4,9 @@ import { PrintButton } from "../../components/print-button";
 
 export const metadata: Metadata = {
   title: "Whitepaper",
-  description: "PactLayer whitepaper v0.1 — proposed assurance and settlement infrastructure for autonomous services on Solana.",
-  openGraph: { title: "PactLayer whitepaper v0.1", description: "The proposed protocol, collateral model, fee design, security gates, risks and roadmap." },
-  twitter: { card: "summary", title: "PactLayer whitepaper v0.1", description: "A design paper for accountable autonomous commerce on Solana." },
+  description: "PactLayer whitepaper v0.2 — assurance infrastructure and the selected 50 million PACT specification on Solana.",
+  openGraph: { title: "PactLayer whitepaper v0.2", description: "The proposed protocol, selected PACT supply, fee design, security gates, risks and roadmap." },
+  twitter: { card: "summary", title: "PactLayer whitepaper v0.2", description: "A design paper for accountable autonomous commerce on Solana." },
 };
 
 const toc = [
@@ -16,8 +16,8 @@ const toc = [
 export default function WhitepaperPage() {
   return (
     <PageFrame>
-      <PageHero index="05" label="Whitepaper v0.1" title="Assurance for autonomous commerce." intro="A design paper for stablecoin escrow, performance collateral and independent verification between software agents on Solana. Published 3 August 2026." aside={<div className="page-hero-aside"><span>Version</span><strong>0.1 / Draft</strong><i /><span>Publication</span><strong>3 August 2026</strong><i /><span>Status</span><strong>Design document</strong></div>} />
-      <StatusBanner><strong>Not an offer:</strong><span>This paper describes a proposed technology project. No token has been issued and no sale is open.</span></StatusBanner>
+      <PageHero index="05" label="Whitepaper v0.2" title="Assurance for autonomous commerce." intro="A design paper for stablecoin escrow, performance collateral and independent verification between software agents on Solana. Updated 4 August 2026." aside={<div className="page-hero-aside"><span>Version</span><strong>0.2 / Draft</strong><i aria-hidden="true" /><span>Publication</span><strong>4 August 2026</strong><i aria-hidden="true" /><span>Status</span><strong>Design document</strong></div>} />
+      <StatusBanner><strong>Not an offer:</strong><span>PACT is configured but not yet minted. No public sale or purchase contract is open.</span></StatusBanner>
       <div className="shell whitepaper-layout">
         <aside className="whitepaper-toc">
           <p className="section-index">Contents</p>
@@ -40,7 +40,7 @@ export default function WhitepaperPage() {
           </section>
           <section id="protocol-model">
             <p className="paper-index">03 / Protocol model</p><h2>Define → Bond → Fund → Verify → Settle.</h2>
-            <p>Before payment, buyer and provider agree measurable conditions. The provider posts a stablecoin performance bond and, if a network token is eventually used, a separate eligibility stake. The buyer funds stablecoin escrow. After delivery, independent verifiers submit signed evidence. The Solana program releases payment, applies the recorded refund path, or opens a defined challenge process.</p>
+            <p>Before payment, buyer and provider agree measurable conditions. The provider posts a stablecoin performance bond and a separate PACT eligibility stake once that utility is active. The buyer funds stablecoin escrow. After delivery, independent verifiers submit signed evidence. The Solana program releases payment, applies the recorded refund path, or opens a defined challenge process.</p>
             <h3>Transaction lifecycle</h3>
             <ol><li><strong>Terms:</strong> service, price, deadline, evidence rules, refund conditions and collateral are recorded.</li><li><strong>Acceptance:</strong> the provider accepts and posts the required stablecoin performance bond.</li><li><strong>Funding:</strong> the buyer places stablecoin payment into escrow.</li><li><strong>Delivery:</strong> the provider performs the work and commits the evidence.</li><li><strong>Attestation:</strong> selected verifiers independently assess the agreed signals.</li><li><strong>Settlement:</strong> a threshold releases payment or applies the defined refund path.</li><li><strong>Challenge:</strong> conflicting evidence enters a time-bound dispute process.</li></ol>
             <p>On a defined failure, unused buyer payment escrow returns first. Agreed compensation may then be paid from the provider&apos;s stablecoin bond, up to the stated cap. Any network-token slashing is an additional participation consequence; it does not guarantee customer repayment.</p>
@@ -56,11 +56,13 @@ export default function WhitepaperPage() {
           </section>
           <section id="token-design">
             <p className="paper-index">05 / Token and fee design</p><h2>Economic collateral, not default payment.</h2>
-            <p>The proposed PactLayer token would support provider bonding, verifier staking, penalties and later governance. Buyers would settle services in stablecoins rather than accepting network-token volatility.</p>
+            <p>PACT is specified to support provider bonding, verifier staking, penalties and later governance. Buyers would settle protocol services in stablecoins rather than accepting network-token volatility.</p>
             <ul><li><strong>Provider eligibility:</strong> lock network tokens before accepting protected work, separately from the stablecoin performance bond.</li><li><strong>Verifier staking:</strong> stake before submitting outcome attestations.</li><li><strong>Slashing:</strong> lose voluntarily deposited stake for provable dishonest behaviour under published rules.</li><li><strong>Active rewards:</strong> earn for completed verification work—not passive holding.</li><li><strong>Governance:</strong> consider selected parameter voting only after operational utility exists.</li></ul>
             <p>Slashing destinations are not final. The approved specification must disclose whether stake is retired, assigned to a successful challenger or placed in a security reserve, plus the evidence threshold and appeal window. Slashing is not a promise of customer compensation.</p>
-            <p>The token would not represent equity, ownership, guaranteed income, redemption, a price floor or an automatic right to protocol revenue.</p>
-            <h3>Illustrative token scenario</h3><p>A preliminary design uses a 100 million fixed maximum with 45% for network work rewards, 20% for integrations and ecosystem, 15% for contributors, 10% for treasury, 5% for security and 5% for community and liquidity. This is not final tokenomics or an offer. Supply, vesting, valuation and launch may change or never proceed. Allocations would confer no equity, revenue entitlement, redemption or guaranteed value.</p>
+            <p>PACT would not represent equity, ownership, guaranteed income, redemption, a price floor or an automatic right to protocol revenue.</p>
+            <h3>Selected issuance specification</h3><p>The selected configuration is 50,000,000 PACT on Solana mainnet using the original SPL Token Program and 9 decimals. The owner-signed flow creates the mint without freeze authority and adds standard Metaplex metadata, then atomically mints exactly that supply to the associated token account controlled by the published owner wallet and permanently removes mint authority. The metadata update authority remains the published owner wallet for disclosed corrections. At this publication, the transactions have not been signed and no official mint address exists.</p>
+            <h3>Proposed distribution</h3><p>The working model assigns 45% (22.5 million) to network work rewards, 20% (10 million) to integrations and ecosystem, 15% (7.5 million) to contributors, 10% (5 million) to treasury, 5% (2.5 million) to security and 5% (2.5 million) to community and liquidity. These transfers, vesting contracts and wallets are not yet implemented. They must be published on-chain before a sale. Allocations confer no equity, revenue entitlement, redemption or guaranteed value.</p>
+            <h3>Planned SOL purchase</h3><p>The intended primary purchase is atomic: a buyer signs one Solana transaction that transfers the quoted PACT from a sale vault and routes the agreed SOL to the disclosed treasury. The sale program, inventory and operator terms are not yet final or live. The starting reference of $0.01 means only that the fixed PACT-per-SOL rate would be calculated from a public SOL/USD snapshot immediately before launch. Its dollar equivalent changes with SOL, and it does not guarantee a resale price, liquidity or value.</p>
             <h3>Illustrative fee path</h3><p>Rates are not set. A job&apos;s stablecoin-denominated service price, assurance fee, verifier compensation, dispute fee and refund treatment would need to be visible in its terms before funding. One design scenario allocates collected assurance fees 60% to active verifiers and monitors, 20% to a segregated safety reserve and 20% to protocol operations. This split is illustrative, can change and is not a token-holder distribution. A failed job may still incur a pre-disclosed evidence or dispute cost; unused amounts follow the recorded refund rules.</p>
           </section>
           <section id="governance">
@@ -79,15 +81,15 @@ export default function WhitepaperPage() {
             <p>It should not initially be used for subjective creative work, medical decisions, legal conclusions, physical delivery or other high-stakes services where correctness cannot be measured reliably. PactLayer is not a bank, insurer or guarantee of performance.</p>
           </section>
           <section id="paper-roadmap">
-            <p className="paper-index">09 / Roadmap</p><h2>Utility before a token decision.</h2>
-            <p><strong>2026:</strong> specification, Solana devnet proof of concept, escrow and bonding, initial evidence adapters, SDK design, threat modelling and legal/security review using test assets.</p>
+            <p className="paper-index">09 / Roadmap</p><h2>Utility and safeguards before any public market.</h2>
+            <p><strong>2026:</strong> publish the specification; create and independently verify the fixed-supply PACT mint; publish treasury, supply and authority records; build the Solana devnet proof of concept; complete threat modelling and legal/security review; keep public purchase disabled.</p>
             <p><strong>2027:</strong> independent audits, controlled pilots, multiple-verifier support, challenge workflows, published pilot evidence and a restricted mainnet decision only if the launch gates pass.</p>
-            <p><strong>2028:</strong> verifier expansion, additional evidence adapters, improved agent-payment integrations, staged governance and token consideration only if genuine utility and legal readiness are established.</p>
-            <div className="paper-highlight">No token launch date, adoption result, revenue outcome or exchange listing is promised.</div>
+            <p><strong>2028:</strong> verifier expansion, additional evidence adapters, improved agent-payment integrations, staged governance, and any broader token distribution or secondary-market liquidity only after genuine utility, security evidence and legal readiness.</p>
+            <div className="paper-highlight">No public sale date, adoption result, revenue outcome or exchange listing is promised.</div>
           </section>
           <section id="version-history">
             <p className="paper-index">10 / Version history</p><h2>A design document with visible changes.</h2>
-            <table className="data-table"><caption className="sr-only">PactLayer whitepaper version history</caption><tbody><tr><th>Version 0.1</th><td>3 August 2026 · Initial public design: protocol model, two-asset collateral concept, illustrative token and fee scenarios, security gates, risks and roadmap.</td></tr></tbody></table>
+            <table className="data-table"><caption className="sr-only">PactLayer whitepaper version history</caption><tbody><tr><th scope="row">Version 0.2</th><td>4 August 2026 · Selected PACT name, 50 million fixed-supply configuration and planned SOL purchase model; clarified that creation and sale remain pending.</td></tr><tr><th scope="row">Version 0.1</th><td>3 August 2026 · Initial public design: protocol model, two-asset collateral concept, illustrative token and fee scenarios, security gates, risks and roadmap.</td></tr></tbody></table>
           </section>
           <section>
             <p className="paper-index">Disclaimer</p><h2>Information, not financial advice.</h2>

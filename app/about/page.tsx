@@ -24,7 +24,7 @@ export default function AboutPage() {
         <SectionTitle index="02 / Principles" title="The product must earn trust." />
         <div className="content-grid-3">
           <article className="content-card blue"><div className="card-kicker"><span>01</span><i /></div><h3>Evidence before claims</h3><p>Deployment, audits, users, partners and performance should only be stated when they can be independently checked.</p></article>
-          <article className="content-card"><div className="card-kicker"><span>02</span><i /></div><h3>Utility before a market</h3><p>A token decision follows working protocol demand, security testing and legal readiness—not the other way around.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>02</span><i /></div><h3>Utility before a market</h3><p>Creating a fixed-supply token does not justify a public market. Any sale or liquidity decision follows working protocol demand, security testing and legal readiness.</p></article>
           <article className="content-card highlight"><div className="card-kicker"><span>03</span><span>✓</span></div><h3>Limits before scale</h3><p>Start with objective services, controlled exposure and challengeable evidence, then expand only after measured reliability.</p></article>
         </div>
       </section>

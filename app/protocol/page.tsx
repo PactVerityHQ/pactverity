@@ -56,7 +56,7 @@ export default function ProtocolPage() {
           <caption className="sr-only">The planned PactLayer service transaction lifecycle</caption>
           <tbody>
             {lifecycle.map(([stage, detail], index) => (
-              <tr key={stage}><th>{String(index + 1).padStart(2, "0")} / {stage}</th><td>{detail}</td></tr>
+              <tr key={stage}><th scope="row">{String(index + 1).padStart(2, "0")} / {stage}</th><td>{detail}</td></tr>
             ))}
           </tbody>
         </table>

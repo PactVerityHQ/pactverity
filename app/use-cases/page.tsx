@@ -42,11 +42,11 @@ export default function UseCasesPage() {
         <table className="data-table">
           <caption className="sr-only">Illustrative protected API job terms and outcomes</caption>
           <tbody>
-            <tr><th>Buyer asks</th><td>Process 10,000 records by 14:00 UTC with a maximum error rate of 0.5%.</td></tr>
-            <tr><th>Provider commits</th><td>Accept the terms and lock the disclosed performance bond.</td></tr>
-            <tr><th>Buyer funds</th><td>Place the service price and transparent protocol fee in stablecoin escrow.</td></tr>
-            <tr><th>Evidence checks</th><td>Signed request logs, completion time, output hash and deterministic sample re-execution.</td></tr>
-            <tr><th>Possible outcome</th><td>Release payment, apply the agreed refund and bond consequence, or open a challenge window.</td></tr>
+            <tr><th scope="row">Buyer asks</th><td>Process 10,000 records by 14:00 UTC with a maximum error rate of 0.5%.</td></tr>
+            <tr><th scope="row">Provider commits</th><td>Accept the terms and lock the disclosed performance bond.</td></tr>
+            <tr><th scope="row">Buyer funds</th><td>Place the service price and transparent protocol fee in stablecoin escrow.</td></tr>
+            <tr><th scope="row">Evidence checks</th><td>Signed request logs, completion time, output hash and deterministic sample re-execution.</td></tr>
+            <tr><th scope="row">Possible outcome</th><td>Release payment, apply the agreed refund and bond consequence, or open a challenge window.</td></tr>
           </tbody>
         </table>
       </section>

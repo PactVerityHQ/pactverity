@@ -2,18 +2,15 @@
 
 import { useState } from "react";
 
-declare global {
-  interface Window {
-    solana?: { isPhantom?: boolean; isSolflare?: boolean };
-    phantom?: { solana?: unknown };
-  }
-}
-
 export function TokenReadiness() {
   const [result, setResult] = useState<"idle" | "detected" | "missing">("idle");
 
   function checkWallet() {
-    setResult(window.solana || window.phantom?.solana ? "detected" : "missing");
+    const walletWindow = window as typeof window & {
+      solana?: unknown;
+      phantom?: { solana?: unknown };
+    };
+    setResult(walletWindow.solana || walletWindow.phantom?.solana ? "detected" : "missing");
   }
 
   return (

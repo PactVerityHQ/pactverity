@@ -4,27 +4,28 @@ import { TokenReadiness } from "../../components/token-readiness";
 
 export const metadata: Metadata = {
   title: "How to buy",
-  description: "The future purchase-safety process for the proposed PactLayer token on Solana.",
-  openGraph: { title: "PactLayer purchase status — unavailable", description: "Learn the future verification steps. No PactLayer token, mint or sale exists today." },
+  description: "The planned SOL-to-PACT purchase flow, current launch gate and buyer safety checks.",
+  openGraph: { title: "Buy PACT with SOL — unavailable", description: "The 50 million PACT specification is ready, but no mint or verified sale is live yet." },
   twitter: { card: "summary", title: "PactLayer purchase status — unavailable", description: "Education is live. Trading is not." },
 };
 
 const steps = [
   ["01", "Use a compatible Solana wallet", "Install a wallet from its official source. Never share its recovery phrase or private key with PactLayer, a website or a support account."],
-  ["02", "Fund the wallet", "After launch, you will need a small amount of SOL for network fees and SOL or a supported stablecoin for the swap."],
-  ["03", "Return through the official website", "Use the purchase link published on this domain. Ignore private messages, unofficial advertisements and copied websites."],
-  ["04", "Verify the full mint address", "Compare the entire on-chain mint address—not just the token name or symbol—with the address published here."],
-  ["05", "Review the route", "Check the quoted amount, fees, price impact, slippage and minimum received before approving anything."],
-  ["06", "Approve in your wallet", "The wallet should show the swap transaction. After confirmation, check the transaction and token account in Solana Explorer."],
+  ["02", "Fund it with SOL", "You will need SOL for the purchase plus a small remaining balance for network and account-creation fees. The interface must never wrap or spend your maximum balance."],
+  ["03", "Return through this domain", "Use only the purchase function published on this website. Ignore private messages, unofficial advertisements and copied websites."],
+  ["04", "Verify the complete mint", "Compare the entire on-chain PACT mint address—not just the token name or symbol—with the address published beside the purchase button."],
+  ["05", "Review the exact exchange", "Check SOL paid, PACT received, program fees, the treasury recipient and the fixed on-chain SOL rate. A displayed USD amount is only an estimate."],
+  ["06", "Approve the atomic transaction", "The intended transaction transfers PACT to you and routes SOL to the disclosed treasury as one on-chain operation. After confirmation, verify both transfers in Solana Explorer."],
 ];
 
 export default function BuyPage() {
   return (
     <PageFrame>
-      <PageHero index="03" label="How to buy" title="Learn the process. Do not buy yet." intro="The PactLayer token has not been issued. This page explains the intended Solana purchase process and will only activate a swap after strict launch checks are complete." aside={<div className="page-hero-aside"><span>Purchase status</span><strong>Disabled</strong><i /><span>Reason</span><strong>No token mint</strong></div>} />
-      <StatusBanner tone="dark"><strong>Important:</strong><span>There is no presale, active private sale, mint address, contract address or official exchange listing.</span></StatusBanner>
+      <PageHero index="03" label="How to buy" title="SOL in. PACT out. Not live yet." intro="The selected supply is 50,000,000 PACT. This page documents the intended direct SOL purchase, but it cannot activate until the owner creates the mint and a production-ready atomic sale is independently verified." aside={<div className="page-hero-aside"><span>Purchase status</span><strong>Disabled</strong><i aria-hidden="true" /><span>Reason</span><strong>Mint + sale pending</strong></div>} />
+      <StatusBanner tone="dark"><strong>Important:</strong><span>There is no official PACT mint, public sale or purchase contract today. Do not send SOL to anyone claiming otherwise.</span></StatusBanner>
+      <div className="shell"><div className="callout buy-price-callout"><h2>Opening reference: $0.01 per PACT.</h2><p>The launch interface would convert that reference into a fixed PACT-per-SOL rate using a named public SOL/USD price immediately before launch. Its dollar equivalent then moves with SOL; it is not a guaranteed price, value or resale quote.</p></div></div>
       <section className="content-section shell">
-        <SectionTitle index="01 / Future process" title="Six checks before one signature." text="If a token launches and an eligible route exists, this website may link to a disclosed non-custodial Jupiter swap route rather than taking custody of user funds." />
+        <SectionTitle index="01 / Planned process" title="Six checks before one signature." text="The intended purchase is a non-custodial, atomic Solana exchange. The website builds the transaction; the buyer reviews and signs in their own wallet; the on-chain program enforces delivery." />
         <div className="buy-steps">
           {steps.map(([number, title, text]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}
         </div>
@@ -34,20 +35,22 @@ export default function BuyPage() {
         <TokenReadiness />
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Launch gate" title="The swap remains locked until every check passes." />
+        <SectionTitle index="03 / Launch gate" title="The purchase remains locked until every check passes." />
         <ul className="check-list">
-          <li>Mainnet token mint is deployed and owned by the disclosed Solana token program.</li>
-          <li>Name, symbol, decimals and metadata match the published specification.</li>
-          <li>Mint, freeze, metadata and treasury authorities match public disclosures.</li>
-          <li>Independent security work is complete and real reports are linked.</li>
-          <li>A functioning route exists with disclosed liquidity, price-impact and slippage risks.</li>
-          <li>The complete mint address appears beside every purchase action.</li>
+          <li>The mainnet mint shows exactly 50,000,000 PACT, 9 decimals and the original SPL Token Program.</li>
+          <li>Mint and freeze authorities are removed; metadata authority and treasury wallets match public disclosures.</li>
+          <li>A production-ready atomic sale program is selected, independently reviewed and tested end to end.</li>
+          <li>The sale vault contains the disclosed PACT inventory and sends buyer SOL only to the disclosed treasury.</li>
+          <li>The operator identity, country, eligibility rules, terms, fees and risk disclosures are published.</li>
+          <li>Owner wallet / proposed SOL treasury: <span className="wallet-value">6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck</span>.</li>
+          <li>The deterministic PACT treasury token account is created with the mint and published after final verification.</li>
+          <li>A small mainnet test purchase succeeds and the full mint and sale addresses appear beside every action.</li>
         </ul>
-        <button className="button purchase-disabled" disabled type="button" aria-describedby="purchase-reason">Swap on Jupiter — unavailable</button>
-        <p id="purchase-reason" className="disabled-reason">Disabled because the PactLayer token does not yet exist.</p>
+        <button className="button purchase-disabled" disabled type="button" aria-describedby="purchase-reason">Buy PACT with SOL — unavailable</button>
+        <p id="purchase-reason" className="disabled-reason">Disabled because the mint has not been created and no verified atomic sale offer exists.</p>
         <div className="callout buy-risk-callout">
-          <h3>A future swap could result in total loss.</h3>
-          <p>Token volatility, limited liquidity, slippage, smart-contract failure, wallet risk, third-party services and access restrictions can all affect a transaction. Availability in one place does not mean you are eligible to participate.</p>
+          <h3>A future SOL purchase could result in total loss.</h3>
+          <p>PACT may have no resale market or value. SOL volatility, smart-contract failure, wallet risk, third-party services and access restrictions can all affect a transaction. Availability in one place does not mean you are eligible to participate.</p>
           <NextLink href="/risks">Read the risk disclosure</NextLink>
         </div>
       </section>

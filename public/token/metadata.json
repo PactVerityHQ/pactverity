@@ -1,0 +1,11 @@
+{
+  "name": "PactLayer",
+  "symbol": "PACT",
+  "description": "PACT is the proposed working-collateral token for the PactLayer autonomous-commerce assurance protocol. Protocol utility remains under development.",
+  "image": "https://pactlayer.satoshishibatoken.chatgpt.site/token/pactlayer-token.png",
+  "external_url": "https://pactlayer.satoshishibatoken.chatgpt.site",
+  "attributes": [
+    { "trait_type": "Network", "value": "Solana" },
+    { "trait_type": "Token type", "value": "Fungible utility token" }
+  ]
+}

@@ -30,7 +30,7 @@ export function SiteHeader() {
             <Link href="/protocol">Protocol</Link>
             <Link href="/use-cases">Use cases</Link>
             <div className="nav-group">
-              <Link href="/token" aria-haspopup="true">Token</Link>
+              <Link href="/token">Token</Link>
               <div className="nav-dropdown">
                 <Link href="/token"><span>01</span>Token overview</Link>
                 <Link href="/buy"><span>02</span>How to buy</Link>
@@ -43,7 +43,7 @@ export function SiteHeader() {
           </nav>
           <Link className="header-cta" href="/token">Token status <span aria-hidden="true">↗</span></Link>
           <details className="mobile-menu">
-            <summary aria-label="Open navigation"><span /><span /></summary>
+            <summary aria-label="Navigation menu"><span /><span /></summary>
             <nav aria-label="Mobile navigation">
               {mobileNavItems.map(([label, href]) => (
                 <Link href={href} key={href}>{label}<span aria-hidden="true">→</span></Link>
@@ -91,7 +91,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>© 2026 PactLayer. Project concept in development.</span>
-        <span>Token not yet issued or available for purchase.</span>
+        <span>PACT mint creation and public purchase are pending.</span>
       </div>
     </footer>
   );
