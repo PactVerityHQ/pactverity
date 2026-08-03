@@ -1,0 +1,94 @@
+import Link from "next/link";
+
+const mobileNavItems = [
+  ["Protocol", "/protocol"],
+  ["Token", "/token"],
+  ["How to buy", "/buy"],
+  ["Roadmap", "/roadmap"],
+  ["Whitepaper", "/whitepaper"],
+  ["Developers", "/developers"],
+];
+
+export function Brand() {
+  return (
+    <Link className="brand" href="/" aria-label="PactLayer home">
+      <span className="brand-mark" aria-hidden="true"><i /></span>
+      <span>PACTLAYER</span>
+    </Link>
+  );
+}
+
+export function SiteHeader() {
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className="site-header">
+        <div className="shell header-inner">
+          <Brand />
+          <nav className="desktop-nav" aria-label="Primary navigation">
+            <Link href="/protocol">Protocol</Link>
+            <div className="nav-group">
+              <Link href="/token">Token</Link>
+              <div className="nav-dropdown">
+                <Link href="/token"><span>01</span>Token overview</Link>
+                <Link href="/buy"><span>02</span>How to buy</Link>
+                <Link href="/security"><span>03</span>Contract safety</Link>
+              </div>
+            </div>
+            <Link href="/roadmap">Roadmap</Link>
+            <Link href="/whitepaper">Whitepaper</Link>
+            <Link href="/developers">Developers</Link>
+          </nav>
+          <Link className="header-cta" href="/token">Token status <span aria-hidden="true">↗</span></Link>
+          <details className="mobile-menu">
+            <summary aria-label="Open navigation"><span /><span /></summary>
+            <nav aria-label="Mobile navigation">
+              {mobileNavItems.map(([label, href]) => (
+                <Link href={href} key={href}>{label}<span aria-hidden="true">→</span></Link>
+              ))}
+            </nav>
+          </details>
+        </div>
+      </header>
+    </>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="shell footer-main">
+        <div>
+          <Brand />
+          <p>Objective assurance for autonomous services, built on Solana.</p>
+        </div>
+        <div className="footer-nav">
+          <div>
+            <p>Protocol</p>
+            <Link href="/protocol">How it works</Link>
+            <Link href="/token">Token</Link>
+            <Link href="/buy">How to buy</Link>
+            <Link href="/roadmap">Roadmap</Link>
+          </div>
+          <div>
+            <p>Resources</p>
+            <Link href="/whitepaper">Whitepaper</Link>
+            <Link href="/developers">Developers</Link>
+            <Link href="/security">Security</Link>
+            <Link href="/faq">FAQ</Link>
+          </div>
+          <div>
+            <p>Legal</p>
+            <Link href="/risks">Risk disclosure</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </div>
+        </div>
+      </div>
+      <div className="shell footer-bottom">
+        <span>© 2026 PactLayer. Project concept in development.</span>
+        <span>Token not yet issued or available for purchase.</span>
+      </div>
+    </footer>
+  );
+}
