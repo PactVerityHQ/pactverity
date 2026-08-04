@@ -50,7 +50,7 @@ export default function DevelopersPage() {
         <div className="content-grid-3">
           <article className="content-card highlight"><div className="card-kicker"><span>Proof Engine</span><span>v1</span></div><h3>Create and recheck</h3><p><code>pactlayer.assurance-receipt.v1</code> records normalized terms, supplied evidence, four checks, outcome and a domain-separated SHA-256 digest.</p></article>
           <article className="content-card"><div className="card-kicker"><span>Receipt API</span><span>Beta</span></div><h3>Stateless HTTP evaluation</h3><p>POST strict JSON to create a receipt or independently verify an exported one. Public health and OpenAPI documents expose the service boundary.</p></article>
-          <article className="content-card blue"><div className="card-kicker"><span>Scenario simulator</span><span>Live</span></div><h3>Deterministic stress model</h3><p>The default run models 250,000 synthetic agreements at $100 each and executes 1,000,000 checks: $25,000,000 simulated nominal, while actual funds moved remain $0.</p></article>
+          <article className="content-card blue"><div className="card-kicker"><span>Scenario simulator</span><span>Live</span></div><h3>Deterministic stress model</h3><p>The default run models 250,000 synthetic agreements at $100 each and executes 1,000,000 checks: $25,000,000 simulated nominal, while service and escrow volume remains $0.</p></article>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
           <a className="text-link" href="/api/v1">API descriptor <span aria-hidden="true">→</span></a>
@@ -79,7 +79,8 @@ export default function DevelopersPage() {
             <tr><th scope="row">Receipt API beta</th><td>Operational</td><td>Bounded, stateless receipt creation and verification plus a public known-answer health check.</td></tr>
             <tr><th scope="row">Scenario simulator</th><td>Operational</td><td>Runs reproducible synthetic workloads. Its nominal value is neither TVL nor customer or historical transaction volume.</td></tr>
             <tr><th scope="row">Solana programs</th><td>Not deployed</td><td>Planned job registry, escrow, provider bonds, verifier stake, challenges, settlement, refunds and fees.</td></tr>
-            <tr><th scope="row">PACT mint and sale</th><td>Not deployed</td><td>No official mint, sale inventory, purchase program or live purchase route exists.</td></tr>
+            <tr><th scope="row">PACT mint</th><td>Live on mainnet</td><td>50,000,000 fixed supply; mint and freeze authorities removed; full supply held by the published treasury token account.</td></tr>
+            <tr><th scope="row">PACT sale</th><td>Not deployed</td><td>No funded sale inventory, purchase program or live purchase route exists.</td></tr>
             <tr><th scope="row">SDK, workers and indexer</th><td>Planned</td><td>Future transaction helpers, independent observations, evidence adapters and searchable on-chain views.</td></tr>
           </tbody>
         </table>

@@ -16,7 +16,7 @@ export default function SecurityPage() {
         intro="Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator are operational but unaudited. PactLayer will not call a Solana protocol audited, decentralised or production-ready until it is deployed and those claims can be linked to public evidence."
         aside={<div className="page-hero-aside"><span>Audit</span><strong>No completed audit</strong><i aria-hidden="true" /><span>Bug bounty</span><strong>Not open</strong><i aria-hidden="true" /><span>Mainnet protocol</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Current status:</strong><span>The browser engine, stateless Receipt API beta and deterministic simulator move no funds and have not received an independent security audit. Public unaudited Solana sale and escrow candidates compile to SBF and passed isolated local execution, but they are not deployed to devnet or mainnet. The PACT mint is not created until the owner-signed launch confirms.</span></StatusBanner>
+      <StatusBanner tone="dark"><strong>Current status:</strong><span>The fixed 50 million PACT supply is finalized with mint and freeze authorities removed. The browser engine, API beta and simulator move no service funds. Unaudited sale and escrow candidates passed isolated local execution but are not deployed to devnet or mainnet.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="00 / Live off-chain boundary" title="Receipt integrity is not evidence truth." text="The browser engine and Receipt API beta strict-parse receipt data, re-run the checks, recompute the digest and validate an optional wallet signature. The API processes submitted JSON through hosting infrastructure; it does not turn supplied evidence into an independent measurement." />
@@ -28,7 +28,7 @@ export default function SecurityPage() {
       </section>
 
       <section className="content-section shell">
-        <SectionTitle index="01 / Simulation boundary" title="Scale tests are not financial history." text="The deterministic simulator's default $25,000,000 is synthetic nominal volume from 250,000 model agreements at $100 and 1,000,000 checks. Actual funds moved by PactLayer are $0." />
+        <SectionTitle index="01 / Simulation boundary" title="Scale tests are not financial history." text="The deterministic simulator's default $25,000,000 is synthetic nominal volume from 250,000 model agreements at $100 and 1,000,000 checks. Service and escrow volume is $0." />
         <div className="callout"><h3>No TVL, customer volume or assets secured.</h3><p>The model stress-tests deterministic computation. Its output does not establish revenue, adoption, settlement capacity, audited performance or protection of real funds.</p></div>
       </section>
 
@@ -55,12 +55,12 @@ export default function SecurityPage() {
       </section>
 
       <section className="content-section shell">
-        <SectionTitle index="04 / Token authorities" title="No hidden control switches." text="PACT has a selected fixed-supply specification, but no mint exists. Any launch must disclose every material token authority and whether it is active or permanently removed; future protocol and sale-program authorities would be separate disclosures." />
+        <SectionTitle index="04 / Token authorities" title="No hidden supply switches." text="PACT has a finalized fixed supply. Mint and freeze authorities are removed; the retained metadata update authority and any future protocol or sale-program authorities are separate disclosures." />
         <table className="data-table">
           <caption className="sr-only">Selected disclosure and control of PactLayer token authorities</caption>
           <tbody>
-            <tr><th scope="row">Mint authority</th><td>The selected launch flow would mint exactly 50,000,000 PACT once to the associated token account controlled by the published owner wallet, then permanently revoke mint authority in the same supply-lock transaction. This has not occurred.</td></tr>
-            <tr><th scope="row">Freeze authority</th><td>The selected specification would create no freeze authority. No PACT mint currently exists.</td></tr>
+            <tr><th scope="row">Mint authority</th><td>Permanently removed after exactly 50,000,000 PACT were minted to the published treasury token account.</td></tr>
+            <tr><th scope="row">Freeze authority</th><td>None. Token accounts cannot be frozen by a PACT freeze authority.</td></tr>
             <tr><th scope="row">Metadata authority</th><td>The selected specification would leave the published owner wallet as update authority for disclosed metadata corrections. That authority would not change a finalised fixed supply or freeze holder accounts.</td></tr>
             <tr><th scope="row">Slashing</th><td>Any future slashing must apply only to tokens voluntarily deposited into PactLayer collateral accounts—not to ordinary holder wallets.</td></tr>
             <tr><th scope="row">Upgrade authority</th><td>Any future PactLayer protocol or sale-program upgrade authority must be disclosed, protected by appropriate controls and constrained by published delays.</td></tr>

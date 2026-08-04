@@ -52,7 +52,7 @@ export default function UseCasesPage() {
         </table>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Synthetic stress test" title="Model scale without inventing activity." text="The live deterministic simulator can reproduce a default $25,000,000 synthetic nominal scenario: 250,000 model agreements at $100 with 1,000,000 checks. Actual funds moved are $0; the result is not TVL, revenue, customer volume, adoption or assets secured." />
+        <SectionTitle index="03 / Synthetic stress test" title="Model scale without inventing activity." text="The live deterministic simulator can reproduce a default $25,000,000 synthetic nominal scenario: 250,000 model agreements at $100 with 1,000,000 checks. Service and escrow volume is $0; the result is not TVL, revenue, customer volume, adoption or assets secured." />
         <div className="callout"><h3>Inspect the model and its digest.</h3><p>Change the agreement count, nominal amount or seed, then reproduce the scenario. The simulator performs computation only and never creates a financial transaction.</p><NextLink href="/technology">Open technology status and simulator</NextLink></div>
       </section>
       <section className="content-section shell">

@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Roadmap", description: "PactLayer de
 const phases = [
   {
     year: "2026", phase: "Phase 01", title: "Off-chain MVP and specifications", status: "Current",
-    items: ["Completed: launch deterministic Proof Engine v1 with export and independent re-verification", "Completed: launch the bounded, stateless Receipt API beta, health self-tests and deterministic scenario simulator", "Completed: publish selected Solana sale and escrow Rust source, threat model, reserved identities and SBF artifact hashes", "Completed: load both SBF programs on an isolated local validator; execute the sale's atomic purchase and rollback paths; and exercise the escrow bootstrap as an unsigned account-meta simulation with RPC signature verification disabled", "Enabled: owner-signed creation of the fixed 50,000,000 PACT mainnet mint", "Pending: independently verify and publish the resulting PACT mint, treasury account and transaction records", "Pending: deploy the frozen Solana programs to devnet and execute full multi-wallet lifecycle tests", "Pending: commission an independent audit and resolve material findings", "Keep public purchase disabled until technical, security, operator and sale gates pass"],
+    items: ["Completed: launch deterministic Proof Engine v1 with export and independent re-verification", "Completed: launch the bounded, stateless Receipt API beta, health self-tests and deterministic scenario simulator", "Completed: publish selected Solana sale and escrow Rust source, threat model, reserved identities and SBF artifact hashes", "Completed: load both SBF programs on an isolated local validator; execute the sale's atomic purchase and rollback paths; and exercise the escrow bootstrap as an unsigned account-meta simulation with RPC signature verification disabled", "Completed: create and independently verify the fixed 50,000,000 PACT mainnet mint, treasury account and authority removal", "Pending: deploy the frozen Solana programs to devnet and execute full multi-wallet lifecycle tests", "Pending: commission an independent audit and resolve material findings", "Keep public purchase disabled until technical, security, operator and sale gates pass"],
   },
   {
     year: "2027", phase: "Phase 02", title: "Devnet and controlled testing", status: "Planned",
@@ -22,7 +22,7 @@ export default function RoadmapPage() {
   return (
     <PageFrame>
       <PageHero index="04" label="Roadmap" title="Milestones before markets." intro="PactLayer&apos;s roadmap is organised around technical evidence, security and product use—not token-price targets, countdowns or promised exchange listings." />
-      <StatusBanner><strong>Current phase:</strong><span>The off-chain stack is operational. Selected Solana source, SBF artifact hashes and a summary of isolated local-validator checks are published. Owner-signed mainnet mint creation is enabled; public-network programs, independent audit and token sale remain pending.</span></StatusBanner>
+      <StatusBanner><strong>Current phase:</strong><span>The off-chain stack and fixed 50 million PACT mainnet supply are operational. Selected Solana program source and local checks are published; public-network sale and escrow programs, independent audit and token sale remain pending.</span></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Sequence" title="Build. Test. Prove. Then expand." text="Dates are targets, not guarantees. A later phase cannot begin simply because a calendar date arrives; its launch gates must be satisfied." />
         <div className="roadmap-list">
@@ -38,7 +38,7 @@ export default function RoadmapPage() {
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="02 / Current evidence" title="A working stack with a stated boundary." text="The default scenario executes 1,000,000 checks across 250,000 synthetic agreements at $100 each: $25,000,000 simulated nominal protected volume and $0 actual funds moved." />
+        <SectionTitle index="02 / Current evidence" title="A working stack with a stated boundary." text="The default scenario executes 1,000,000 checks across 250,000 synthetic agreements at $100 each: $25,000,000 simulated nominal protected volume and $0 service and escrow volume." />
         <div className="content-grid-2"><article className="content-card highlight"><div className="card-kicker"><span>Operational</span><span>✓</span></div><h3>Evidence computation</h3><p>Receipt creation, strict verification, optional signature checking, API health self-tests and deterministic synthetic scenarios are public and inspectable.</p></article><article className="content-card"><div className="card-kicker"><span>Not evidence of</span><span>×</span></div><h3>Market or transaction activity</h3><p>The synthetic total is not TVL, revenue, customer funds, adoption, historical transaction volume or assets secured by PactLayer.</p></article></div>
       </section>
       <section className="content-section shell">

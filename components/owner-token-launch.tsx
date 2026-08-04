@@ -852,9 +852,9 @@ export function OwnerTokenLaunch() {
       <div className="launch-console-head">
         <div>
           <p className="section-index">Owner-only mainnet action</p>
-          <h2>Create the real PACT mint</h2>
+          <h2>Verify the real PACT mint</h2>
           <p>
-            Owner authorization stays inside the connected wallet. A fixed public seed and the owner address produce one canonical PACT mint address on every device, preventing this console from generating a second official identity. This page never asks for the owner&apos;s seed phrase, private key or recovery words.
+            Finalized Solana state is the source of truth. This console checks the canonical mint, metadata, fixed supply, removed authorities and treasury account. It never asks for the owner&apos;s seed phrase, private key or recovery words.
           </p>
         </div>
         <div className="launch-network"><span />Solana mainnet</div>

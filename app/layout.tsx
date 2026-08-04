@@ -11,17 +11,17 @@ export const metadata: Metadata = {
     template: "%s | PactLayer",
   },
   description:
-    "Operational Proof Engine v1, public stateless Receipt API beta and deterministic scenario simulator. Solana settlement, the PACT mint and token sale are not deployed.",
+    "Operational Proof Engine v1, public stateless Receipt API beta and deterministic scenario simulator. The fixed 50 million PACT supply is live on Solana; settlement programs and token sale are not deployed.",
   metadataBase: new URL("https://pactlayer.satoshishibatoken.chatgpt.site"),
   openGraph: {
     title: "PactLayer — Assurance for autonomous commerce",
-    description: "Run off-chain evidence checks, create and verify receipts through a public beta API, and inspect synthetic scenarios. No Solana value layer or token sale is deployed.",
+    description: "Run off-chain evidence checks, create and verify receipts, and inspect the verified fixed-supply PACT mint. No Solana settlement program or token sale is deployed.",
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "PactLayer — Assurance for autonomous commerce",
-    description: "Operational off-chain evidence tools and synthetic simulation; Solana settlement and the PACT token sale are not deployed.",
+    description: "Operational off-chain evidence tools and a verified fixed-supply PACT mint; Solana settlement and the PACT token sale are not deployed.",
   },
   formatDetection: { email: false, address: false, telephone: false },
   other: { "codex-preview": "development" },

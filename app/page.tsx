@@ -53,7 +53,7 @@ export default function Home() {
       <main id="main-content">
         <div className="home-status" role="note">
           <span>Operational technology</span>
-          <p>Proof Engine v1, the receipt API beta and simulator are live. Selected Solana program source, SBF artifact hashes and a summary of isolated local-validator checks are published; mainnet programs and public sale are not deployed. Owner-signed PACT mint creation is enabled.</p>
+          <p>Proof Engine v1, the receipt API beta and simulator are live. The 50,000,000 fixed PACT supply is finalized on Solana with mint and freeze authorities removed. Mainnet settlement programs and public sale are not deployed.</p>
           <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
@@ -89,7 +89,7 @@ export default function Home() {
 
         <section className="operational-metrics shell" aria-label="PactLayer operating and simulation metrics">
           <article className="metric-simulated"><span>Simulated nominal protected volume</span><strong>$25.0M</strong><small>250,000 synthetic agreements × $100</small></article>
-          <article className="metric-actual"><span>Actual PactLayer funds moved</span><strong>$0</strong><small>No live custody or settlement program</small></article>
+          <article className="metric-actual"><span>Actual service / escrow volume</span><strong>$0</strong><small>No live custody, settlement or sale program</small></article>
           <article><span>Default deterministic checks</span><strong>1.0M</strong><small>Four rules per synthetic agreement</small></article>
           <article><span>Public execution surfaces</span><strong>3</strong><small>Browser engine · API beta · simulator</small></article>
           <p><strong>Simulation only.</strong> $25.0M is reproducible model input—not TVL, revenue, customer activity, adoption, funds secured or historical funds moved.</p>
@@ -147,8 +147,8 @@ export default function Home() {
             <p>
               The PactLayer token is intended to become slashable working collateral
               for providers and verifiers—not as the payment customers are
-              forced to use. PACT is configured with a 50 million fixed cap;
-              the mainnet mint and purchase function are not yet active.
+              forced to use. PACT now has a verified 50 million fixed supply on Solana;
+              the purchase function is not active.
             </p>
             <p>SOL is planned for buying PACT; supported stablecoins are planned for paying for PactLayer-protected services. These are separate flows.</p>
             <Link className="text-link" href="/token">
@@ -158,12 +158,12 @@ export default function Home() {
           <div className="token-status-card">
             <div className="status-line">
               <span className="status-dot" aria-hidden="true" />
-              <span>Pre-launch</span>
+              <span>Mint live · sale closed</span>
             </div>
             <dl>
               <div><dt>Network</dt><dd>Solana mainnet</dd></div>
               <div><dt>Symbol / supply</dt><dd>PACT / 50M</dd></div>
-              <div><dt>Mint address</dt><dd>Creation pending</dd></div>
+              <div><dt>Mint address</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div>
               <div><dt>Public sale</dt><dd>Not open</dd></div>
               <div><dt>Purchase asset</dt><dd>SOL planned</dd></div>
             </dl>

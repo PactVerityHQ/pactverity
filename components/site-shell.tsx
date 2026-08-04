@@ -95,7 +95,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>© 2026 PactLayer. Proof Engine, API beta and simulator operational.</span>
-        <span>PACT mint creation and public purchase are pending.</span>
+        <span>PACT fixed supply is live on Solana. Public purchase remains disabled.</span>
       </div>
     </footer>
   );

@@ -5,7 +5,7 @@ import { TokenReadiness } from "../../components/token-readiness";
 export const metadata: Metadata = {
   title: "How to buy",
   description: "The future SOL-to-PACT interface, undeployed sale program, current launch gate and buyer safety checks.",
-  openGraph: { title: "Buy PACT with SOL — unavailable", description: "A 50 million PACT specification is selected, but no mint or verified sale is live." },
+  openGraph: { title: "Buy PACT with SOL — unavailable", description: "The official 50 million PACT supply is live, but no verified sale is active." },
   twitter: { card: "summary", title: "PactLayer purchase status — unavailable", description: "Education is live. Trading is not." },
 };
 
@@ -21,9 +21,9 @@ const steps = [
 export default function BuyPage() {
   return (
     <PageFrame>
-      <PageHero index="03" label="How to buy" title="SOL in. PACT out. Not live yet." intro="The selected specification sets a 50,000,000 PACT supply. This page documents a possible future direct SOL purchase, but it cannot activate until the owner creates the mint and a production-ready atomic sale is independently verified." aside={<div className="page-hero-aside"><span>Purchase status</span><strong>Disabled</strong><i aria-hidden="true" /><span>Reason</span><strong>Mint + sale pending</strong></div>} />
-      <StatusBanner tone="dark"><strong>Important:</strong><span>There is no official PACT mint, public sale or purchase contract today. Do not send SOL to anyone claiming otherwise.</span></StatusBanner>
-      <div className="shell"><div className="callout" style={{ marginTop: 34 }}><h2>The off-chain technology is live; trading is not.</h2><p>Anyone can run Proof Engine v1, call the public stateless Receipt API beta and inspect the deterministic simulator. The default $25,000,000 scenario is synthetic nominal volume; actual funds moved are $0. These tools are separate from the uncreated PACT mint and undeployed purchase program.</p><NextLink href="/technology">Inspect technology status</NextLink></div></div>
+      <PageHero index="03" label="How to buy" title="SOL in. PACT out. Not live yet." intro="The official 50,000,000 PACT supply is finalized on Solana. This page documents a possible future direct SOL purchase, but it cannot activate until a production-ready atomic sale is independently verified and all launch gates pass." aside={<div className="page-hero-aside"><span>Purchase status</span><strong>Disabled</strong><i aria-hidden="true" /><span>Reason</span><strong>Sale gates pending</strong></div>} />
+      <StatusBanner tone="dark"><strong>Important:</strong><span>The official PACT mint is live, but no public sale or purchase contract exists today. Do not send SOL to anyone claiming otherwise.</span></StatusBanner>
+      <div className="shell"><div className="callout" style={{ marginTop: 34 }}><h2>The token exists; trading is not open.</h2><p>Exactly 50,000,000 PACT are finalized at the published mint. The Proof Engine, Receipt API beta and simulator remain separate from the undeployed purchase program. Service and escrow volume remains $0.</p><NextLink href="/token">Verify the token status</NextLink></div></div>
       <div className="shell"><div className="callout buy-price-callout"><h2>Illustrative future reference: $0.01 per PACT.</h2><p>No active PACT price or offer exists. A future launch interface could convert that reference into a fixed PACT-per-SOL rate using a named public SOL/USD price immediately before launch. Its dollar equivalent would then move with SOL; it would not be a guaranteed price, value or resale quote.</p></div></div>
       <section className="content-section shell">
         <SectionTitle index="01 / Future interface" title="Six checks before one signature." text="If a reviewed sale program is deployed, the intended purchase would be a non-custodial, atomic Solana exchange. A future website interface would build the transaction; the buyer would review and sign in their own wallet; the on-chain program would enforce delivery." />
@@ -44,11 +44,11 @@ export default function BuyPage() {
           <li>The sale vault contains the disclosed PACT inventory and sends buyer SOL only to the disclosed treasury.</li>
           <li>The operator identity, country, eligibility rules, terms, fees and risk disclosures are published.</li>
           <li>Owner wallet / proposed SOL treasury: <span className="wallet-value">6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck</span>.</li>
-          <li>The deterministic PACT treasury token account is created with the mint and published after final verification.</li>
+          <li>Completed: the deterministic PACT treasury token account holds the full verified supply.</li>
           <li>A small mainnet test purchase succeeds and the full mint and sale addresses appear beside every action.</li>
         </ul>
         <button className="button purchase-disabled" disabled type="button" aria-describedby="purchase-reason">Buy PACT with SOL — unavailable</button>
-        <p id="purchase-reason" className="disabled-reason">Disabled because the mint has not been created and no verified atomic sale offer exists.</p>
+        <p id="purchase-reason" className="disabled-reason">Disabled because no verified atomic sale offer, funded sale vault, independent audit or complete participation terms exist.</p>
         <div className="callout buy-risk-callout">
           <h3>A future SOL purchase could result in total loss.</h3>
           <p>PACT may have no resale market or value. SOL volatility, smart-contract failure, wallet risk, third-party services and access restrictions can all affect a transaction. Availability in one place does not mean you are eligible to participate.</p>

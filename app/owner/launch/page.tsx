@@ -4,7 +4,7 @@ import { PageFrame } from "../../../components/page-elements";
 
 export const metadata: Metadata = {
   title: "Owner token launch",
-  description: "Authorised PactLayer owner action for creating the fixed-supply PACT mint.",
+  description: "Read-only reconciliation record for the finalized fixed-supply PACT mint.",
   robots: { index: false, follow: false, nocache: true },
 };
 
@@ -13,10 +13,10 @@ export default function OwnerLaunchPage() {
     <PageFrame>
       <div className="owner-launch-page shell">
         <div className="owner-launch-intro">
-          <p className="section-index">Restricted operation</p>
-          <h1>PACT mainnet launch console.</h1>
-          <p>Only the pre-authorised treasury wallet can create the exactly 50,000,000 PACT supply. The canonical address derivation, metadata creation, fixed-supply lock, prefunded-address recovery and duplicate-finalization rejection have passed isolated local-validator checks with a test owner. Your wallet must now review and approve both irreversible mainnet transactions.</p>
-          <p>This console creates the token only. The unaudited escrow and sale candidates are not deployed on mainnet, and public purchasing remains disabled.</p>
+          <p className="section-index">Finalized record</p>
+          <h1>PACT mainnet mint verification.</h1>
+          <p>The authorised owner completed both mainnet transactions on 4 August 2026. Exactly 50,000,000 PACT are finalized at the canonical mint, the full supply is held in the published treasury token account, and mint and freeze authorities are removed.</p>
+          <p>This console now reconciles and displays the finalized mint only. The unaudited escrow and sale candidates are not deployed on mainnet, and public purchasing remains disabled.</p>
         </div>
         <OwnerTokenLaunchLoader />
       </div>

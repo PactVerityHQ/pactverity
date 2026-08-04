@@ -3,9 +3,9 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "Token",
-  description: "PACT's selected 50 million fixed-supply specification, planned collateral utility, undeployed status and safety disclosures.",
-  openGraph: { title: "PACT token — creation pending", description: "The selected Solana specification, proposed utility and truthful pre-launch status." },
-  twitter: { card: "summary", title: "PACT token — creation pending", description: "50 million fixed supply selected. No mint or sale is live yet." },
+  description: "PACT's verified 50 million fixed supply on Solana, planned collateral utility and safety disclosures. No public sale is active.",
+  openGraph: { title: "PACT token — fixed supply live", description: "The verified Solana mint, proposed utility and truthful sale status." },
+  twitter: { card: "summary", title: "PACT token — fixed supply live", description: "50 million PACT finalized on Solana. No public sale is active." },
 };
 
 const allocations = [
@@ -23,11 +23,11 @@ export default function TokenPage() {
       <PageHero
         index="02"
         label="Token"
-        title="Fixed supply specified. Collateral utility planned."
-        intro="PACT's owner-signed mainnet creation flow is enabled for exactly 50,000,000 tokens. No official mint exists until both wallet approvals reach finalized Solana state and the result is independently verified and published; no public sale is active."
-        aside={<div className="page-hero-aside"><span>Status</span><strong>Owner signature pending</strong><i aria-hidden="true" /><span>Symbol</span><strong>PACT</strong><i aria-hidden="true" /><span>Official mint</span><strong>Not published</strong></div>}
+        title="Fixed supply live. Collateral utility planned."
+        intro="Exactly 50,000,000 PACT are finalized on Solana mainnet. Mint and freeze authorities are permanently removed, and the full supply is held in the published owner treasury token account. No public sale is active."
+        aside={<div className="page-hero-aside"><span>Status</span><strong>Mint finalized</strong><i aria-hidden="true" /><span>Symbol</span><strong>PACT</strong><i aria-hidden="true" /><span>Public sale</span><strong>Not open</strong></div>}
       />
-      <StatusBanner><strong>Mainnet creation enabled; owner approval pending:</strong><span>The restricted launch console can now create and permanently cap the supply. Until a finalized mint is published here, no official PACT mint or purchase contract is live—do not send SOL or trust private sale links.</span><NextLink href="/technology/solana">Inspect the Solana build</NextLink></StatusBanner>
+      <StatusBanner><strong>Official mint finalized:</strong><span>The fixed supply is live at the address published below. No purchase contract is live—do not send SOL or trust private sale links.</span><a href="https://explorer.solana.com/address/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML" target="_blank" rel="noopener noreferrer">Verify on Solana Explorer</a></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Planned utility" title="How PACT is intended to secure behaviour." text="If the Solana protocol is built and approved for launch, PACT could serve as working collateral. It would not replace the stablecoin proposed for ordinary service payments." />
         <div className="content-grid-3">
@@ -43,13 +43,13 @@ export default function TokenPage() {
           <thead><tr><th scope="col">Asset</th><th scope="col">Purpose</th><th scope="col">Why</th></tr></thead>
           <tbody>
             <tr><th scope="row">Proposed stablecoin</th><td>Would fund buyer service payment plus a separate provider performance bond.</td><td>The intended rules would return unused payment escrow first, then could use the provider&apos;s stablecoin bond for defined compensation up to a disclosed cap and subject to contract risk.</td></tr>
-            <tr><th scope="row">PACT — not created</th><td>Specified for provider eligibility stake, verifier staking, slashing and possible later governance.</td><td>Could create an additional consequence for provable misconduct. Token slashing would not promise customer repayment or replace stablecoin claims.</td></tr>
+            <tr><th scope="row">PACT — fixed supply live</th><td>Intended for future provider eligibility stake, verifier staking, slashing and possible later governance.</td><td>Could create an additional consequence for provable misconduct after reviewed programs are deployed. Token slashing would not promise customer repayment or replace stablecoin claims.</td></tr>
           </tbody>
         </table>
         <div className="callout" style={{ marginTop: 28 }}><h3>Slashing destination is not final.</h3><p>The approved rules must state whether slashed stake is retired, rewards a successful challenger or supports network security. Token slashing is not customer insurance, and every decision needs a challenge window before finality.</p></div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Supply and distribution" title="50 million fixed cap configured." text="The enabled owner-signed launch flow creates exactly 50,000,000 PACT with 9 decimals and no freeze authority, mints the full supply to the associated token account controlled by the published owner wallet and permanently removes mint authority. No mint exists until that action is finalized; the allocation policy below remains proposed until wallets and vesting are implemented on-chain." />
+        <SectionTitle index="03 / Supply and distribution" title="50 million fixed cap finalized." text="Exactly 50,000,000 PACT with 9 decimals were minted to the associated token account controlled by the published owner wallet. Mint and freeze authorities are permanently removed. The allocation policy below remains proposed until separate wallets and vesting controls are implemented on-chain." />
         <p className="token-scenario-note">Proposed distribution · allocations confer no equity, revenue entitlement, redemption or guaranteed value · treasury transfers and locks must be published before any sale</p>
         <div className="allocation-strip" aria-hidden="true">
           <span style={{ flex: 45 }}>45%</span><span style={{ flex: 20 }}>20%</span><span style={{ flex: 15 }}>15%</span><span style={{ flex: 10 }}>10%</span><span style={{ flex: 5 }}>5%</span><span style={{ flex: 5 }}>5%</span>
@@ -61,7 +61,7 @@ export default function TokenPage() {
       <section className="content-section shell">
         <SectionTitle index="04 / Availability" title="The purchase function is locked." text="A genuine SOL purchase can only open after the mint, fixed supply, sale program, inventory, operator terms and exact rate are publicly verified." />
         <div className="content-grid-2">
-          <div className="token-status-card"><div className="status-line"><span className="status-dot" aria-hidden="true" />Current token facts</div><dl><div><dt>Target network</dt><dd>Solana mainnet; account creation pending</dd></div><div><dt>Specified symbol / decimals</dt><dd>PACT / 9</dd></div><div><dt>Specified maximum supply</dt><dd>50,000,000</dd></div><div><dt>Reserved canonical address</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div><div><dt>On-chain mint status</dt><dd>Not created; owner signature pending</dd></div><div><dt>Owner / proposed SOL treasury</dt><dd className="wallet-value">6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck</dd></div><div><dt>PACT treasury token account</dt><dd>Not created</dd></div><div><dt>Public sale</dt><dd>Not open</dd></div><div><dt>Illustrative reference</dt><dd>$0.01; no active price</dd></div></dl><p className="status-note">The reserved address is not a token until its SPL mint account and fixed supply are finalized. Any other token claiming to be PACT should be treated as unaffiliated.</p></div>
+          <div className="token-status-card"><div className="status-line"><span className="status-dot" aria-hidden="true" />Verified token facts</div><dl><div><dt>Network</dt><dd>Solana mainnet</dd></div><div><dt>Symbol / decimals</dt><dd>PACT / 9</dd></div><div><dt>Finalized supply</dt><dd>50,000,000</dd></div><div><dt>Official mint</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div><div><dt>Mint authority</dt><dd>Permanently removed</dd></div><div><dt>Freeze authority</dt><dd>None</dd></div><div><dt>Owner / proposed SOL treasury</dt><dd className="wallet-value">6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck</dd></div><div><dt>PACT treasury token account</dt><dd className="wallet-value">B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD</dd></div><div><dt>Public sale</dt><dd>Not open</dd></div><div><dt>Illustrative reference</dt><dd>$0.01; no active price</dd></div></dl><p className="status-note">Only the complete mint address identifies official PACT. The live mint does not mean a public sale, market or price exists.</p></div>
           <div><h3 className="large-card-title">How a future SOL purchase would work</h3><p className="large-copy">A buyer would approve one atomic Solana transaction: a verified sale program would transfer PACT to the buyer and route the agreed SOL to the disclosed treasury. The exact PACT-per-SOL rate, all fees and the full mint would need to be shown before signing. Because SOL moves against USD, $0.01 is only an illustrative launch reference—not a current or permanent dollar price.</p><NextLink href="/buy">Read the purchase-safety guide</NextLink></div>
         </div>
         <div className="callout" style={{ marginTop: 28 }}><h3>Two proposed future flows.</h3><p>SOL is the proposed asset for a possible PACT sale. Supported stablecoins are proposed for paying for services if the PactLayer value layer is deployed. Neither flow is active.</p></div>

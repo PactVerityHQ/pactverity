@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Inspect PactLayer's operational Proof Engine, public receipt API beta, deterministic scale simulator and exact deployment boundaries.",
   openGraph: {
     title: "PactLayer technology — operational evidence stack",
-    description: "Live receipt creation, verification and deterministic synthetic scale testing with explicit $0 actual funds moved.",
+    description: "Live receipt creation, verification and deterministic synthetic scale testing with explicit $0 service and escrow volume.",
   },
 };
 
@@ -48,7 +48,7 @@ export default function TechnologyPage() {
         <SectionTitle index="04 / Solana audit candidate" title="Built and checked locally. Public-network deployment remains locked." text="Selected Rust source files, reserved identities, SBF artifact hashes and a summary of local-validator checks are public. The binaries, runtime harness and raw execution log are not presently published. Devnet, independent audit and mainnet deployment remain required." />
         <div className="content-grid-3">
           <article className="content-card blue"><div className="card-kicker"><span>Escrow</span><span>Local</span></div><h3>State machine compiled</h3><p>The isolated-vault escrow candidate passed its SBF stack-frame gate and 9/9 state-model checks, loaded locally, and completed an unsigned bootstrap account-meta simulation with RPC signature verification disabled. It has never held public funds.</p></article>
-          <article className="content-card highlight"><div className="card-kicker"><span>PACT</span><span>Owner action</span></div><h3>Mainnet mint console enabled</h3><p>The exact 50 million fixed-supply mint flow is ready for the published owner wallet to sign. No official mint exists until finalized state is independently verified and published.</p></article>
+          <article className="content-card highlight"><div className="card-kicker"><span>PACT</span><span>Mainnet</span></div><h3>Fixed supply finalized</h3><p>Exactly 50,000,000 PACT are live at the published mint. The treasury holds the full supply, and mint and freeze authorities are removed.</p></article>
           <article className="content-card"><div className="card-kicker"><span>Sale</span><span>Local</span></div><h3>Atomic paths executed</h3><p>Local success and slippage-rollback paths passed. No buyer should send SOL: the unaudited program is not deployed and purchasing remains disabled.</p></article>
         </div>
         <div style={{ marginTop: 28 }}><NextLink href="/technology/solana">Inspect source, hashes and the local-check summary</NextLink></div>

@@ -11,12 +11,12 @@ export const TOKEN_CONFIG = {
   canonicalMint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
   computeUnitLimit: 200_000,
   computeUnitPriceMicroLamports: "10000",
-  mainnetMintEnabled: true,
+  mainnetMintEnabled: false,
   mainnetMintBlocker:
-    "Owner-signed fixed-supply mint creation is enabled. The separate token sale remains disabled.",
+    "PACT is already finalized at its canonical mint. No further minting is permitted, and the separate token sale remains disabled.",
   metadataUri:
     "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
-  mint: null,
+  mint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
   purchase: {
     state: "blocked",
     quoteAsset: "SOL",
