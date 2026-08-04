@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-const PACT = 1_000_000_000n;
+const PVTY = 1_000_000_000n;
 const SOL = 1_000_000_000n;
 const U64_MAX = (1n << 64n) - 1n;
-const TOTAL_SUPPLY = 50_000_000n * PACT;
-const DEFAULT_CANARY = 1_000_000n * PACT;
-const MAX_INVENTORY = 2_500_000n * PACT;
+const TOTAL_SUPPLY = 50_000_000n * PVTY;
+const DEFAULT_CANARY = 1_000_000n * PVTY;
+const MAX_INVENTORY = 2_500_000n * PVTY;
 
 function checkedU64(value) {
   if (value < 0n || value > U64_MAX) throw new Error("ArithmeticOverflow");
@@ -107,7 +107,7 @@ class SaleModel {
 function canary(overrides = {}) {
   return new SaleModel({
     inventoryCap: DEFAULT_CANARY,
-    perWalletCap: 10_000n * PACT,
+    perWalletCap: 10_000n * PVTY,
     ...overrides,
   });
 }
@@ -125,7 +125,7 @@ test("supply and proposed canary constants are exact", () => {
   assert.equal(MAX_INVENTORY, TOTAL_SUPPLY / 20n);
 });
 
-test("inventory is configurable up to the 2.5M PACT hard ceiling", () => {
+test("inventory is configurable up to the 2.5M PVTY hard ceiling", () => {
   assert.equal(canary().inventoryCap, DEFAULT_CANARY);
   assert.equal(canary({ inventoryCap: MAX_INVENTORY }).inventoryCap, MAX_INVENTORY);
   assert.throws(
@@ -153,11 +153,11 @@ test("activation requires fully funded inventory", () => {
 test("permissionless excess vault deposits do not raise the sale cap", () => {
   const sale = canary({ perWalletCap: DEFAULT_CANARY });
   sale.fund(DEFAULT_CANARY);
-  sale.vault += 50n * PACT; // Models a direct SPL transfer, outside fund_sale.
+  sale.vault += 50n * PVTY; // Models a direct SPL transfer, outside fund_sale.
   sale.activate(1_000_000n, 1_500);
   sale.buy({ buyer: "A", lamports: SOL, minOut: DEFAULT_CANARY, now: 2_000 });
   assert.equal(sale.totalSold, DEFAULT_CANARY);
-  assert.equal(sale.vault, 50n * PACT);
+  assert.equal(sale.vault, 50n * PVTY);
   assert.throws(
     () => sale.buy({ buyer: "B", lamports: 1n, minOut: 1n, now: 2_001 }),
     /TotalCapExceeded/,
@@ -175,14 +175,14 @@ test("rate is committed at activation and one SOL receives that exact base-unit 
   const rate = 15_000n;
   const sale = activeCanary(rate);
   assert.equal(sale.rate, rate);
-  assert.equal(sale.quote(SOL), 15_000n * PACT);
+  assert.equal(sale.quote(SOL), 15_000n * PVTY);
   assert.throws(() => sale.activate(20_000n, 1_600), /AlreadyActivated/);
 });
 
-test("integer rate maps each lamport to an exact number of PACT base units", () => {
+test("integer rate maps each lamport to an exact number of PVTY base units", () => {
   const sale = activeCanary(1n);
   assert.equal(sale.quote(1n), 1n);
-  assert.equal(sale.quote(SOL), PACT);
+  assert.equal(sale.quote(SOL), PVTY);
 });
 
 test("buy is rejected before start and at the end boundary", () => {
@@ -197,11 +197,11 @@ test("buy is rejected before start and at the end boundary", () => {
   );
 });
 
-test("happy path moves exact SOL and PACT atomically in model", () => {
+test("happy path moves exact SOL and PVTY atomically in model", () => {
   const sale = activeCanary();
   const halfSol = SOL / 2n;
-  const out = sale.buy({ buyer: "A", lamports: halfSol, minOut: 7_500n * PACT, now: 2_000 });
-  assert.equal(out, 7_500n * PACT);
+  const out = sale.buy({ buyer: "A", lamports: halfSol, minOut: 7_500n * PVTY, now: 2_000 });
+  assert.equal(out, 7_500n * PVTY);
   assert.equal(sale.treasuryLamports, halfSol);
   assert.equal(sale.vault, DEFAULT_CANARY - out);
   assert.deepEqual(sale.buyers.get("A"), { tokens: out, lamports: halfSol });
@@ -216,7 +216,7 @@ test("slippage failure leaves every tracked balance unchanged", () => {
     buyers: sale.buyers.size,
   };
   assert.throws(
-    () => sale.buy({ buyer: "A", lamports: SOL, minOut: 15_001n * PACT, now: 2_000 }),
+    () => sale.buy({ buyer: "A", lamports: SOL, minOut: 15_001n * PVTY, now: 2_000 }),
     /SlippageExceeded/,
   );
   assert.deepEqual(
@@ -227,14 +227,14 @@ test("slippage failure leaves every tracked balance unchanged", () => {
 
 test("per-wallet cap persists across transactions but not across wallets", () => {
   const sale = activeCanary(5_000n);
-  sale.buy({ buyer: "A", lamports: SOL, minOut: 5_000n * PACT, now: 2_000 });
-  sale.buy({ buyer: "A", lamports: SOL, minOut: 5_000n * PACT, now: 2_001 });
+  sale.buy({ buyer: "A", lamports: SOL, minOut: 5_000n * PVTY, now: 2_000 });
+  sale.buy({ buyer: "A", lamports: SOL, minOut: 5_000n * PVTY, now: 2_001 });
   assert.throws(
     () => sale.buy({ buyer: "A", lamports: 1n, minOut: 1n, now: 2_002 }),
     /WalletCapExceeded/,
   );
   assert.doesNotThrow(() =>
-    sale.buy({ buyer: "B", lamports: SOL, minOut: 5_000n * PACT, now: 2_002 }),
+    sale.buy({ buyer: "B", lamports: SOL, minOut: 5_000n * PVTY, now: 2_002 }),
   );
 });
 

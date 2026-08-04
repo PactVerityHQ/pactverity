@@ -16,7 +16,7 @@ const protocolSteps = [
   {
     number: "03",
     title: "Run the engine",
-    text: "PactLayer applies versioned, deterministic rules and exposes every pass, failure and unevaluated check.",
+    text: "PactVerity applies versioned, deterministic rules and exposes every pass, failure and unevaluated check.",
   },
   {
     number: "04",
@@ -53,7 +53,7 @@ export default function Home() {
       <main id="main-content">
         <div className="home-status" role="note">
           <span>Operational technology</span>
-          <p>Proof Engine v1, the receipt API beta and simulator are live. The 50,000,000 fixed PACT supply is finalized on Solana with mint and freeze authorities removed. Mainnet settlement programs and public sale are not deployed.</p>
+          <p>Proof Engine v1, the receipt API beta and simulator are live. The 50,000,000 fixed PVTY supply is finalized on Solana with mint and freeze authorities removed. Mainnet settlement programs and public sale are not deployed.</p>
           <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
@@ -64,7 +64,7 @@ export default function Home() {
               <span className="eyebrow-rule" aria-hidden="true" />
             </div>
             <h1 id="hero-title">
-              AI agents can pay. PactLayer makes delivery accountable.
+              AI agents can pay. PactVerity makes delivery accountable.
             </h1>
             <p className="hero-lede">
               A working evidence-verification MVP for measurable digital services,
@@ -87,7 +87,7 @@ export default function Home() {
           <AssuranceFlow />
         </section>
 
-        <section className="operational-metrics shell" aria-label="PactLayer operating and simulation metrics">
+        <section className="operational-metrics shell" aria-label="PactVerity operating and simulation metrics">
           <article className="metric-simulated"><span>Simulated nominal protected volume</span><strong>$25.0M</strong><small>250,000 synthetic agreements × $100</small></article>
           <article className="metric-actual"><span>Actual service / escrow volume</span><strong>$0</strong><small>No live custody, settlement or sale program</small></article>
           <article><span>Default deterministic checks</span><strong>1.0M</strong><small>Four rules per synthetic agreement</small></article>
@@ -145,12 +145,12 @@ export default function Home() {
             <p className="section-index">05 / Network token</p>
             <h2 id="token-title">Utility before liquidity.</h2>
             <p>
-              The PactLayer token is intended to become slashable working collateral
+              The PactVerity token is intended to become slashable working collateral
               for providers and verifiers—not as the payment customers are
-              forced to use. PACT now has a verified 50 million fixed supply on Solana;
+              forced to use. PVTY now has a verified 50 million fixed supply on Solana;
               the purchase function is not active.
             </p>
-            <p>SOL is planned for buying PACT; supported stablecoins are planned for paying for PactLayer-protected services. These are separate flows.</p>
+            <p>SOL is planned for buying PVTY; supported stablecoins are planned for paying for PactVerity-protected services. These are separate flows.</p>
             <Link className="text-link" href="/token">
               View token utility and launch status <span aria-hidden="true">→</span>
             </Link>
@@ -162,13 +162,13 @@ export default function Home() {
             </div>
             <dl>
               <div><dt>Network</dt><dd>Solana mainnet</dd></div>
-              <div><dt>Symbol / supply</dt><dd>PACT / 50M</dd></div>
+              <div><dt>Symbol / supply</dt><dd>PVTY / 50M</dd></div>
               <div><dt>Mint address</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div>
               <div><dt>Public sale</dt><dd>Not open</dd></div>
               <div><dt>Purchase asset</dt><dd>SOL planned</dd></div>
             </dl>
             <p className="status-note">
-              PactLayer will never ask you to send funds to an unpublished wallet.
+              PactVerity will never ask you to send funds to an unpublished wallet.
             </p>
           </div>
         </section>

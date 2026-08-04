@@ -3,7 +3,7 @@ import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../component
 
 export const metadata: Metadata = {
   title: "Developers",
-  description: "Use PactLayer's operational Receipt API beta, Proof Engine v1 and deterministic scenario simulator.",
+  description: "Use PactVerity's operational Receipt API beta, Proof Engine v1 and deterministic scenario simulator.",
 };
 
 const createReceiptExample = `curl -sS -X POST https://pactlayer.satoshishibatoken.chatgpt.site/api/v1/receipts \\
@@ -27,11 +27,11 @@ const createReceiptExample = `curl -sS -X POST https://pactlayer.satoshishibatok
       "observedOutputSha256": "",
       "observedAt": "2026-08-04T12:04:30.000Z"
     }
-  }' | jq '.receipt' > pactlayer-receipt.json`;
+  }' | jq '.receipt' > pactverity-receipt.json`;
 
 const verifyReceiptExample = `curl -sS -X POST https://pactlayer.satoshishibatoken.chatgpt.site/api/v1/receipts/verify \\
   -H 'Content-Type: application/json' \\
-  --data-binary @pactlayer-receipt.json`;
+  --data-binary @pactverity-receipt.json`;
 
 export default function DevelopersPage() {
   return (
@@ -43,19 +43,19 @@ export default function DevelopersPage() {
         intro="Proof Engine v1, the public stateless Receipt API beta and the deterministic scenario simulator are operational. The API evaluates caller-supplied evidence; it does not monitor services, store customer records or move funds."
         aside={<div className="page-hero-aside"><span>Receipt engine</span><strong>v1.0.0 operational</strong><i aria-hidden="true" /><span>Public API</span><strong>Beta operational</strong><i aria-hidden="true" /><span>Solana program</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="blue"><strong>Developer truth:</strong><span><code>/api/v1</code> creates and verifies receipts now. No PactLayer SDK package, Solana program ID, token mint or sale contract is represented as live.</span></StatusBanner>
+      <StatusBanner tone="blue"><strong>Developer truth:</strong><span><code>/api/v1</code> creates and verifies receipts now. No PactVerity SDK package, Solana program ID, token mint or sale contract is represented as live.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="01 / Operating stack" title="Three inspectable execution surfaces." text="The browser engine and API use the same published receipt rules. The simulator is a separate deterministic synthetic workload and never submits a transaction." />
         <div className="content-grid-3">
-          <article className="content-card highlight"><div className="card-kicker"><span>Proof Engine</span><span>v1</span></div><h3>Create and recheck</h3><p><code>pactlayer.assurance-receipt.v1</code> records normalized terms, supplied evidence, four checks, outcome and a domain-separated SHA-256 digest.</p></article>
+          <article className="content-card highlight"><div className="card-kicker"><span>Proof Engine</span><span>v1</span></div><h3>Create and recheck</h3><p><code>pactverity.assurance-receipt.v1</code> records normalized terms, supplied evidence, four checks, outcome and a domain-separated SHA-256 digest.</p></article>
           <article className="content-card"><div className="card-kicker"><span>Receipt API</span><span>Beta</span></div><h3>Stateless HTTP evaluation</h3><p>POST strict JSON to create a receipt or independently verify an exported one. Public health and OpenAPI documents expose the service boundary.</p></article>
           <article className="content-card blue"><div className="card-kicker"><span>Scenario simulator</span><span>Live</span></div><h3>Deterministic stress model</h3><p>The default run models 250,000 synthetic agreements at $100 each and executes 1,000,000 checks: $25,000,000 simulated nominal, while service and escrow volume remains $0.</p></article>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
           <a className="text-link" href="/api/v1">API descriptor <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1/health">Live health response <span aria-hidden="true">→</span></a>
-          <a className="text-link" href="/specs/pactlayer-openapi-v1.json">OpenAPI 3.1 JSON <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="/specs/pactverity-openapi-v1.json">OpenAPI 3.1 JSON <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/technology">Run the simulator <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -63,24 +63,24 @@ export default function DevelopersPage() {
       <section className="content-section shell">
         <SectionTitle index="02 / Receipt API" title="Create, save, then verify." text="These calls use the operational public beta. The first command requires jq only to extract the receipt object from the response envelope into a file for the second command." />
         <h3>Create a receipt</h3>
-        <pre className="code-block" aria-label="Curl example that creates a PactLayer receipt"><code>{createReceiptExample}</code></pre>
+        <pre className="code-block" aria-label="Curl example that creates a PactVerity receipt"><code>{createReceiptExample}</code></pre>
         <h3 style={{ marginTop: 28 }}>Verify the saved receipt</h3>
-        <pre className="code-block" aria-label="Curl example that verifies a PactLayer receipt"><code>{verifyReceiptExample}</code></pre>
+        <pre className="code-block" aria-label="Curl example that verifies a PactVerity receipt"><code>{verifyReceiptExample}</code></pre>
         <div className="callout" style={{ marginTop: 28 }}><h3>Caller-supplied evidence</h3><p>A valid response proves deterministic consistency of the submitted data and receipt. It does not prove that the measurements were independently observed, historically complete or true.</p></div>
       </section>
 
       <section className="content-section shell">
         <SectionTitle index="03 / Deployment boundary" title="Operational off-chain. Pending on-chain." text="Status is stated per component so an API response cannot be mistaken for custody, settlement or network adoption." />
         <table className="data-table">
-          <caption className="sr-only">PactLayer technical components, deployment status and responsibilities</caption>
+          <caption className="sr-only">PactVerity technical components, deployment status and responsibilities</caption>
           <thead><tr><th scope="col">Component</th><th scope="col">Status</th><th scope="col">Responsibility</th></tr></thead>
           <tbody>
             <tr><th scope="row">Proof Engine v1</th><td>Operational</td><td>Browser-based receipt creation, export, import, deterministic rechecking and optional off-chain wallet signature verification.</td></tr>
             <tr><th scope="row">Receipt API beta</th><td>Operational</td><td>Bounded, stateless receipt creation and verification plus a public known-answer health check.</td></tr>
             <tr><th scope="row">Scenario simulator</th><td>Operational</td><td>Runs reproducible synthetic workloads. Its nominal value is neither TVL nor customer or historical transaction volume.</td></tr>
             <tr><th scope="row">Solana programs</th><td>Not deployed</td><td>Planned job registry, escrow, provider bonds, verifier stake, challenges, settlement, refunds and fees.</td></tr>
-            <tr><th scope="row">PACT mint</th><td>Live on mainnet</td><td>50,000,000 fixed supply; mint and freeze authorities removed; full supply held by the published treasury token account.</td></tr>
-            <tr><th scope="row">PACT sale</th><td>Not deployed</td><td>No funded sale inventory, purchase program or live purchase route exists.</td></tr>
+            <tr><th scope="row">PVTY mint</th><td>Live on mainnet</td><td>50,000,000 fixed supply; mint and freeze authorities removed; full supply held by the published treasury token account.</td></tr>
+            <tr><th scope="row">PVTY sale</th><td>Not deployed</td><td>No funded sale inventory, purchase program or live purchase route exists.</td></tr>
             <tr><th scope="row">SDK, workers and indexer</th><td>Planned</td><td>Future transaction helpers, independent observations, evidence adapters and searchable on-chain views.</td></tr>
           </tbody>
         </table>

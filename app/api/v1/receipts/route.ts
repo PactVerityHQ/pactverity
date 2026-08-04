@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   try {
     const receipt = await createReceiptFromUnknown(input);
     return apiJson({
-      schema: "pactlayer.receipt-api-response.v1",
+      schema: "pactverity.receipt-api-response.v1",
       ok: true,
       receipt,
       boundary: { evidenceSource: "caller_supplied", fundsMoved: false, onChain: false },

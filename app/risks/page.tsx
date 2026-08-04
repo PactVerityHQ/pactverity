@@ -3,7 +3,7 @@ import { PageFrame, PageHero } from "../../components/page-elements";
 
 export const metadata: Metadata = {
   title: "Risk disclosure",
-  description: "Risk disclosure for PactLayer's operational off-chain evidence stack, live fixed-supply PACT mint and undeployed Solana protocol and sale.",
+  description: "Risk disclosure for PactVerity's operational off-chain evidence stack, live fixed-supply PVTY mint and undeployed Solana protocol and sale.",
 };
 
 export default function RisksPage() {
@@ -13,7 +13,7 @@ export default function RisksPage() {
         index="09"
         label="Risk disclosure"
         title="Future participation could result in total loss."
-        intro="Proof Engine v1, the public Receipt API beta, the deterministic simulator and the fixed-supply PACT mint are live. No Solana settlement or sale program is deployed, and those plans may change or never launch."
+        intro="Proof Engine v1, the public Receipt API beta, the deterministic simulator and the fixed-supply PVTY mint are live. No Solana settlement or sale program is deployed, and those plans may change or never launch."
       />
       <article className="content-section shell legal-copy">
         <h2>Proof Engine and API limitation</h2>
@@ -29,9 +29,9 @@ export default function RisksPage() {
         <h2>Identity, reputation and privacy risk</h2>
         <p>Submitted receipts can contain identifying or confidential information, and API submissions transit hosting infrastructure. Future public wallet activity and any on-chain outcome records may be linkable across applications. Records can be incomplete, misinterpreted or attached to compromised identities.</p>
         <h2>Solana and third-party risk</h2>
-        <p>No PactLayer settlement program is deployed. If Solana functionality later launches, network congestion, interruption, program changes, RPC failures, wallet vulnerabilities, exchanges, aggregators and other third parties may affect access or settlement. PactLayer does not control those systems.</p>
+        <p>No PactVerity settlement program is deployed. If Solana functionality later launches, network congestion, interruption, program changes, RPC failures, wallet vulnerabilities, exchanges, aggregators and other third parties may affect access or settlement. PactVerity does not control those systems.</p>
         <h2>Token, SOL and market risk</h2>
-        <p>The PACT mint is live, but no sale or market is active today. PACT may have no value, buyer demand, liquidity or resale market. A future fixed PACT-per-SOL primary-sale rate would not keep PACT at a fixed dollar value because SOL/USD changes. There is no guarantee of adoption, listing, price appreciation, revenue, yield, redemption or continued market access.</p>
+        <p>The PVTY mint is live, but no sale or market is active today. PVTY may have no value, buyer demand, liquidity or resale market. A future fixed PVTY-per-SOL primary-sale rate would not keep PVTY at a fixed dollar value because SOL/USD changes. There is no guarantee of adoption, listing, price appreciation, revenue, yield, redemption or continued market access.</p>
         <h2>Primary-sale risk</h2>
         <p>No primary sale exists. Any future sale contract could fail, be exploited or route assets incorrectly, and a buyer could approve the wrong mint, price or recipient. No purchase should activate until the exact program, inventory, fees, treasury and transaction effects are independently reviewed and displayed before signing.</p>
         <h2>Governance and control risk</h2>

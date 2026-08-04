@@ -1,13 +1,13 @@
 [package]
-name = "pactlayer-escrow"
+name = "pactverity-escrow"
 version = "0.1.0"
-description = "PactLayer stablecoin service escrow candidate"
+description = "PactVerity stablecoin service escrow candidate"
 edition = "2021"
 license = "Apache-2.0"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "pactlayer_escrow"
+name = "pactverity_escrow"
 
 [features]
 default = []

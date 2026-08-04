@@ -2,9 +2,9 @@ import { verifyAsync as verifyEd25519Strict } from "@noble/ed25519";
 import { address, getAddressEncoder } from "@solana/kit";
 
 export const ENGINE_VERSION = "1.0.0";
-export const RECEIPT_SCHEMA = "pactlayer.assurance-receipt.v1";
-export const SIGNATURE_DOMAIN = "PACTLAYER-RECEIPT-V1";
-export const RECEIPT_HASH_DOMAIN = "PACT-LAYER/VERIFICATION-RECEIPT/V1";
+export const RECEIPT_SCHEMA = "pactverity.assurance-receipt.v1";
+export const SIGNATURE_DOMAIN = "PACTVERITY-RECEIPT-V1";
+export const RECEIPT_HASH_DOMAIN = "PVTY-LAYER/VERIFICATION-RECEIPT/V1";
 
 export type CheckStatus = "pass" | "fail" | "not_evaluated";
 

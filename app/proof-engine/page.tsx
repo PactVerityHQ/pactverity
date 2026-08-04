@@ -4,9 +4,9 @@ import { ProofEngineLoader } from "../../components/proof-engine-loader";
 
 export const metadata: Metadata = {
   title: "Proof Engine",
-  description: "Run PactLayer's working deterministic SLA evidence verifier and create a portable cryptographic receipt.",
+  description: "Run PactVerity's working deterministic SLA evidence verifier and create a portable cryptographic receipt.",
   openGraph: {
-    title: "PactLayer Proof Engine — working public MVP",
+    title: "PactVerity Proof Engine — working public MVP",
     description: "Evaluate user-supplied service evidence, create a SHA-256 receipt and verify an optional Solana-wallet signature.",
   },
 };
@@ -18,7 +18,7 @@ export default function ProofEnginePage() {
         index="01"
         label="Working technology"
         title="Evidence in. Verifiable receipt out."
-        intro="PactLayer's operational browser engine applies published deterministic rules to measurable service evidence, creates a portable SHA-256 receipt and re-verifies imported receipts locally."
+        intro="PactVerity's operational browser engine applies published deterministic rules to measurable service evidence, creates a portable SHA-256 receipt and re-verifies imported receipts locally."
         aside={<div className="page-hero-aside"><span>Engine</span><strong>Working MVP</strong><i aria-hidden="true" /><span>Funds moved</span><strong>None</strong><i aria-hidden="true" /><span>Wallet proof</span><strong>Optional</strong></div>}
       />
       <StatusBanner><strong>Public MVP:</strong><span>The engine evaluates user-supplied evidence. It does not independently monitor a service, escrow funds, execute settlement, publish receipts on-chain or prove that supplied evidence is true.</span></StatusBanner>

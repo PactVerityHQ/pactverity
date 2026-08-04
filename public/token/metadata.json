@@ -1,13 +1,13 @@
 {
-  "name": "PactLayer",
-  "symbol": "PACT",
-  "description": "PACT is the fixed-supply Solana token for PactLayer, an autonomous-commerce assurance protocol under active development. Exactly 50,000,000 PACT exist; mint and freeze authorities are permanently removed. No public sale is active.",
-  "image": "https://pactlayer.satoshishibatoken.chatgpt.site/token/pactlayer-token.png",
+  "name": "PactVerity",
+  "symbol": "PVTY",
+  "description": "PVTY is the fixed-supply Solana token for PactVerity, an autonomous-commerce assurance protocol under active development. Exactly 50,000,000 PVTY exist; mint and freeze authorities are permanently removed. No public sale is active.",
+  "image": "https://pactlayer.satoshishibatoken.chatgpt.site/token/pactverity-token.png",
   "external_url": "https://pactlayer.satoshishibatoken.chatgpt.site",
   "attributes": [
     { "trait_type": "Network", "value": "Solana Mainnet" },
     { "trait_type": "Token type", "value": "Fungible token" },
-    { "trait_type": "Fixed supply", "value": "50,000,000 PACT" },
+    { "trait_type": "Fixed supply", "value": "50,000,000 PVTY" },
     { "trait_type": "Mint authority", "value": "Permanently removed" },
     { "trait_type": "Freeze authority", "value": "Permanently removed" },
     { "trait_type": "Public sale", "value": "Not active" }

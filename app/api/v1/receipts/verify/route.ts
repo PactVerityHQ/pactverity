@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   try {
     const verification = await verifyReceipt(input);
     return apiJson({
-      schema: "pactlayer.receipt-verification-response.v1",
+      schema: "pactverity.receipt-verification-response.v1",
       ok: verification.valid,
       verification: verification.valid ? verification : { ...verification, receipt: null },
     }, verification.valid ? 200 : 422);

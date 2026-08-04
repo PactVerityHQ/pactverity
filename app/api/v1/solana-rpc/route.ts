@@ -130,7 +130,7 @@ export async function POST(request: Request) {
 }
 
 export function GET() {
-  return json({ ok: false, error: "Use the owner launch console for restricted PACT mainnet RPC access." }, 405);
+  return json({ ok: false, error: "Use the owner launch console for restricted PVTY mainnet RPC access." }, 405);
 }
 
 export function OPTIONS() {

@@ -13,7 +13,7 @@ export function ProofEngineLoader() {
         if (active) setProofEngine(() => module.ProofEngine);
       })
       .catch((error: unknown) => {
-        console.error("PactLayer Proof Engine failed to load", error);
+        console.error("PactVerity Proof Engine failed to load", error);
         if (active) setLoadError(true);
       });
     return () => {

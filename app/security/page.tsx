@@ -3,7 +3,7 @@ import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../component
 
 export const metadata: Metadata = {
   title: "Security",
-  description: "Security boundaries for PactLayer's operational off-chain engine, stateless Receipt API beta and simulator, plus requirements for any future Solana launch.",
+  description: "Security boundaries for PactVerity's operational off-chain engine, stateless Receipt API beta and simulator, plus requirements for any future Solana launch.",
 };
 
 export default function SecurityPage() {
@@ -13,10 +13,10 @@ export default function SecurityPage() {
         index="07"
         label="Security"
         title="Trust requires evidence here too."
-        intro="Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator are operational but unaudited. PactLayer will not call a Solana protocol audited, decentralised or production-ready until it is deployed and those claims can be linked to public evidence."
+        intro="Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator are operational but unaudited. PactVerity will not call a Solana protocol audited, decentralised or production-ready until it is deployed and those claims can be linked to public evidence."
         aside={<div className="page-hero-aside"><span>Audit</span><strong>No completed audit</strong><i aria-hidden="true" /><span>Bug bounty</span><strong>Not open</strong><i aria-hidden="true" /><span>Mainnet protocol</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Current status:</strong><span>The fixed 50 million PACT supply is finalized with mint and freeze authorities removed. The browser engine, API beta and simulator move no service funds. Unaudited sale and escrow candidates passed isolated local execution but are not deployed to devnet or mainnet.</span></StatusBanner>
+      <StatusBanner tone="dark"><strong>Current status:</strong><span>The fixed 50 million PVTY supply is finalized with mint and freeze authorities removed. The browser engine, API beta and simulator move no service funds. Unaudited sale and escrow candidates passed isolated local execution but are not deployed to devnet or mainnet.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="00 / Live off-chain boundary" title="Receipt integrity is not evidence truth." text="The browser engine and Receipt API beta strict-parse receipt data, re-run the checks, recompute the digest and validate an optional wallet signature. The API processes submitted JSON through hosting infrastructure; it does not turn supplied evidence into an independent measurement." />
@@ -50,20 +50,20 @@ export default function SecurityPage() {
           <li>Disclosed multisignature signers, upgrade authority and emergency powers.</li>
           <li>Multiple independent verifiers plus challenge and appeal windows.</li>
           <li>Monitoring, incident response and responsible disclosure procedures.</li>
-          <li>Publish the full verified PACT mint address, metadata authority, owner wallet and treasury token account alongside every Solana program ID and release history.</li>
+          <li>Publish the full verified PVTY mint address, metadata authority, owner wallet and treasury token account alongside every Solana program ID and release history.</li>
         </ul>
       </section>
 
       <section className="content-section shell">
-        <SectionTitle index="04 / Token authorities" title="No hidden supply switches." text="PACT has a finalized fixed supply. Mint and freeze authorities are removed; the retained metadata update authority and any future protocol or sale-program authorities are separate disclosures." />
+        <SectionTitle index="04 / Token authorities" title="No hidden supply switches." text="PVTY has a finalized fixed supply. Mint and freeze authorities are removed; the retained metadata update authority and any future protocol or sale-program authorities are separate disclosures." />
         <table className="data-table">
-          <caption className="sr-only">Selected disclosure and control of PactLayer token authorities</caption>
+          <caption className="sr-only">Selected disclosure and control of PactVerity token authorities</caption>
           <tbody>
-            <tr><th scope="row">Mint authority</th><td>Permanently removed after exactly 50,000,000 PACT were minted to the published treasury token account.</td></tr>
-            <tr><th scope="row">Freeze authority</th><td>None. Token accounts cannot be frozen by a PACT freeze authority.</td></tr>
+            <tr><th scope="row">Mint authority</th><td>Permanently removed after exactly 50,000,000 PVTY were minted to the published treasury token account.</td></tr>
+            <tr><th scope="row">Freeze authority</th><td>None. Token accounts cannot be frozen by a PVTY freeze authority.</td></tr>
             <tr><th scope="row">Metadata authority</th><td>The selected specification would leave the published owner wallet as update authority for disclosed metadata corrections. That authority would not change a finalised fixed supply or freeze holder accounts.</td></tr>
-            <tr><th scope="row">Slashing</th><td>Any future slashing must apply only to tokens voluntarily deposited into PactLayer collateral accounts—not to ordinary holder wallets.</td></tr>
-            <tr><th scope="row">Upgrade authority</th><td>Any future PactLayer protocol or sale-program upgrade authority must be disclosed, protected by appropriate controls and constrained by published delays.</td></tr>
+            <tr><th scope="row">Slashing</th><td>Any future slashing must apply only to tokens voluntarily deposited into PactVerity collateral accounts—not to ordinary holder wallets.</td></tr>
+            <tr><th scope="row">Upgrade authority</th><td>Any future PactVerity protocol or sale-program upgrade authority must be disclosed, protected by appropriate controls and constrained by published delays.</td></tr>
           </tbody>
         </table>
         <div className="callout" style={{ marginTop: 28 }}><h3>Public candidate source; reporting channel pending.</h3><p>The sale and escrow audit-candidate source and local validation manifest are public for review. An authenticated vulnerability-reporting channel, response target and disclosure policy must still be published before any buyer funds or protocol value go live. Never include private keys or seed phrases in a report.</p></div>

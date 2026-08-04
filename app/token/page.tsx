@@ -3,9 +3,9 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "Token",
-  description: "PACT's verified 50 million fixed supply on Solana, planned collateral utility and safety disclosures. No public sale is active.",
-  openGraph: { title: "PACT token — fixed supply live", description: "The verified Solana mint, proposed utility and truthful sale status." },
-  twitter: { card: "summary", title: "PACT token — fixed supply live", description: "50 million PACT finalized on Solana. No public sale is active." },
+  description: "PVTY's verified 50 million fixed supply on Solana, planned collateral utility and safety disclosures. No public sale is active.",
+  openGraph: { title: "PVTY token — fixed supply live", description: "The verified Solana mint, proposed utility and truthful sale status." },
+  twitter: { card: "summary", title: "PVTY token — fixed supply live", description: "50 million PVTY finalized on Solana. No public sale is active." },
 };
 
 const allocations = [
@@ -24,40 +24,40 @@ export default function TokenPage() {
         index="02"
         label="Token"
         title="Fixed supply live. Collateral utility planned."
-        intro="Exactly 50,000,000 PACT are finalized on Solana mainnet. Mint and freeze authorities are permanently removed, and the full supply is held in the published owner treasury token account. No public sale is active."
-        aside={<div className="page-hero-aside"><span>Status</span><strong>Mint finalized</strong><i aria-hidden="true" /><span>Symbol</span><strong>PACT</strong><i aria-hidden="true" /><span>Public sale</span><strong>Not open</strong></div>}
+        intro="Exactly 50,000,000 PVTY are finalized on Solana mainnet. Mint and freeze authorities are permanently removed, and the full supply is held in the published owner treasury token account. No public sale is active."
+        aside={<div className="page-hero-aside"><span>Status</span><strong>Mint finalized</strong><i aria-hidden="true" /><span>Symbol</span><strong>PVTY</strong><i aria-hidden="true" /><span>Public sale</span><strong>Not open</strong></div>}
       />
       <StatusBanner><strong>Official mint finalized:</strong><span>The fixed supply is live at the address published below. No purchase contract is live—do not send SOL or trust private sale links.</span><a href="https://explorer.solana.com/address/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML" target="_blank" rel="noopener noreferrer">Verify on Solana Explorer</a></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="Verified authority status" title="The supply cannot be increased or frozen." text="Finalized Solana state is authoritative. The mint-authority and freeze-authority option fields are both zero. Wallet or scanner labels can lag behind the chain after a new token is created." />
         <div className="content-grid-3">
-          <article className="content-card highlight"><div className="card-kicker"><span>Mint authority</span><span>✓</span></div><h3>Permanently removed</h3><p>No wallet can create additional PACT. The finalized supply is exactly 50,000,000.</p></article>
+          <article className="content-card highlight"><div className="card-kicker"><span>Mint authority</span><span>✓</span></div><h3>Permanently removed</h3><p>No wallet can create additional PVTY. The finalized supply is exactly 50,000,000.</p></article>
           <article className="content-card highlight"><div className="card-kicker"><span>Freeze authority</span><span>✓</span></div><h3>Permanently removed</h3><p>No issuer authority can freeze a holder’s standard SPL token account.</p></article>
-          <article className="content-card"><div className="card-kicker"><span>Metadata</span><span>Temporary</span></div><h3>Branding remains updateable</h3><p>The metadata authority can update the name, description, image link and website; it cannot mint or freeze PACT. It will not be made immutable until the logo and metadata are stored at a permanent content address.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>Metadata</span><span>Temporary</span></div><h3>Branding remains updateable</h3><p>The metadata authority can update the name, description, image link and website; it cannot mint or freeze PVTY. It will not be made immutable until the logo and metadata are stored at a permanent content address.</p></article>
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="01 / Planned utility" title="How PACT is intended to secure behaviour." text="If the Solana protocol is built and approved for launch, PACT could serve as working collateral. It would not replace the stablecoin proposed for ordinary service payments." />
+        <SectionTitle index="01 / Planned utility" title="How PVTY is intended to secure behaviour." text="If the Solana protocol is built and approved for launch, PVTY could serve as working collateral. It would not replace the stablecoin proposed for ordinary service payments." />
         <div className="content-grid-3">
-          <article className="content-card blue"><div className="card-kicker"><span>Providers</span><i /></div><h3>Potential eligibility stake</h3><p>Under the proposed model, providers would lock PACT for eligibility and post a separate stablecoin performance bond for each protected exposure.</p></article>
-          <article className="content-card"><div className="card-kicker"><span>Verifiers</span><i /></div><h3>Potential verifier stake</h3><p>Future verifiers would lock PACT before receiving assignments. Any challenge or slashing mechanism would require deployed, reviewed rules.</p></article>
+          <article className="content-card blue"><div className="card-kicker"><span>Providers</span><i /></div><h3>Potential eligibility stake</h3><p>Under the proposed model, providers would lock PVTY for eligibility and post a separate stablecoin performance bond for each protected exposure.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>Verifiers</span><i /></div><h3>Potential verifier stake</h3><p>Future verifiers would lock PVTY before receiving assignments. Any challenge or slashing mechanism would require deployed, reviewed rules.</p></article>
           <article className="content-card highlight"><div className="card-kicker"><span>Network</span><span>?</span></div><h3>Possible later governance</h3><p>Only if the protocol matures might holders vote on selected parameters such as verifier requirements and treasury grants.</p></article>
         </div>
       </section>
       <section className="content-section shell">
         <SectionTitle index="02 / Proposed two-asset model" title="Planned stable-value protection. Planned slashable coordination." text="If deployed, separate assets could reduce direct dependence on network-token volatility. They could not guarantee a refund or remove stablecoin, collateral and contract risk." />
         <table className="data-table">
-          <caption className="sr-only">Separate roles for stablecoins and the proposed PactLayer network token</caption>
+          <caption className="sr-only">Separate roles for stablecoins and the proposed PactVerity network token</caption>
           <thead><tr><th scope="col">Asset</th><th scope="col">Purpose</th><th scope="col">Why</th></tr></thead>
           <tbody>
             <tr><th scope="row">Proposed stablecoin</th><td>Would fund buyer service payment plus a separate provider performance bond.</td><td>The intended rules would return unused payment escrow first, then could use the provider&apos;s stablecoin bond for defined compensation up to a disclosed cap and subject to contract risk.</td></tr>
-            <tr><th scope="row">PACT — fixed supply live</th><td>Intended for future provider eligibility stake, verifier staking, slashing and possible later governance.</td><td>Could create an additional consequence for provable misconduct after reviewed programs are deployed. Token slashing would not promise customer repayment or replace stablecoin claims.</td></tr>
+            <tr><th scope="row">PVTY — fixed supply live</th><td>Intended for future provider eligibility stake, verifier staking, slashing and possible later governance.</td><td>Could create an additional consequence for provable misconduct after reviewed programs are deployed. Token slashing would not promise customer repayment or replace stablecoin claims.</td></tr>
           </tbody>
         </table>
         <div className="callout" style={{ marginTop: 28 }}><h3>Slashing destination is not final.</h3><p>The approved rules must state whether slashed stake is retired, rewards a successful challenger or supports network security. Token slashing is not customer insurance, and every decision needs a challenge window before finality.</p></div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Supply and distribution" title="50 million fixed cap finalized." text="Exactly 50,000,000 PACT with 9 decimals were minted to the associated token account controlled by the published owner wallet. Mint and freeze authorities are permanently removed. The allocation policy below remains proposed until separate wallets and vesting controls are implemented on-chain." />
+        <SectionTitle index="03 / Supply and distribution" title="50 million fixed cap finalized." text="Exactly 50,000,000 PVTY with 9 decimals were minted to the associated token account controlled by the published owner wallet. Mint and freeze authorities are permanently removed. The allocation policy below remains proposed until separate wallets and vesting controls are implemented on-chain." />
         <p className="token-scenario-note">Proposed distribution · allocations confer no equity, revenue entitlement, redemption or guaranteed value · treasury transfers and locks must be published before any sale</p>
         <div className="allocation-strip" aria-hidden="true">
           <span style={{ flex: 45 }}>45%</span><span style={{ flex: 20 }}>20%</span><span style={{ flex: 15 }}>15%</span><span style={{ flex: 10 }}>10%</span><span style={{ flex: 5 }}>5%</span><span style={{ flex: 5 }}>5%</span>
@@ -69,10 +69,10 @@ export default function TokenPage() {
       <section className="content-section shell">
         <SectionTitle index="04 / Availability" title="The purchase function is locked." text="A genuine SOL purchase can only open after the mint, fixed supply, sale program, inventory, operator terms and exact rate are publicly verified." />
         <div className="content-grid-2">
-          <div className="token-status-card"><div className="status-line"><span className="status-dot" aria-hidden="true" />Verified token facts</div><dl><div><dt>Network</dt><dd>Solana mainnet</dd></div><div><dt>Symbol / decimals</dt><dd>PACT / 9</dd></div><div><dt>Finalized supply</dt><dd>50,000,000</dd></div><div><dt>Official mint</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div><div><dt>Mint authority</dt><dd>Permanently removed</dd></div><div><dt>Freeze authority</dt><dd>None</dd></div><div><dt>Owner / proposed SOL treasury</dt><dd className="wallet-value">6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck</dd></div><div><dt>PACT treasury token account</dt><dd className="wallet-value">B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD</dd></div><div><dt>Public sale</dt><dd>Not open</dd></div><div><dt>Illustrative reference</dt><dd>$0.01; no active price</dd></div></dl><p className="status-note">Only the complete mint address identifies official PACT. The live mint does not mean a public sale, market or price exists.</p></div>
-          <div><h3 className="large-card-title">How a future SOL purchase would work</h3><p className="large-copy">A buyer would approve one atomic Solana transaction: a verified sale program would transfer PACT to the buyer and route the agreed SOL to the disclosed treasury. The exact PACT-per-SOL rate, all fees and the full mint would need to be shown before signing. Because SOL moves against USD, $0.01 is only an illustrative launch reference—not a current or permanent dollar price.</p><NextLink href="/buy">Read the purchase-safety guide</NextLink></div>
+          <div className="token-status-card"><div className="status-line"><span className="status-dot" aria-hidden="true" />Verified token facts</div><dl><div><dt>Network</dt><dd>Solana mainnet</dd></div><div><dt>Symbol / decimals</dt><dd>PVTY / 9</dd></div><div><dt>Finalized supply</dt><dd>50,000,000</dd></div><div><dt>Official mint</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div><div><dt>Mint authority</dt><dd>Permanently removed</dd></div><div><dt>Freeze authority</dt><dd>None</dd></div><div><dt>Owner / proposed SOL treasury</dt><dd className="wallet-value">6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck</dd></div><div><dt>PVTY treasury token account</dt><dd className="wallet-value">B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD</dd></div><div><dt>Public sale</dt><dd>Not open</dd></div><div><dt>Illustrative reference</dt><dd>$0.01; no active price</dd></div></dl><p className="status-note">Only the complete mint address identifies official PVTY. The live mint does not mean a public sale, market or price exists.</p></div>
+          <div><h3 className="large-card-title">How a future SOL purchase would work</h3><p className="large-copy">A buyer would approve one atomic Solana transaction: a verified sale program would transfer PVTY to the buyer and route the agreed SOL to the disclosed treasury. The exact PVTY-per-SOL rate, all fees and the full mint would need to be shown before signing. Because SOL moves against USD, $0.01 is only an illustrative launch reference—not a current or permanent dollar price.</p><NextLink href="/buy">Read the purchase-safety guide</NextLink></div>
         </div>
-        <div className="callout" style={{ marginTop: 28 }}><h3>Two proposed future flows.</h3><p>SOL is the proposed asset for a possible PACT sale. Supported stablecoins are proposed for paying for services if the PactLayer value layer is deployed. Neither flow is active.</p></div>
+        <div className="callout" style={{ marginTop: 28 }}><h3>Two proposed future flows.</h3><p>SOL is the proposed asset for a possible PVTY sale. Supported stablecoins are proposed for paying for services if the PactVerity value layer is deployed. Neither flow is active.</p></div>
       </section>
       <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">No hidden sale</p><h2>Mint first. Verify everything. Then sell.</h2></div><NextLink href="/roadmap">View launch gates</NextLink></div></section>
     </PageFrame>

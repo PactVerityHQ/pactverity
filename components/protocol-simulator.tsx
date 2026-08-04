@@ -50,14 +50,14 @@ function formatCompactUsd(cents: string) {
 
 function downloadSimulation(result: SimulationResult) {
   const blob = new Blob([JSON.stringify({
-    schema: "pactlayer.synthetic-scenario.v1",
+    schema: "pactverity.synthetic-scenario.v1",
     disclosure: "Synthetic model output. No assets moved; this is not TVL, revenue, customer activity, adoption or transaction history.",
     result,
   }, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `pactlayer-synthetic-${result.scenarioHash.slice(0, 12)}.json`;
+  link.download = `pactverity-synthetic-${result.scenarioHash.slice(0, 12)}.json`;
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -118,7 +118,7 @@ export function ProtocolSimulator() {
         {!result ? <div className="simulator-loading"><span aria-hidden="true">⌁</span><strong>{busy ? `Evaluating ${progress}%` : "No result"}</strong><p>The deterministic result will appear here.</p></div> : <>
           <div className="simulator-truth-pair">
             <article><span>Simulated nominal protected volume</span><strong>{formatCompactUsd(result.simulatedNominalUsdCents)}</strong><small>Synthetic scenario—not historical activity</small></article>
-            <article><span>Actual PactLayer funds moved</span><strong>$0</strong><small>No live custody or settlement program</small></article>
+            <article><span>Actual PactVerity funds moved</span><strong>$0</strong><small>No live custody or settlement program</small></article>
           </div>
           <div className="simulator-stat-grid">
             <article><span>Checks executed</span><strong>{BigInt(result.checksEvaluated).toLocaleString("en-US")}</strong></article>
@@ -136,7 +136,7 @@ export function ProtocolSimulator() {
           </dl>
           <div className="simulator-digest"><span>Scenario digest</span><code>{result.scenarioHash}</code><small>Seed {result.input.seed} · simulator v{result.simulatorVersion}</small></div>
           <button className="button button-secondary" type="button" onClick={() => downloadSimulation(result)}>Download synthetic result</button>
-          <p className="simulator-disclosure"><strong>Simulation only.</strong> No SOL, USDC, PACT or other asset is transferred. The figure above is agreement count × assumed value. It is not TVL, revenue, customer volume, adoption, transaction history or evidence of funds secured.</p>
+          <p className="simulator-disclosure"><strong>Simulation only.</strong> No SOL, USDC, PVTY or other asset is transferred. The figure above is agreement count × assumed value. It is not TVL, revenue, customer volume, adoption, transaction history or evidence of funds secured.</p>
         </>}
       </section>
     </div>

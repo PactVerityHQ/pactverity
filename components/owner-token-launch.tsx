@@ -62,6 +62,7 @@ import {
   TokenStandard,
   getCreateMetadataAccountV3InstructionDataSerializer,
   getMetadataAccountDataSerializer,
+  getUpdateMetadataAccountV2InstructionDataSerializer,
 } from "@metaplex-foundation/mpl-token-metadata";
 import { TOKEN_CONFIG } from "../lib/token-config";
 import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safety";
@@ -69,9 +70,10 @@ import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safet
 const TRANSACTION_RELAY_PATH = "/api/v1/solana-rpc";
 const EXPLORER = "https://explorer.solana.com";
 const MINIMUM_LAUNCH_BALANCE = 0.05;
-const RECORD_KEY = "pactlayer-mainnet-mint-record-v2";
+const RECORD_KEY = "pactverity-mainnet-mint-record-v2";
 const TOTAL_SUPPLY_RAW = BigInt(TOKEN_CONFIG.totalSupplyRaw);
 const CANONICAL_MINT = TOKEN_CONFIG.canonicalMint;
+const CANONICAL_METADATA = "7CbxwGgZmvCmbiJ76VLwzzi3DwpLDSWxoWWPg1eJiWLg";
 const METADATA_PROGRAM_ADDRESS = address("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
 
 type LaunchStage = "prepared" | "created" | "verified";
@@ -87,6 +89,10 @@ type LaunchRecord = {
   finalizeSignature?: string;
   finalizeBlockhash?: string;
   finalizeLastValidBlockHeight?: string;
+  metadataAttemptedAt?: number;
+  metadataSignature?: string;
+  metadataBlockhash?: string;
+  metadataLastValidBlockHeight?: string;
 };
 
 type ChainState =
@@ -94,10 +100,11 @@ type ChainState =
   | { phase: "missing"; mint: string }
   | { phase: "prefunded"; mint: string; lamports: bigint }
   | { phase: "ready"; mint: string; treasuryAta: string; freezeAuthorityActive: boolean }
+  | { phase: "metadata-migration"; mint: string; treasuryAta: string; currentName: string; currentSymbol: string }
   | { phase: "verified"; mint: string; treasuryAta: string }
   | { phase: "invalid"; mint: string; reason: string };
 
-function createPactClient() {
+function createPactVerityClient() {
   const rpcUrl = typeof window === "undefined"
     ? "https://pactlayer.satoshishibatoken.chatgpt.site/api/v1/solana-rpc"
     : new URL(TRANSACTION_RELAY_PATH, window.location.origin).toString();
@@ -112,7 +119,7 @@ function createPactClient() {
     .use((client) => extendClient(client, { rpc: createSolanaRpc(rpcUrl) }));
 }
 
-type PactClient = ReturnType<typeof createPactClient>;
+type PactVerityClient = ReturnType<typeof createPactVerityClient>;
 
 function parseRecord(): LaunchRecord | null {
   if (typeof window === "undefined") return null;
@@ -139,6 +146,10 @@ function parseRecord(): LaunchRecord | null {
       finalizeSignature: typeof value.finalizeSignature === "string" ? value.finalizeSignature : undefined,
       finalizeBlockhash: typeof value.finalizeBlockhash === "string" ? value.finalizeBlockhash : undefined,
       finalizeLastValidBlockHeight: typeof value.finalizeLastValidBlockHeight === "string" ? value.finalizeLastValidBlockHeight : undefined,
+      metadataAttemptedAt: typeof value.metadataAttemptedAt === "number" ? value.metadataAttemptedAt : undefined,
+      metadataSignature: typeof value.metadataSignature === "string" ? value.metadataSignature : undefined,
+      metadataBlockhash: typeof value.metadataBlockhash === "string" ? value.metadataBlockhash : undefined,
+      metadataLastValidBlockHeight: typeof value.metadataLastValidBlockHeight === "string" ? value.metadataLastValidBlockHeight : undefined,
     };
   } catch {
     return null;
@@ -180,7 +191,7 @@ function isCleanTreasuryAccount(data: Token, owner: string, mint: string, amount
   );
 }
 
-async function inspectMint(client: PactClient, mintValue: string): Promise<ChainState> {
+async function inspectMint(client: PactVerityClient, mintValue: string): Promise<ChainState> {
   const mint = address(mintValue);
   const owner = address(TOKEN_CONFIG.ownerWallet);
   const [treasuryAta] = await findAssociatedTokenPda({
@@ -227,19 +238,16 @@ async function inspectMint(client: PactClient, mintValue: string): Promise<Chain
     metadata.key !== Key.MetadataV1 ||
     String(metadata.mint) !== mintValue ||
     String(metadata.updateAuthority) !== TOKEN_CONFIG.ownerWallet ||
-    cleanMetadataText(metadata.name) !== TOKEN_CONFIG.name ||
-    cleanMetadataText(metadata.symbol) !== TOKEN_CONFIG.symbol ||
-    cleanMetadataText(metadata.uri) !== TOKEN_CONFIG.metadataUri ||
     metadata.sellerFeeBasisPoints !== 0 ||
     metadata.primarySaleHappened ||
     !metadata.isMutable ||
     metadata.creators.__option !== "None" ||
     (metadata.tokenStandard.__option === "Some" && metadata.tokenStandard.value !== TokenStandard.Fungible)
   ) {
-    return { phase: "invalid", mint: mintValue, reason: "On-chain metadata does not match the published PACT specification." };
+    return { phase: "invalid", mint: mintValue, reason: "The metadata authority or safety settings do not match the published PVTY specification." };
   }
   if (!mintAccount.data.isInitialized || mintAccount.data.decimals !== TOKEN_CONFIG.decimals) {
-    return { phase: "invalid", mint: mintValue, reason: "Mint initialization or decimals do not match the PACT specification." };
+    return { phase: "invalid", mint: mintValue, reason: "Mint initialization or decimals do not match the PVTY specification." };
   }
 
   const mintAuthority = isSome(mintAccount.data.mintAuthority)
@@ -286,10 +294,10 @@ async function inspectMint(client: PactClient, mintValue: string): Promise<Chain
   }
 
   if (mintAccount.data.supply !== TOTAL_SUPPLY_RAW) {
-    return { phase: "invalid", mint: mintValue, reason: "The on-chain supply is neither zero nor exactly 50,000,000 PACT." };
+    return { phase: "invalid", mint: mintValue, reason: "The on-chain supply is neither zero nor exactly 50,000,000 PVTY." };
   }
   if (mintAuthority !== null || freezeAuthority !== null) {
-    return { phase: "invalid", mint: mintValue, reason: "A fixed-supply PACT mint must have both mint and freeze authorities removed." };
+    return { phase: "invalid", mint: mintValue, reason: "A fixed-supply PVTY mint must have both mint and freeze authorities removed." };
   }
   if (!rawAta.value || String(rawAta.value.owner) !== String(TOKEN_PROGRAM_ADDRESS)) {
     return { phase: "invalid", mint: mintValue, reason: "The deterministic treasury token account is missing or has the wrong program owner." };
@@ -301,11 +309,26 @@ async function inspectMint(client: PactClient, mintValue: string): Promise<Chain
   ) {
     return { phase: "invalid", mint: mintValue, reason: "The clean, initialized treasury account does not hold the complete verified supply." };
   }
+  const currentName = cleanMetadataText(metadata.name);
+  const currentSymbol = cleanMetadataText(metadata.symbol);
+  if (
+    currentName !== TOKEN_CONFIG.name ||
+    currentSymbol !== TOKEN_CONFIG.symbol ||
+    cleanMetadataText(metadata.uri) !== TOKEN_CONFIG.metadataUri
+  ) {
+    return {
+      phase: "metadata-migration",
+      mint: mintValue,
+      treasuryAta: String(treasuryAta),
+      currentName,
+      currentSymbol,
+    };
+  }
   return { phase: "verified", mint: mintValue, treasuryAta: String(treasuryAta) };
 }
 
 async function waitForChainPhase(
-  client: PactClient,
+  client: PactVerityClient,
   mint: string,
   target: "ready" | "verified",
 ): Promise<ChainState> {
@@ -318,7 +341,7 @@ async function waitForChainPhase(
   return latest;
 }
 
-type AttemptKind = "create" | "finalize";
+type AttemptKind = "create" | "finalize" | "metadata";
 
 function attemptLifetime(record: LaunchRecord, kind: AttemptKind) {
   return kind === "create"
@@ -327,14 +350,20 @@ function attemptLifetime(record: LaunchRecord, kind: AttemptKind) {
         savedBlockhash: record.createBlockhash,
         savedLastValidBlockHeight: record.createLastValidBlockHeight,
       }
-    : {
+    : kind === "finalize"
+      ? {
         savedSignature: record.finalizeSignature,
         savedBlockhash: record.finalizeBlockhash,
         savedLastValidBlockHeight: record.finalizeLastValidBlockHeight,
+      }
+      : {
+        savedSignature: record.metadataSignature,
+        savedBlockhash: record.metadataBlockhash,
+        savedLastValidBlockHeight: record.metadataLastValidBlockHeight,
       };
 }
 
-async function assertAttemptMayRetry(client: PactClient, record: LaunchRecord, kind: AttemptKind) {
+async function assertAttemptMayRetry(client: PactVerityClient, record: LaunchRecord, kind: AttemptKind) {
   const { savedSignature, savedBlockhash, savedLastValidBlockHeight } = attemptLifetime(record, kind);
   if (!savedBlockhash || !savedLastValidBlockHeight) return;
 
@@ -359,7 +388,7 @@ async function assertAttemptMayRetry(client: PactClient, record: LaunchRecord, k
 }
 
 async function signSendTracked(
-  client: PactClient,
+  client: PactVerityClient,
   payer: TransactionSigner,
   instructions: Instruction[],
   onSigned: (attempt: { signature: string; blockhash: string; lastValidBlockHeight: string }) => void,
@@ -415,7 +444,7 @@ async function signSendTracked(
 }
 
 export function OwnerTokenLaunch() {
-  const client = useMemo(() => createPactClient(), []);
+  const client = useMemo(() => createPactVerityClient(), []);
   const walletStatus = useWalletStatus(client);
   const wallets = useWallets(client);
   const connected = useConnectedWallet(client);
@@ -442,7 +471,9 @@ export function OwnerTokenLaunch() {
           const verified = { ...record, stage: "verified" as const };
           saveRecord(verified);
           setRecord(verified);
-          setStatus("Verified from Solana: the fixed PACT supply and treasury account match the specification.");
+          setStatus("Verified from Solana: the fixed PVTY supply and treasury account match the specification.");
+        } else if (next.phase === "metadata-migration") {
+          setStatus(`The token supply is secure. On-chain branding still reads ${next.currentName} / ${next.currentSymbol}; connect the owner wallet to update it to ${TOKEN_CONFIG.name} / ${TOKEN_CONFIG.symbol}.`);
         } else if (next.phase === "ready") {
           const created = { ...record, stage: "created" as const };
           saveRecord(created);
@@ -453,9 +484,9 @@ export function OwnerTokenLaunch() {
         } else if (next.phase === "prefunded") {
           setStatus("The canonical address contains only a prefunded empty System account. The owner transaction can safely allocate and initialize that same address.");
         } else if (record.createAttemptedAt) {
-          setStatus("The canonical mint is not visible at finality yet. Keep reconciling the same address; no second PACT identity can be generated.");
+          setStatus("The canonical mint is not visible at finality yet. Keep reconciling the same address; no second PVTY identity can be generated.");
         } else {
-          setStatus("The canonical PACT mint address is unused and ready for the authorised owner transaction.");
+          setStatus("The canonical PVTY mint address is unused and ready for the authorised owner transaction.");
         }
       })
       .catch((error: unknown) => {
@@ -498,7 +529,7 @@ export function OwnerTokenLaunch() {
 
   function downloadRecoveryRecord(current: LaunchRecord) {
     const payload = JSON.stringify({
-      project: "PactLayer",
+      project: "PactVerity",
       network: "solana-mainnet",
       ownerWallet: TOKEN_CONFIG.ownerWallet,
       mint: current.mint,
@@ -509,13 +540,16 @@ export function OwnerTokenLaunch() {
       finalizeSignature: current.finalizeSignature ?? null,
       finalizeBlockhash: current.finalizeBlockhash ?? null,
       finalizeLastValidBlockHeight: current.finalizeLastValidBlockHeight ?? null,
+      metadataSignature: current.metadataSignature ?? null,
+      metadataBlockhash: current.metadataBlockhash ?? null,
+      metadataLastValidBlockHeight: current.metadataLastValidBlockHeight ?? null,
       exportedAt: new Date().toISOString(),
       notice: "This file contains public recovery identifiers only. It contains no private key or seed phrase.",
     }, null, 2);
     const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `pactlayer-mint-recovery-${current.mint}.json`;
+    link.download = `pactverity-mint-recovery-${current.mint}.json`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
   }
@@ -531,7 +565,9 @@ export function OwnerTokenLaunch() {
         const verified = { ...record, stage: "verified" as const };
         saveRecord(verified);
         setRecord(verified);
-        setStatus("Verified from Solana: exactly 50,000,000 PACT exist, both token authorities are removed and the treasury account holds the full supply.");
+        setStatus("Verified from Solana: exactly 50,000,000 PVTY exist, both token authorities are removed and the treasury account holds the full supply.");
+      } else if (next.phase === "metadata-migration") {
+        setStatus(`Supply and authorities are verified. Approve the metadata-only migration from ${next.currentName} / ${next.currentSymbol} to ${TOKEN_CONFIG.name} / ${TOKEN_CONFIG.symbol}.`);
       } else if (next.phase === "ready") {
         const created = { ...record, stage: "created" as const };
         saveRecord(created);
@@ -542,7 +578,7 @@ export function OwnerTokenLaunch() {
       } else if (next.phase === "prefunded") {
         setStatus("The canonical address is an empty prefunded System account. Creation will top it up if needed, then allocate and assign it using the owner signature.");
       } else {
-        setStatus("The canonical mint is not visible at finality. Reconcile this same address before retrying; a different PACT identity cannot be generated by this console.");
+        setStatus("The canonical mint is not visible at finality. Reconcile this same address before retrying; a different PVTY identity cannot be generated by this console.");
       }
     } catch (error) {
       setStatus(`Solana verification was unavailable: ${errorMessage(error)}`);
@@ -614,8 +650,8 @@ export function OwnerTokenLaunch() {
     setRecord(attempting);
     setStatus(
       inspected.freezeAuthorityActive
-        ? "Awaiting one wallet approval: create the owner treasury account, mint exactly 50 million PACT, then permanently remove mint and freeze authority in the same transaction."
-        : "Awaiting one wallet approval: create the owner treasury account, mint exactly 50 million PACT, then permanently remove mint authority in the same transaction. Freeze authority was absent from creation.",
+        ? "Awaiting one wallet approval: create the owner treasury account, mint exactly 50 million PVTY, then permanently remove mint and freeze authority in the same transaction."
+        : "Awaiting one wallet approval: create the owner treasury account, mint exactly 50 million PVTY, then permanently remove mint authority in the same transaction. Freeze authority was absent from creation.",
     );
     let signedAttempt: LaunchRecord = attempting;
     const transactionSignature = await signSendTracked(client, signer, instructions, (tracked) => {
@@ -647,7 +683,7 @@ export function OwnerTokenLaunch() {
     const verified: LaunchRecord = { ...sent, stage: "verified" };
     saveRecord(verified);
     setRecord(verified);
-    setStatus("Verified from Solana: exactly 50,000,000 PACT exist, mint authority is permanently removed and freeze authority is absent.");
+    setStatus("Verified from Solana: exactly 50,000,000 PVTY exist, mint authority is permanently removed and freeze authority is absent.");
   }
 
   async function createMint() {
@@ -676,7 +712,7 @@ export function OwnerTokenLaunch() {
         const verified: LaunchRecord = { ...record, stage: "verified" };
         saveRecord(verified);
         setRecord(verified);
-        setStatus("The canonical PACT mint already exists and matches finalized state. No creation transaction was submitted.");
+        setStatus("The canonical PVTY mint already exists and matches finalized state. No creation transaction was submitted.");
         return;
       }
       if (existing.phase === "ready") {
@@ -841,6 +877,82 @@ export function OwnerTokenLaunch() {
     }
   }
 
+  async function migrateMetadata() {
+    if (!ownerConnected || !connected?.signer) {
+      setStatus("Connect the authorised signing wallet first.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const inspected = await inspectMint(client, CANONICAL_MINT);
+      setChainState(inspected);
+      if (inspected.phase === "verified") {
+        setStatus(`On-chain metadata already reads ${TOKEN_CONFIG.name} / ${TOKEN_CONFIG.symbol}. No transaction was submitted.`);
+        return;
+      }
+      if (inspected.phase !== "metadata-migration") {
+        throw new Error(inspected.phase === "invalid" ? inspected.reason : "The finalized fixed-supply token must be verified before metadata can be updated.");
+      }
+      await assertAttemptMayRetry(client, record, "metadata");
+      const ownerSigner = connected.signer as TransactionSigner;
+      const metadataAuthorityMeta: AccountSignerMeta = {
+        address: ownerSigner.address,
+        role: AccountRole.READONLY_SIGNER,
+        signer: ownerSigner,
+      };
+      const metadataInstruction: Instruction = {
+        programAddress: METADATA_PROGRAM_ADDRESS,
+        accounts: [
+          { address: address(CANONICAL_METADATA), role: AccountRole.WRITABLE },
+          metadataAuthorityMeta,
+        ],
+        data: getUpdateMetadataAccountV2InstructionDataSerializer().serialize({
+          data: {
+            name: TOKEN_CONFIG.name,
+            symbol: TOKEN_CONFIG.symbol,
+            uri: TOKEN_CONFIG.metadataUri,
+            sellerFeeBasisPoints: 0,
+            creators: null,
+            collection: null,
+            uses: null,
+          },
+          newUpdateAuthority: null,
+          primarySaleHappened: null,
+          isMutable: true,
+        }),
+      };
+      const attempting: LaunchRecord = { ...record, metadataAttemptedAt: Date.now() };
+      saveRecord(attempting);
+      setRecord(attempting);
+      setStatus(`Awaiting Phantom approval for a metadata-only update to ${TOKEN_CONFIG.name} / ${TOKEN_CONFIG.symbol}. Supply, balances and token authorities cannot change in this transaction.`);
+      let signedAttempt = attempting;
+      const transactionSignature = await signSendTracked(client, ownerSigner, [metadataInstruction], (tracked) => {
+        signedAttempt = {
+          ...attempting,
+          metadataSignature: tracked.signature,
+          metadataBlockhash: tracked.blockhash,
+          metadataLastValidBlockHeight: tracked.lastValidBlockHeight,
+        };
+        saveRecord(signedAttempt);
+        setRecord(signedAttempt);
+      });
+      const sent = { ...signedAttempt, metadataSignature: transactionSignature };
+      saveRecord(sent);
+      setRecord(sent);
+      setStatus("Metadata update confirmed. Waiting for finalized Solana verification…");
+      const verifiedState = await waitForChainPhase(client, CANONICAL_MINT, "verified");
+      setChainState(verifiedState);
+      if (verifiedState.phase !== "verified") {
+        throw new Error(verifiedState.phase === "invalid" ? verifiedState.reason : "The update is not finalized yet. Use Reconcile before retrying.");
+      }
+      setStatus(`Verified from Solana: the token is now ${TOKEN_CONFIG.name} / ${TOKEN_CONFIG.symbol}.`);
+    } catch (error) {
+      setStatus(errorMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const displayedStatus = connectAction.error
     ? errorMessage(connectAction.error)
     : connectedWallet && !ownerConnected
@@ -852,7 +964,7 @@ export function OwnerTokenLaunch() {
       <div className="launch-console-head">
         <div>
           <p className="section-index">Owner-only mainnet action</p>
-          <h2>Verify the real PACT mint</h2>
+          <h2>Verify the real PVTY mint</h2>
           <p>
             Finalized Solana state is the source of truth. This console checks the canonical mint, metadata, fixed supply, removed authorities and treasury account. It never asks for the owner&apos;s seed phrase, private key or recovery words.
           </p>
@@ -861,7 +973,7 @@ export function OwnerTokenLaunch() {
       </div>
 
       <dl className="launch-spec">
-        <div><dt>Name / symbol</dt><dd>PactLayer / PACT</dd></div>
+        <div><dt>Name / symbol</dt><dd>PactVerity / PVTY</dd></div>
         <div><dt>Total supply</dt><dd>50,000,000</dd></div>
         <div><dt>Decimals</dt><dd>9</dd></div>
         <div><dt>Token program</dt><dd>Original SPL Token Program</dd></div>
@@ -870,7 +982,7 @@ export function OwnerTokenLaunch() {
         <div><dt>Metadata authority</dt><dd>Published owner wallet; retained for corrections</dd></div>
         <div><dt>Owner wallet</dt><dd className="wallet-value">{TOKEN_CONFIG.ownerWallet}</dd></div>
         <div><dt>Canonical mint</dt><dd className="wallet-value">{CANONICAL_MINT}</dd></div>
-        <div><dt>Public derivation seed</dt><dd>{TOKEN_CONFIG.canonicalMintSeed}</dd></div>
+        <div><dt>Immutable legacy derivation seed</dt><dd>{TOKEN_CONFIG.canonicalMintSeed}</dd></div>
       </dl>
 
       <div className="launch-recovery" role="status">
@@ -878,6 +990,7 @@ export function OwnerTokenLaunch() {
         <strong>{record.mint}</strong>
         {record.createSignature ? <small>Create transaction: {record.createSignature}</small> : null}
         {record.finalizeSignature ? <small>Final transaction: {record.finalizeSignature}</small> : null}
+        {record.metadataSignature ? <small>Metadata transaction: {record.metadataSignature}</small> : null}
         <div>
           <button className="button button-secondary" type="button" onClick={() => downloadRecoveryRecord(record)}>
             Download public recovery file
@@ -891,8 +1004,8 @@ export function OwnerTokenLaunch() {
 
       {!TOKEN_CONFIG.mainnetMintEnabled ? (
         <div className="launch-gate" role="status">
-          <strong>Mainnet execution locked</strong>
-          <p>{TOKEN_CONFIG.mainnetMintBlocker} The console will not request a mainnet signature until both gates are complete and the verified build is republished.</p>
+          <strong>Additional minting permanently locked</strong>
+          <p>{TOKEN_CONFIG.mainnetMintBlocker} The separate owner-only metadata migration remains available because it cannot alter supply, balances or token authorities.</p>
         </div>
       ) : null}
 
@@ -946,6 +1059,16 @@ export function OwnerTokenLaunch() {
         <small>Minimum launch buffer: {MINIMUM_LAUNCH_BALANCE} SOL</small>
       </div>
 
+      {chainState.phase === "metadata-migration" ? (
+        <div className="launch-gate" role="status">
+          <strong>On-chain brand update ready</strong>
+          <p>The fixed supply, treasury balance and removed token authorities are verified. This owner-signed action changes only the Metaplex name, symbol and metadata URI from {chainState.currentName} / {chainState.currentSymbol} to {TOKEN_CONFIG.name} / {TOKEN_CONFIG.symbol}.</p>
+          <button className="button button-primary launch-button" type="button" onClick={() => void migrateMetadata()} disabled={busy || !ownerConnected}>
+            {busy ? "Updating metadata…" : `Update token to ${TOKEN_CONFIG.name} / ${TOKEN_CONFIG.symbol}`}
+          </button>
+        </div>
+      ) : null}
+
       {record && chainState.phase === "verified" ? (
         <div className="launch-success" role="status">
           <span>Verified from finalized Solana state</span>
@@ -960,7 +1083,7 @@ export function OwnerTokenLaunch() {
         <>
           <label className="launch-confirm">
             <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
-            <span>I understand that exactly 50,000,000 PACT will be created and that removing token authorities is permanent.</span>
+            <span>I understand that exactly 50,000,000 PVTY will be created and that removing token authorities is permanent.</span>
           </label>
           <div className="launch-recovery-actions">
             {chainState.phase === "ready" ? (
@@ -970,7 +1093,7 @@ export function OwnerTokenLaunch() {
             ) : null}
             {chainState.phase === "missing" || chainState.phase === "prefunded" ? (
             <button className="button button-primary launch-button" type="button" onClick={() => void createMint()} disabled={busy || !ownerConnected || !confirmed || !TOKEN_CONFIG.mainnetMintEnabled || (balance ?? 0) < MINIMUM_LAUNCH_BALANCE}>
-              {!TOKEN_CONFIG.mainnetMintEnabled ? "Mainnet signing locked—rehearsal pending" : busy ? "Creating PACT…" : "Create 50,000,000 PACT on mainnet"}
+              {!TOKEN_CONFIG.mainnetMintEnabled ? "Mainnet signing locked—rehearsal pending" : busy ? "Creating PVTY…" : "Create 50,000,000 PVTY on mainnet"}
             </button>
             ) : null}
           </div>
@@ -980,7 +1103,7 @@ export function OwnerTokenLaunch() {
       <p className="launch-status" role="status" aria-live="polite">{displayedStatus}</p>
       <div className="launch-warning">
         <strong>This creates the token—not a sale.</strong>
-        <p>This one-time console reads and broadcasts through PactLayer&apos;s restricted same-site Solana relay. Every request is limited to the published owner, mint, metadata and treasury accounts, and each signed transaction must cryptographically match the exact published mint ceremony before broadcast. The relay never receives a wallet secret. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. The public SOL purchase function remains locked until a verified atomic sale program, funded PACT vault, independent audit and complete operator and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
+        <p>This one-time console reads and broadcasts through PactVerity&apos;s restricted same-site Solana relay. Every request is limited to the published owner, mint, metadata and treasury accounts, and each signed transaction must cryptographically match the exact published mint ceremony before broadcast. The relay never receives a wallet secret. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. The public SOL purchase function remains locked until a verified atomic sale program, funded PVTY vault, independent audit and complete operator and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
       </div>
     </div>
   );

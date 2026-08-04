@@ -14,9 +14,9 @@ const mobileNavItems = [
 
 export function Brand() {
   return (
-    <Link className="brand" href="/" aria-label="PactLayer home">
+    <Link className="brand" href="/" aria-label="PactVerity home">
       <span className="brand-mark" aria-hidden="true"><i /></span>
-      <span>PACTLAYER</span>
+      <span>PACTVERITY</span>
     </Link>
   );
 }
@@ -94,8 +94,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="shell footer-bottom">
-        <span>© 2026 PactLayer. Proof Engine, API beta and simulator operational.</span>
-        <span>PACT fixed supply is live on Solana. Public purchase remains disabled.</span>
+        <span>© 2026 PactVerity. Proof Engine, API beta and simulator operational.</span>
+        <span>PVTY fixed supply is live on Solana. Public purchase remains disabled.</span>
       </div>
     </footer>
   );

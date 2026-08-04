@@ -7,21 +7,21 @@ export async function GET() {
     const outputHash = "0".repeat(64);
     const receipt = await createReceiptFromUnknown({
       agreementId: "health-self-test-v1",
-      serviceName: "PactLayer known-answer test",
-      providerReference: "pactlayer.health",
+      serviceName: "PactVerity known-answer test",
+      providerReference: "pactverity.health",
       buyerReference: "public-health-endpoint",
       issuedAt: "2026-08-04T00:00:00.000Z",
       criteria: { maxLatencyMs: 100, minUptimeBps: 9900, maxFreshnessSeconds: 60, expectedOutputSha256: outputHash },
       evidence: { measuredLatencyMs: 42, uptimeBps: 9999, freshnessSeconds: 10, observedOutputSha256: outputHash, observedAt: "2026-08-04T00:00:00.000Z" },
     });
     const verification = await verifyReceipt(receipt);
-    const simulation = await runProtocolSimulation({ agreementCount: 1_000, averageNotionalUsdCents: 10_000, seed: "PACT-HEALTH-V1" });
+    const simulation = await runProtocolSimulation({ agreementCount: 1_000, averageNotionalUsdCents: 10_000, seed: "PVTY-HEALTH-V1" });
     const checksPassed = receipt.checks.filter((check) => check.status === "pass").length;
     const healthy = verification.valid && checksPassed === 4 && simulation.checksEvaluated === "4000";
     return apiJson({
-      schema: "pactlayer.health.v1",
+      schema: "pactverity.health.v1",
       status: healthy ? "operational" : "degraded",
-      service: "PactLayer Technology Layer",
+      service: "PactVerity Technology Layer",
       apiVersion: "v1",
       engineVersion: ENGINE_VERSION,
       simulatorVersion: SIMULATOR_VERSION,
@@ -54,9 +54,11 @@ export async function GET() {
           mainnetPrograms: "not_deployed",
         },
         solanaSettlement: "not_deployed",
-        pactMint: "not_created",
-        pactCanonicalMint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
-        ownerMintSigning: "enabled",
+        pvtyMint: "finalized_fixed_supply",
+        pvtyCanonicalMint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+        mintAndFreezeAuthorities: "removed",
+        ownerMintSigning: "permanently_disabled",
+        metadataMigrationSigning: "owner_only",
         publicSale: "disabled",
       },
       custody: "none",
@@ -65,9 +67,9 @@ export async function GET() {
     }, healthy ? 200 : 503, "public, max-age=30");
   } catch {
     return apiJson({
-      schema: "pactlayer.health.v1",
+      schema: "pactverity.health.v1",
       status: "unavailable",
-      service: "PactLayer Technology Layer",
+      service: "PactVerity Technology Layer",
       statement: "Known-answer self-test did not complete.",
     }, 503, "no-store");
   }

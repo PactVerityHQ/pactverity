@@ -2,9 +2,9 @@ use anchor_lang::prelude::*;
 
 use crate::SaleError;
 
-/// Returns PACT base units for an exact lamport input.
+/// Returns PVTY base units for an exact lamport input.
 ///
-/// The immutable rate is an integer number of PACT base units per lamport.
+/// The immutable rate is an integer number of PVTY base units per lamport.
 pub fn quote_tokens(lamports_in: u64, token_base_units_per_lamport: u64) -> Result<u64> {
     require!(lamports_in > 0, SaleError::InvalidAmount);
     require!(
@@ -32,7 +32,7 @@ mod tests {
         let rate = 15_000;
         assert_eq!(
             quote_tokens(crate::LAMPORTS_PER_SOL, rate).unwrap(),
-            15_000 * crate::PACT_BASE_UNITS
+            15_000 * crate::PVTY_BASE_UNITS
         );
     }
 

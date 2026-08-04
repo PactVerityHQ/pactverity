@@ -3,7 +3,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "Use cases",
-  description: "Operational PactLayer Proof Engine and Receipt API checks, a deterministic synthetic simulator and future machine-verifiable service categories.",
+  description: "Operational PactVerity Proof Engine and Receipt API checks, a deterministic synthetic simulator and future machine-verifiable service categories.",
 };
 
 const cases = [
@@ -23,7 +23,7 @@ export default function UseCasesPage() {
         index="02"
         label="Use cases"
         title="Protect what software can measure."
-        intro="PactLayer starts with digital services whose success conditions can be written before payment and rechecked deterministically from supplied evidence after delivery."
+        intro="PactVerity starts with digital services whose success conditions can be written before payment and rechecked deterministically from supplied evidence after delivery."
       />
       <StatusBanner tone="blue"><strong>Working technology:</strong><span>Proof Engine v1 and the public stateless Receipt API beta perform deterministic checks for maximum latency, minimum uptime, maximum data freshness and an optional SHA-256 output hash. The scenario simulator is also live at Technology. These operational off-chain tools move no funds and are not evidence of customers, integrations, revenue or adoption.</span></StatusBanner>
       <section className="content-section shell">
@@ -41,7 +41,7 @@ export default function UseCasesPage() {
       <section className="content-section shell">
         <SectionTitle index="02 / Example" title="A measurable API receipt, in plain English." text="This logic is implemented in Proof Engine v1 and the public Receipt API beta. Both evaluate user-supplied evidence; neither independently collects measurements nor moves funds." />
         <table className="data-table">
-          <caption className="sr-only">Working PactLayer API evidence receipt inputs and outputs</caption>
+          <caption className="sr-only">Working PactVerity API evidence receipt inputs and outputs</caption>
           <tbody>
             <tr><th scope="row">Agreement records</th><td>Maximum latency, minimum uptime, maximum data age and an optional expected-output digest.</td></tr>
             <tr><th scope="row">Evidence supplies</th><td>Measured latency, measured uptime, data age, evidence timestamp and optional observed output.</td></tr>
@@ -56,7 +56,7 @@ export default function UseCasesPage() {
         <div className="callout"><h3>Inspect the model and its digest.</h3><p>Change the agreement count, nominal amount or seed, then reproduce the scenario. The simulator performs computation only and never creates a financial transaction.</p><NextLink href="/technology">Open technology status and simulator</NextLink></div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="04 / Not suitable first" title="Some outcomes cannot be reduced to a clean proof." text="PactLayer should not imply certainty where evidence remains subjective, incomplete or high stakes." />
+        <SectionTitle index="04 / Not suitable first" title="Some outcomes cannot be reduced to a clean proof." text="PactVerity should not imply certainty where evidence remains subjective, incomplete or high stakes." />
         <div className="content-grid-2">
           <article className="content-card highlight"><div className="card-kicker"><span>Good fit</span><span>✓</span></div><h3>Pre-agreed machine tests</h3><p>Latency, availability, timestamps, signatures, hashes, schemas and deterministic output with bounded exposure.</p></article>
           <article className="content-card"><div className="card-kicker"><span>Not an initial fit</span><span>×</span></div><h3>Subjective or safety-critical judgement</h3><p>Creative quality, medical or legal conclusions, physical delivery and open-ended claims of factual truth.</p></article>

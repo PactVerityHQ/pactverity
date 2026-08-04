@@ -170,7 +170,7 @@ how the Solana loader authority is held.
 
 - Identity, sanctions, consumer protection, licensing, tax, and jurisdictional
   restrictions.
-- PACT minting, token sale, price promises, SOL custody, swaps, liquidity, and
+- PVTY minting, token sale, price promises, SOL custody, swaps, liquidity, and
   market manipulation.
 - Objective verification of real-world work.
 - Front-end wallet safety, compromised browser extensions, phishing, RPC

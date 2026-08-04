@@ -1,7 +1,7 @@
 export function AssuranceFlow() {
   return (
     <figure className="assurance-panel" role="img" aria-labelledby="assurance-flow-caption">
-      <figcaption className="sr-only" id="assurance-flow-caption">PactLayer Proof Engine flow: define measurable rules, supply evidence, run deterministic checks and export a verifiable receipt.</figcaption>
+      <figcaption className="sr-only" id="assurance-flow-caption">PactVerity Proof Engine flow: define measurable rules, supply evidence, run deterministic checks and export a verifiable receipt.</figcaption>
       <div className="panel-label">01 / Working engine flow</div>
       <div className="diagram-canvas">
         <div className="flow-card flow-buyer">

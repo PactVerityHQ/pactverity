@@ -16,22 +16,22 @@ pub const CONFIG_SEED: &[u8] = b"sale-config";
 pub const VAULT_SEED: &[u8] = b"sale-vault";
 pub const BUYER_SEED: &[u8] = b"buyer-state";
 
-pub const PACT_DECIMALS: u8 = 9;
-pub const PACT_BASE_UNITS: u64 = 1_000_000_000;
+pub const PVTY_DECIMALS: u8 = 9;
+pub const PVTY_BASE_UNITS: u64 = 1_000_000_000;
 pub const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
-pub const TOTAL_PACT_SUPPLY: u64 = 50_000_000 * PACT_BASE_UNITS;
-/// Recommended first launch: 2% of the fixed PACT supply.
-pub const DEFAULT_CANARY_INVENTORY: u64 = 1_000_000 * PACT_BASE_UNITS;
+pub const TOTAL_PVTY_SUPPLY: u64 = 50_000_000 * PVTY_BASE_UNITS;
+/// Recommended first launch: 2% of the fixed PVTY supply.
+pub const DEFAULT_CANARY_INVENTORY: u64 = 1_000_000 * PVTY_BASE_UNITS;
 /// Hard program ceiling: the full 5% community/liquidity allocation.
-pub const MAX_SALE_INVENTORY: u64 = 2_500_000 * PACT_BASE_UNITS;
+pub const MAX_SALE_INVENTORY: u64 = 2_500_000 * PVTY_BASE_UNITS;
 pub const MIN_SALE_DURATION_SECONDS: i64 = 3_600;
 pub const MAX_SALE_DURATION_SECONDS: i64 = 90 * 24 * 3_600;
 
 #[program]
-pub mod pact_sale {
+pub mod pactverity_sale {
     use super::*;
 
-    /// Creates one immutable sale configuration for the fixed PACT mint.
+    /// Creates one immutable sale configuration for the fixed PVTY mint.
     ///
     /// Treasury, admin, start/end timestamps and caps cannot be changed after
     /// this instruction. The sale starts paused and inactive; its rate is
@@ -69,7 +69,7 @@ pub mod pact_sale {
 
         let config = &mut ctx.accounts.config;
         config.admin = ctx.accounts.admin.key();
-        config.pact_mint = ctx.accounts.pact_mint.key();
+        config.pvty_mint = ctx.accounts.pvty_mint.key();
         config.treasury = ctx.accounts.treasury.key();
         config.vault = ctx.accounts.vault.key();
         // The immutable rate is committed only during activation, after the
@@ -89,7 +89,7 @@ pub mod pact_sale {
         emit!(SaleInitialized {
             config: config.key(),
             admin: config.admin,
-            pact_mint: config.pact_mint,
+            pvty_mint: config.pvty_mint,
             treasury: config.treasury,
             vault: config.vault,
             inventory_cap: config.inventory_cap,
@@ -101,7 +101,7 @@ pub mod pact_sale {
         Ok(())
     }
 
-    /// Transfers already-minted PACT into the program vault. Funding is only
+    /// Transfers already-minted PVTY into the program vault. Funding is only
     /// possible before activation and cannot exceed the configured allocation.
     pub fn fund_sale(ctx: Context<FundSale>, amount: u64) -> Result<()> {
         require!(!ctx.accounts.config.activated, SaleError::AlreadyActivated);
@@ -115,14 +115,14 @@ pub mod pact_sale {
 
         let cpi_accounts = TransferChecked {
             from: ctx.accounts.source.to_account_info(),
-            mint: ctx.accounts.pact_mint.to_account_info(),
+            mint: ctx.accounts.pvty_mint.to_account_info(),
             to: ctx.accounts.vault.to_account_info(),
             authority: ctx.accounts.admin.to_account_info(),
         };
         token::transfer_checked(
             CpiContext::new(ctx.accounts.token_program.to_account_info(), cpi_accounts),
             amount,
-            PACT_DECIMALS,
+            PVTY_DECIMALS,
         )?;
 
         emit!(InventoryFunded {
@@ -192,7 +192,7 @@ pub mod pact_sale {
     }
 
     /// Atomically transfers an exact SOL input to the immutable treasury and
-    /// sends the quoted PACT output from the PDA vault to the buyer's ATA.
+    /// sends the quoted PVTY output from the PDA vault to the buyer's ATA.
     pub fn buy_exact_in(
         ctx: Context<BuyExactIn>,
         lamports_in: u64,
@@ -255,7 +255,7 @@ pub mod pact_sale {
             lamports_in,
         )?;
 
-        let mint_key = ctx.accounts.pact_mint.key();
+        let mint_key = ctx.accounts.pvty_mint.key();
         let config_bump = [ctx.accounts.config.bump];
         let signer_seeds: &[&[u8]] = &[CONFIG_SEED, mint_key.as_ref(), &config_bump];
         let signer = &[signer_seeds];
@@ -264,14 +264,14 @@ pub mod pact_sale {
                 ctx.accounts.token_program.to_account_info(),
                 TransferChecked {
                     from: ctx.accounts.vault.to_account_info(),
-                    mint: ctx.accounts.pact_mint.to_account_info(),
+                    mint: ctx.accounts.pvty_mint.to_account_info(),
                     to: ctx.accounts.buyer_token_account.to_account_info(),
                     authority: ctx.accounts.config.to_account_info(),
                 },
                 signer,
             ),
             tokens_out,
-            PACT_DECIMALS,
+            PVTY_DECIMALS,
         )?;
 
         let config = &mut ctx.accounts.config;
@@ -310,7 +310,7 @@ pub mod pact_sale {
         let amount = ctx.accounts.vault.amount;
         require!(amount > 0, SaleError::NothingToWithdraw);
 
-        let mint_key = ctx.accounts.pact_mint.key();
+        let mint_key = ctx.accounts.pvty_mint.key();
         let config_bump = [ctx.accounts.config.bump];
         let signer_seeds: &[&[u8]] = &[CONFIG_SEED, mint_key.as_ref(), &config_bump];
         let signer = &[signer_seeds];
@@ -319,14 +319,14 @@ pub mod pact_sale {
                 ctx.accounts.token_program.to_account_info(),
                 TransferChecked {
                     from: ctx.accounts.vault.to_account_info(),
-                    mint: ctx.accounts.pact_mint.to_account_info(),
+                    mint: ctx.accounts.pvty_mint.to_account_info(),
                     to: ctx.accounts.destination.to_account_info(),
                     authority: ctx.accounts.config.to_account_info(),
                 },
                 signer,
             ),
             amount,
-            PACT_DECIMALS,
+            PVTY_DECIMALS,
         )?;
 
         emit!(UnsoldWithdrawn {
@@ -348,17 +348,17 @@ pub struct InitializeSale<'info> {
     /// Immutable destination for all buyer SOL.
     pub treasury: SystemAccount<'info>,
     #[account(
-        constraint = pact_mint.decimals == PACT_DECIMALS @ SaleError::InvalidMintDecimals,
-        constraint = pact_mint.supply == TOTAL_PACT_SUPPLY @ SaleError::InvalidMintSupply,
-        constraint = pact_mint.mint_authority == COption::None @ SaleError::MintAuthorityNotRevoked,
-        constraint = pact_mint.freeze_authority == COption::None @ SaleError::FreezeAuthorityNotRevoked,
+        constraint = pvty_mint.decimals == PVTY_DECIMALS @ SaleError::InvalidMintDecimals,
+        constraint = pvty_mint.supply == TOTAL_PVTY_SUPPLY @ SaleError::InvalidMintSupply,
+        constraint = pvty_mint.mint_authority == COption::None @ SaleError::MintAuthorityNotRevoked,
+        constraint = pvty_mint.freeze_authority == COption::None @ SaleError::FreezeAuthorityNotRevoked,
     )]
-    pub pact_mint: Account<'info, Mint>,
+    pub pvty_mint: Account<'info, Mint>,
     #[account(
         init,
         payer = admin,
         space = 8 + SaleConfig::INIT_SPACE,
-        seeds = [CONFIG_SEED, pact_mint.key().as_ref()],
+        seeds = [CONFIG_SEED, pvty_mint.key().as_ref()],
         bump,
     )]
     pub config: Account<'info, SaleConfig>,
@@ -367,7 +367,7 @@ pub struct InitializeSale<'info> {
         payer = admin,
         seeds = [VAULT_SEED, config.key().as_ref()],
         bump,
-        token::mint = pact_mint,
+        token::mint = pvty_mint,
         token::authority = config,
     )]
     pub vault: Account<'info, TokenAccount>,
@@ -379,26 +379,26 @@ pub struct InitializeSale<'info> {
 #[derive(Accounts)]
 pub struct FundSale<'info> {
     #[account(
-        seeds = [CONFIG_SEED, pact_mint.key().as_ref()],
+        seeds = [CONFIG_SEED, pvty_mint.key().as_ref()],
         bump = config.bump,
         has_one = admin,
-        has_one = pact_mint,
+        has_one = pvty_mint,
         has_one = vault,
     )]
     pub config: Account<'info, SaleConfig>,
     pub admin: Signer<'info>,
-    #[account(address = config.pact_mint)]
-    pub pact_mint: Account<'info, Mint>,
+    #[account(address = config.pvty_mint)]
+    pub pvty_mint: Account<'info, Mint>,
     #[account(
         mut,
-        constraint = source.mint == pact_mint.key() @ SaleError::TokenAccountMintMismatch,
+        constraint = source.mint == pvty_mint.key() @ SaleError::TokenAccountMintMismatch,
         constraint = source.owner == admin.key() @ SaleError::TokenAccountOwnerMismatch,
     )]
     pub source: Account<'info, TokenAccount>,
     #[account(
         mut,
         address = config.vault,
-        token::mint = pact_mint,
+        token::mint = pvty_mint,
         token::authority = config,
     )]
     pub vault: Account<'info, TokenAccount>,
@@ -409,7 +409,7 @@ pub struct FundSale<'info> {
 pub struct AdminWithVault<'info> {
     #[account(
         mut,
-        seeds = [CONFIG_SEED, config.pact_mint.as_ref()],
+        seeds = [CONFIG_SEED, config.pvty_mint.as_ref()],
         bump = config.bump,
         has_one = admin,
         has_one = vault,
@@ -427,7 +427,7 @@ pub struct AdminWithVault<'info> {
 pub struct AdminOnly<'info> {
     #[account(
         mut,
-        seeds = [CONFIG_SEED, config.pact_mint.as_ref()],
+        seeds = [CONFIG_SEED, config.pvty_mint.as_ref()],
         bump = config.bump,
         has_one = admin,
     )]
@@ -441,28 +441,28 @@ pub struct BuyExactIn<'info> {
     pub buyer: Signer<'info>,
     #[account(
         mut,
-        seeds = [CONFIG_SEED, pact_mint.key().as_ref()],
+        seeds = [CONFIG_SEED, pvty_mint.key().as_ref()],
         bump = config.bump,
-        has_one = pact_mint,
+        has_one = pvty_mint,
         has_one = treasury,
         has_one = vault,
     )]
     pub config: Account<'info, SaleConfig>,
     #[account(mut, address = config.treasury)]
     pub treasury: SystemAccount<'info>,
-    #[account(address = config.pact_mint)]
-    pub pact_mint: Account<'info, Mint>,
+    #[account(address = config.pvty_mint)]
+    pub pvty_mint: Account<'info, Mint>,
     #[account(
         mut,
         address = config.vault,
-        token::mint = pact_mint,
+        token::mint = pvty_mint,
         token::authority = config,
     )]
     pub vault: Account<'info, TokenAccount>,
     #[account(
         init_if_needed,
         payer = buyer,
-        associated_token::mint = pact_mint,
+        associated_token::mint = pvty_mint,
         associated_token::authority = buyer,
     )]
     pub buyer_token_account: Account<'info, TokenAccount>,
@@ -483,26 +483,26 @@ pub struct BuyExactIn<'info> {
 #[derive(Accounts)]
 pub struct WithdrawUnsold<'info> {
     #[account(
-        seeds = [CONFIG_SEED, pact_mint.key().as_ref()],
+        seeds = [CONFIG_SEED, pvty_mint.key().as_ref()],
         bump = config.bump,
         has_one = admin,
-        has_one = pact_mint,
+        has_one = pvty_mint,
         has_one = vault,
     )]
     pub config: Account<'info, SaleConfig>,
     pub admin: Signer<'info>,
-    #[account(address = config.pact_mint)]
-    pub pact_mint: Account<'info, Mint>,
+    #[account(address = config.pvty_mint)]
+    pub pvty_mint: Account<'info, Mint>,
     #[account(
         mut,
         address = config.vault,
-        token::mint = pact_mint,
+        token::mint = pvty_mint,
         token::authority = config,
     )]
     pub vault: Account<'info, TokenAccount>,
     #[account(
         mut,
-        constraint = destination.mint == pact_mint.key() @ SaleError::TokenAccountMintMismatch,
+        constraint = destination.mint == pvty_mint.key() @ SaleError::TokenAccountMintMismatch,
         constraint = destination.owner == admin.key() @ SaleError::TokenAccountOwnerMismatch,
     )]
     pub destination: Account<'info, TokenAccount>,
@@ -513,7 +513,7 @@ pub struct WithdrawUnsold<'info> {
 #[derive(InitSpace)]
 pub struct SaleConfig {
     pub admin: Pubkey,
-    pub pact_mint: Pubkey,
+    pub pvty_mint: Pubkey,
     pub treasury: Pubkey,
     pub vault: Pubkey,
     pub token_base_units_per_lamport: u64,
@@ -543,7 +543,7 @@ pub struct BuyerState {
 pub struct SaleInitialized {
     pub config: Pubkey,
     pub admin: Pubkey,
-    pub pact_mint: Pubkey,
+    pub pvty_mint: Pubkey,
     pub treasury: Pubkey,
     pub vault: Pubkey,
     pub inventory_cap: u64,
@@ -604,11 +604,11 @@ pub enum SaleError {
     SaleDurationTooShort,
     #[msg("The sale duration exceeds the maximum")]
     SaleDurationTooLong,
-    #[msg("The configured PACT-base-units-per-lamport rate is invalid")]
+    #[msg("The configured PVTY-base-units-per-lamport rate is invalid")]
     InvalidPrice,
     #[msg("The per-wallet cap is invalid")]
     InvalidWalletCap,
-    #[msg("The inventory cap must be between one base unit and 2,500,000 PACT")]
+    #[msg("The inventory cap must be between one base unit and 2,500,000 PVTY")]
     InvalidInventoryCap,
     #[msg("The amount must be greater than zero")]
     InvalidAmount,
@@ -638,17 +638,17 @@ pub enum SaleError {
     TotalCapExceeded,
     #[msg("The buyer's per-wallet cap would be exceeded")]
     WalletCapExceeded,
-    #[msg("The vault does not contain enough PACT")]
+    #[msg("The vault does not contain enough PVTY")]
     InsufficientInventory,
     #[msg("The requested pause state is already set")]
     PauseStateUnchanged,
-    #[msg("The PACT mint must use nine decimals")]
+    #[msg("The PVTY mint must use nine decimals")]
     InvalidMintDecimals,
-    #[msg("The PACT mint supply must equal exactly 50,000,000 PACT")]
+    #[msg("The PVTY mint supply must equal exactly 50,000,000 PVTY")]
     InvalidMintSupply,
-    #[msg("The PACT mint authority must be permanently revoked")]
+    #[msg("The PVTY mint authority must be permanently revoked")]
     MintAuthorityNotRevoked,
-    #[msg("The PACT freeze authority must be permanently revoked")]
+    #[msg("The PVTY freeze authority must be permanently revoked")]
     FreezeAuthorityNotRevoked,
     #[msg("The token account uses the wrong mint")]
     TokenAccountMintMismatch,

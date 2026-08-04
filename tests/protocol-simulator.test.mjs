@@ -8,22 +8,22 @@ import {
 test("reproduces the published $25 million synthetic scenario", async () => {
   const result = await runProtocolSimulation(DEFAULT_SIMULATION_INPUT);
   assert.equal(result.checksEvaluated, "1000000");
-  assert.equal(result.passedAgreements, "139389");
-  assert.equal(result.failedAgreements, "110611");
-  assert.equal(result.latencyFailures, "41429");
-  assert.equal(result.uptimeFailures, "40583");
-  assert.equal(result.freshnessFailures, "49454");
-  assert.equal(result.outputFailures, "1183");
+  assert.equal(result.passedAgreements, "139255");
+  assert.equal(result.failedAgreements, "110745");
+  assert.equal(result.latencyFailures, "40211");
+  assert.equal(result.uptimeFailures, "41285");
+  assert.equal(result.freshnessFailures, "50078");
+  assert.equal(result.outputFailures, "1188");
   assert.equal(result.simulatedNominalUsdCents, "2500000000");
   assert.equal(result.actualFundsMovedUsdCents, "0");
-  assert.equal(result.syntheticStreamHash, "936480cdeddf0c28eb4720b5930b5760979c4814a281d3d8965d2153de8dfece");
-  assert.equal(result.scenarioHash, "cb6a56ae0165779ef325188d4230950c4defac868b5c564b5fe898ea1ddaf6db");
+  assert.equal(result.syntheticStreamHash, "42e1184e33de07c057147f799f5d354d0811b3483c032ba1720a306eff1ac1c1");
+  assert.equal(result.scenarioHash, "eacd492eb4987aa6853286c85251b7d841d6aa3a6d07e05daae20b1d5979cce4");
 });
 
 test("is deterministic and conserves synthetic notional", async () => {
   const first = await runProtocolSimulation(DEFAULT_SIMULATION_INPUT);
   const second = await runProtocolSimulation({ ...DEFAULT_SIMULATION_INPUT });
-  const changed = await runProtocolSimulation({ ...DEFAULT_SIMULATION_INPUT, seed: "PACT-DEMO-2026-B" });
+  const changed = await runProtocolSimulation({ ...DEFAULT_SIMULATION_INPUT, seed: "PVTY-DEMO-2026-B" });
   assert.deepEqual(first, second);
   assert.notEqual(changed.syntheticStreamHash, first.syntheticStreamHash);
   assert.notEqual(changed.scenarioHash, first.scenarioHash);

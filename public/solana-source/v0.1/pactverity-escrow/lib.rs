@@ -19,7 +19,7 @@ use state::*;
 declare_id!("94w1hmUSaDyJYNb2EJyA5wGcccEvpF2nfqVqaBAKqiLU");
 
 #[program]
-pub mod pactlayer_escrow {
+pub mod pactverity_escrow {
     use super::*;
 
     pub fn initialize_config(ctx: Context<InitializeConfig>) -> Result<()> {

@@ -3,20 +3,20 @@
 ## Security properties intended by the source
 
 1. **No on-demand issuance.** Initialization accepts only the standard SPL
-   Token program, exactly nine decimals, exactly 50,000,000 PACT supply, and
+   Token program, exactly nine decimals, exactly 50,000,000 PVTY supply, and
    permanently revoked mint and freeze authorities. No mint CPI exists.
 2. **Bound inventory.** A sale cap is immutable and cannot exceed 2,500,000
-   PACT. Activation requires at least that amount in the PDA vault. Excess
+   PVTY. Activation requires at least that amount in the PDA vault. Excess
    direct deposits never raise the amount that can be sold.
-3. **Atomic exchange.** Buyer SOL and vault PACT move in one instruction and one
+3. **Atomic exchange.** Buyer SOL and vault PVTY move in one instruction and one
    transaction. Solana rollback semantics prevent a successful one-sided trade.
 4. **Immutable economics.** Treasury, mint, cap, wallet cap, start/end and the
    activation rate have no update instruction.
 5. **Checked arithmetic.** Quote multiplication uses `u128`; all downcasts and
    cumulative `u64` additions are checked. Division has a fixed, non-zero
-   denominator and rounds down to one PACT base unit.
+   denominator and rounds down to one PVTY base unit.
 6. **Slippage bound.** Every buyer must sign a non-zero `min_tokens_out`.
-7. **PDA isolation.** Configuration is unique per PACT mint. Buyer state is
+7. **PDA isolation.** Configuration is unique per PVTY mint. Buyer state is
    unique per configuration and signing wallet. The vault authority is the
    configuration PDA.
 8. **No early inventory withdrawal.** Remaining inventory is recoverable only
@@ -25,7 +25,7 @@
 ## Privileged powers
 
 The immutable admin can fund and activate before launch, pause/unpause during
-the window, and withdraw unsold PACT after the end. The admin cannot mint,
+the window, and withdraw unsold PVTY after the end. The admin cannot mint,
 change rate after activation, redirect buyer SOL, raise caps, extend the end, or
 withdraw sale inventory early. Use a disclosed multisig/program-governance
 authority for production rather than a single browser wallet.

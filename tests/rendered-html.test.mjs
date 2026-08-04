@@ -34,7 +34,10 @@ import {
   getSetAuthorityInstruction,
   parseInitializeMint2Instruction,
 } from "@solana-program/token";
-import { getCreateMetadataAccountV3InstructionDataSerializer } from "@metaplex-foundation/mpl-token-metadata";
+import {
+  getCreateMetadataAccountV3InstructionDataSerializer,
+  getUpdateMetadataAccountV2InstructionDataSerializer,
+} from "@metaplex-foundation/mpl-token-metadata";
 import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safety.ts";
 import {
   OwnerRpcInputError,
@@ -139,8 +142,8 @@ async function makeSignedCeremony(options = {}) {
     ],
     data: getCreateMetadataAccountV3InstructionDataSerializer().serialize({
       data: {
-        name: "PactLayer",
-        symbol: "PACT",
+        name: "PactVerity",
+        symbol: "PVTY",
         uri: options.metadataUri ?? "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
         sellerFeeBasisPoints: 0,
         creators: null,
@@ -152,6 +155,27 @@ async function makeSignedCeremony(options = {}) {
     }),
   };
   const createInstructions = [create, initialize, metadataInstruction];
+  const metadataUpdateInstructions = [{
+    programAddress: metadataProgram,
+    accounts: [
+      { address: metadata, role: AccountRole.WRITABLE },
+      { address: signer.address, role: AccountRole.READONLY_SIGNER, signer },
+    ],
+    data: getUpdateMetadataAccountV2InstructionDataSerializer().serialize({
+      data: {
+        name: options.updatedName ?? "PactVerity",
+        symbol: "PVTY",
+        uri: "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
+        sellerFeeBasisPoints: 0,
+        creators: null,
+        collection: null,
+        uses: null,
+      },
+      newUpdateAuthority: null,
+      primarySaleHappened: null,
+      isMutable: true,
+    }),
+  }];
   const finalInstructions = [
     getCreateAssociatedTokenIdempotentInstruction({
       payer: signer,
@@ -307,6 +331,7 @@ async function makeSignedCeremony(options = {}) {
     spec,
     create: await signInstructions(createInstructions, "create"),
     finalise: await signInstructions(finalInstructions, "finalise"),
+    metadataUpdate: await signInstructions(metadataUpdateInstructions, "metadata"),
   };
 }
 
@@ -355,7 +380,7 @@ test("publishes the working Proof Engine without overstating the protocol", asyn
   assert.match(casesHtml, /Working technology:/i);
   assert.match(casesHtml, /not evidence of customers, integrations, revenue or adoption/i);
   assert.match(roadmapHtml, /Proof Engine v1/i);
-  assert.match(`${homeHtml}${engineHtml}`, /PACT mint/i);
+  assert.match(`${homeHtml}${engineHtml}`, /PVTY mint/i);
   assert.match(`${homeHtml}${engineHtml}`, /not deployed|remain pending/i);
 });
 
@@ -423,7 +448,7 @@ test("labels the multi-million figure as synthetic beside zero actual funds", as
   const combined = `${await home.text()}${await technology.text()}`;
   assert.match(combined, /simulated nominal protected volume/i);
   assert.match(combined, /\$25(?:\.0)?M|\$25,000,000/i);
-  assert.match(combined, /Actual PactLayer funds moved/i);
+  assert.match(combined, /Actual PactVerity funds moved/i);
   assert.match(combined, />\$0</i);
   assert.doesNotMatch(combined, /(?:actual|historical|customer) funds moved[^<]{0,80}\$25/i);
 });
@@ -431,14 +456,14 @@ test("labels the multi-million figure as synthetic beside zero actual funds", as
 test("keeps token purchase disabled and disclosures visible", async () => {
   const buyResponse = await fetchRoute("/buy");
   const buyHtml = await buyResponse.text();
-  assert.match(buyHtml, /Buy PACT with SOL — unavailable/i);
-  assert.match(buyHtml, /mint has not been created/i);
+  assert.match(buyHtml, /Buy PVTY with SOL — unavailable/i);
+  assert.match(buyHtml, /official 50,000,000 PVTY supply is finalized/i);
   assert.match(buyHtml, /future SOL purchase could result in total loss/i);
 
   const tokenResponse = await fetchRoute("/token");
   const tokenHtml = await tokenResponse.text();
-  assert.match(tokenHtml, /No official PACT mint or purchase contract is live/i);
-  assert.match(tokenHtml, /Official mint[^<]*<\/span><strong>Not published/i);
+  assert.match(tokenHtml, /Exactly 50,000,000 PVTY are finalized/i);
+  assert.match(tokenHtml, /8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML/);
   assert.match(tokenHtml, /50,000,000/);
 
   const whitepaperResponse = await fetchRoute("/whitepaper");
@@ -450,13 +475,13 @@ test("renders the no-index owner console without exposing wallet secrets", async
   const response = await fetchRoute("/owner/launch");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /PACT mainnet launch console/i);
+  assert.match(html, /PVTY mainnet mint verification/i);
   assert.match(html, /name=["']robots["'][^>]*content=["'][^"']*noindex/i);
   assert.match(html, /50,000,000/);
   assert.doesNotMatch(html, /seed phrase[^<]*(input|textarea)/i);
 });
 
-test("derives one canonical PACT mint address from the owner, seed and token program", () => {
+test("derives one canonical PVTY mint address from the owner, seed and token program", () => {
   const encoder = getAddressEncoder();
   const owner = encoder.encode(address("6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck"));
   const seed = new TextEncoder().encode("pactlayer-pact-v1");
@@ -500,8 +525,8 @@ test("derives one canonical PACT mint address from the owner, seed and token pro
 
   const metadataData = getCreateMetadataAccountV3InstructionDataSerializer().serialize({
     data: {
-      name: "PactLayer",
-      symbol: "PACT",
+      name: "PactVerity",
+      symbol: "PVTY",
       uri: "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
       sellerFeeBasisPoints: 0,
       creators: null,
@@ -523,7 +548,7 @@ test("pins the irreversible mint and recovery invariants in source", async () =>
   const packageJson = JSON.parse(packageSource);
 
   assert.match(configSource, /totalSupplyRaw:\s*"50000000000000000"/);
-  assert.match(configSource, /mainnetMintEnabled:\s*true/);
+  assert.match(configSource, /mainnetMintEnabled:\s*false/);
   assert.match(configSource, /canonicalMintSeed:\s*"pactlayer-pact-v1"/);
   assert.match(configSource, /canonicalMint:\s*"8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"/);
   assert.match(ownerSource, /freezeAuthority:\s*null/);
@@ -610,10 +635,17 @@ test("allows only bounded RPC methods needed by the owner mint ceremony", () => 
   );
 });
 
-test("cryptographically permits only the exact signed PACT mint ceremony", async () => {
+test("cryptographically permits only the exact signed PVTY mint ceremony", async () => {
   const valid = await makeSignedCeremony();
   await assert.doesNotReject(assertOwnerMintTransaction(valid.create, valid.spec));
   await assert.doesNotReject(assertOwnerMintTransaction(valid.finalise, valid.spec));
+  await assert.doesNotReject(assertOwnerMintTransaction(valid.metadataUpdate, valid.spec));
+
+  const wrongBrand = await makeSignedCeremony({ updatedName: "Impostor Token" });
+  await assert.rejects(
+    assertOwnerMintTransaction(wrongBrand.metadataUpdate, wrongBrand.spec),
+    OwnerRpcInputError,
+  );
 
   const phantomGuarded = await makeSignedCeremony({ lighthouseMode: "valid" });
   await assert.doesNotReject(assertOwnerMintTransaction(phantomGuarded.create, phantomGuarded.spec));
@@ -701,7 +733,7 @@ test("rejects cross-origin access to the owner Solana relay", async () => {
   assert.match(await response.text(), /same-origin/i);
 });
 
-test("relays only validated same-origin PACT RPC requests", async () => {
+test("relays only validated same-origin PVTY RPC requests", async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
     const url = String(input);

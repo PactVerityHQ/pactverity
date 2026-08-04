@@ -13,7 +13,7 @@ export function OwnerTokenLaunchLoader() {
         if (active) setLaunchConsole(() => module.OwnerTokenLaunch);
       })
       .catch((error: unknown) => {
-        console.error("PACT owner module failed to load", error);
+        console.error("PVTY owner module failed to load", error);
         if (active) setLoadError(true);
       });
     return () => {

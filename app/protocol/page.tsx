@@ -3,7 +3,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "Protocol",
-  description: "PactLayer's operational evidence stack and planned Solana settlement protocol.",
+  description: "PactVerity's operational evidence stack and planned Solana settlement protocol.",
 };
 
 const roles = [
@@ -31,7 +31,7 @@ export default function ProtocolPage() {
         index="01"
         label="Protocol"
         title="A checkout with a referee."
-        intro="PactLayer's off-chain evidence stack is operational: Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator. Solana escrow, bonding, custody, disputes and settlement are not deployed."
+        intro="PactVerity's off-chain evidence stack is operational: Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator. Solana escrow, bonding, custody, disputes and settlement are not deployed."
       />
       <StatusBanner><strong>Operational today:</strong><span>The engine and API apply published rules to caller-supplied latency, uptime, freshness and output-hash evidence, then create a receipt that can be independently rechecked.</span><NextLink href="/technology">Inspect system status</NextLink></StatusBanner>
       <div className="content-section shell">
@@ -54,7 +54,7 @@ export default function ProtocolPage() {
       <section className="content-section shell">
         <SectionTitle index="03 / Target lifecycle" title="Define → bond → verify → settle." text="Receipt creation and deterministic verification are operational off-chain. Bonding, funding, custody, challenges and settlement require Solana programs that have not been deployed." />
         <table className="data-table">
-          <caption className="sr-only">The planned PactLayer service transaction lifecycle</caption>
+          <caption className="sr-only">The planned PactVerity service transaction lifecycle</caption>
           <tbody>
             {lifecycle.map(([stage, detail], index) => (
               <tr key={stage}><th scope="row">{String(index + 1).padStart(2, "0")} / {stage}</th><td>{detail}</td></tr>

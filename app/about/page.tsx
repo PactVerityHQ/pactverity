@@ -3,7 +3,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "About",
-  description: "PactLayer's operational off-chain evidence stack, project principles and explicit Solana deployment boundary.",
+  description: "PactVerity's operational off-chain evidence stack, project principles and explicit Solana deployment boundary.",
 };
 
 export default function AboutPage() {
@@ -13,9 +13,9 @@ export default function AboutPage() {
         index="09"
         label="About"
         title="Make machine commerce answerable."
-        intro="PactLayer is building an open evidence and settlement layer for measurable digital services. Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator are operational today; the Solana value layer is not deployed."
+        intro="PactVerity is building an open evidence and settlement layer for measurable digital services. Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator are operational today; the Solana value layer is not deployed."
       />
-      <StatusBanner><strong>Current facts:</strong><span>The browser engine, stateless Receipt API beta and scenario simulator are operational off-chain. The fixed 50,000,000 PACT supply is finalized on Solana. The simulator&apos;s default $25,000,000 is synthetic nominal volume; service and escrow volume is $0. No Solana escrow, collateral, slashing or settlement program, public sale, audit, legal entity, public team roster, investor, customer or partner is represented as live or confirmed.</span></StatusBanner>
+      <StatusBanner><strong>Current facts:</strong><span>The browser engine, stateless Receipt API beta and scenario simulator are operational off-chain. The fixed 50,000,000 PVTY supply is finalized on Solana. The simulator&apos;s default $25,000,000 is synthetic nominal volume; service and escrow volume is $0. No Solana escrow, collateral, slashing or settlement program, public sale, audit, legal entity, public team roster, investor, customer or partner is represented as live or confirmed.</span></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Mission" title="Open rules for unfamiliar counterparties." text="The working engine, API and simulator make evidence rules, receipt calculations and synthetic scenario results inspectable today. On-chain enforcement remains a future layer requiring implementation, testing and independent review." />
         <div className="plain-language"><span>Working thesis</span><p>Autonomous payments need a neutral way to turn measurable promises into reproducible evidence before they can have enforceable consequences.</p></div>

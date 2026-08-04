@@ -96,7 +96,7 @@ function downloadJson(receipt: AssuranceReceipt) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `pactlayer-${receipt.agreement.agreementId}-${receipt.payloadHash.slice(0, 12)}.json`;
+  link.download = `pactverity-${receipt.agreement.agreementId}-${receipt.payloadHash.slice(0, 12)}.json`;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
@@ -344,7 +344,7 @@ export function ProofEngine() {
         <div className="proof-verifier-copy">
           <span>03 / Re-check</span>
           <h2 id="receipt-verifier-title">Verify a receipt independently.</h2>
-          <p>Paste or import a PactLayer receipt. The engine re-runs its checks, recomputes the domain-separated digest and verifies the optional Ed25519 wallet signature.</p>
+          <p>Paste or import a PactVerity receipt. The engine re-runs its checks, recomputes the domain-separated digest and verifies the optional Ed25519 wallet signature.</p>
           <div className="proof-verifier-actions">
             {receipt ? <button type="button" className="text-link" onClick={() => { setVerifyText(JSON.stringify(receipt, null, 2)); setVerification(null); }}>Load the receipt above <span aria-hidden="true">→</span></button> : null}
             <label className="proof-file-label">Import JSON<input type="file" accept="application/json,.json" onChange={(event) => void loadReceiptFile(event)} /></label>
@@ -352,7 +352,7 @@ export function ProofEngine() {
         </div>
         <div className="proof-verifier-input">
           <label htmlFor="receipt-json">Receipt JSON</label>
-          <textarea id="receipt-json" value={verifyText} onChange={(event) => { setVerifyText(event.target.value.slice(0, 100_000)); setVerification(null); }} maxLength={100_000} rows={12} placeholder="Paste a PactLayer receipt here…" spellCheck={false} />
+          <textarea id="receipt-json" value={verifyText} onChange={(event) => { setVerifyText(event.target.value.slice(0, 100_000)); setVerification(null); }} maxLength={100_000} rows={12} placeholder="Paste a PactVerity receipt here…" spellCheck={false} />
           <button className="button button-primary" type="button" onClick={() => void verifyImported()} disabled={verifyBusy || verifyText.trim().length === 0}>{verifyBusy ? "Rechecking…" : "Verify receipt"}</button>
         </div>
         <div className="proof-verifier-result" aria-live="polite">

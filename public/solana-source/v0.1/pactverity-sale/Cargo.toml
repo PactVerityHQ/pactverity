@@ -1,12 +1,12 @@
 [package]
-name = "pact-sale"
+name = "pactverity-sale"
 version = "0.1.0"
-description = "Fixed-inventory PACT-for-SOL sale program"
+description = "Fixed-inventory PVTY-for-SOL sale program"
 edition = "2021"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "pact_sale"
+name = "pactverity_sale"
 
 [features]
 default = []

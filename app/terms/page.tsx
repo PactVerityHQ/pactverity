@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { PageFrame, PageHero } from "../../components/page-elements";
 
-export const metadata: Metadata = { title: "Terms", description: "Terms for PactLayer's operational off-chain evidence tools, synthetic simulator and undeployed Solana and token concepts." };
+export const metadata: Metadata = { title: "Terms", description: "Terms for PactVerity's operational off-chain evidence tools, synthetic simulator and undeployed Solana and token concepts." };
 
 export default function TermsPage() {
   return (
     <PageFrame>
-      <PageHero index="11" label="Terms" title="Terms for an early product website." intro="This website includes Proof Engine v1, a public Receipt API beta, a deterministic simulator and the finalized fixed-supply PACT mint. The broader Solana settlement layer and token sale are not live." />
+      <PageHero index="11" label="Terms" title="Terms for an early product website." intro="This website includes Proof Engine v1, a public Receipt API beta, a deterministic simulator and the finalized fixed-supply PVTY mint. The broader Solana settlement layer and token sale are not live." />
       <article className="content-section shell legal-copy">
         <p><strong>Last updated: 4 August 2026.</strong></p>
         <h2>Informational purpose</h2>
@@ -18,11 +18,11 @@ export default function TermsPage() {
         <h2>No financial service or offer</h2>
         <p>Nothing on this website is financial, investment, legal or tax advice, an offer, a solicitation or a guarantee of availability, performance, value, liquidity or return.</p>
         <h2>No live sale</h2>
-        <p>PACT has a finalized 50 million fixed supply at the official mainnet mint published on this website. PactLayer has not activated a sale or purchase route. The owner verification console does not ask buyers for funds. The site will not ask for private keys, recovery phrases or payment through private messages.</p>
+        <p>PVTY has a finalized 50 million fixed supply at the official mainnet mint published on this website. PactVerity has not activated a sale or purchase route. The owner verification console does not ask buyers for funds. The site will not ask for private keys, recovery phrases or payment through private messages.</p>
         <h2>Permitted use</h2>
-        <p>You may use the website for lawful informational purposes. You must not impersonate PactLayer, create misleading token listings, interfere with the service, attempt unauthorised access or use content to deceive others.</p>
+        <p>You may use the website for lawful informational purposes. You must not impersonate PactVerity, create misleading token listings, interfere with the service, attempt unauthorised access or use content to deceive others.</p>
         <h2>External services</h2>
-        <p>External links are provided for context. PactLayer does not control third-party wallets, blockchain networks, RPC providers, exchanges, aggregators or documentation sites.</p>
+        <p>External links are provided for context. PactVerity does not control third-party wallets, blockchain networks, RPC providers, exchanges, aggregators or documentation sites.</p>
         <h2>Availability and changes</h2>
         <p>The website may change or become unavailable without notice. Any future production product or sale will require separate operator details, eligibility rules, product terms and jurisdiction-specific review.</p>
         <h2>Limitation</h2>

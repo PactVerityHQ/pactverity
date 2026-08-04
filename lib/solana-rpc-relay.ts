@@ -1,4 +1,7 @@
-import { getCreateMetadataAccountV3InstructionDataSerializer } from "@metaplex-foundation/mpl-token-metadata";
+import {
+  getCreateMetadataAccountV3InstructionDataSerializer,
+  getUpdateMetadataAccountV2InstructionDataSerializer,
+} from "@metaplex-foundation/mpl-token-metadata";
 import {
   AccountRole,
   address,
@@ -38,7 +41,7 @@ import {
 import { verifyAsync as verifyEd25519Strict } from "@noble/ed25519";
 import { TOKEN_CONFIG } from "./token-config.ts";
 
-export type PactRelaySpec = {
+export type PvtyRelaySpec = {
   owner: string;
   mint: string;
   treasuryAta: string;
@@ -51,7 +54,7 @@ export type PactRelaySpec = {
   lighthouseProgram: string;
 };
 
-export const PACT_RELAY_SPEC: PactRelaySpec = {
+export const PVTY_RELAY_SPEC: PvtyRelaySpec = {
   owner: TOKEN_CONFIG.ownerWallet,
   mint: TOKEN_CONFIG.canonicalMint,
   treasuryAta: "B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD",
@@ -159,15 +162,15 @@ function assertReadParams(method: OwnerRpcMethod, params: unknown[]) {
       if (
         params.length !== 2 ||
         typeof params[0] !== "string" ||
-        ![PACT_RELAY_SPEC.mint, PACT_RELAY_SPEC.treasuryAta, PACT_RELAY_SPEC.metadata].includes(params[0])
+        ![PVTY_RELAY_SPEC.mint, PVTY_RELAY_SPEC.treasuryAta, PVTY_RELAY_SPEC.metadata].includes(params[0])
       ) {
-        throw new OwnerRpcInputError(403, "Account lookup is outside the PACT mint ceremony.");
+        throw new OwnerRpcInputError(403, "Account lookup is outside the PVTY mint ceremony.");
       }
       assertCommitmentConfig(params[1], ["finalized"], { encoding: "base64" });
       return;
     }
     case "getBalance":
-      if (params.length !== 2 || params[0] !== PACT_RELAY_SPEC.owner) {
+      if (params.length !== 2 || params[0] !== PVTY_RELAY_SPEC.owner) {
         throw new OwnerRpcInputError(403, "Balance lookup is restricted to the published owner wallet.");
       }
       assertCommitmentConfig(params[1], ["confirmed"]);
@@ -303,7 +306,7 @@ type CeremonyInstruction = Instruction & {
 function instructionShape(instructions: readonly { programAddress: unknown; data?: Uint8Array }[]) {
   return instructions.map((instruction) => ({
     program: String(instruction.programAddress),
-    opcode: String(instruction.programAddress) === PACT_RELAY_SPEC.systemProgram
+    opcode: String(instruction.programAddress) === PVTY_RELAY_SPEC.systemProgram
       ? instruction.data && instruction.data.length >= 4
         ? new DataView(instruction.data.buffer, instruction.data.byteOffset, instruction.data.byteLength).getUint32(0, true)
         : -1
@@ -329,10 +332,10 @@ function encodeComputeUnitPrice(microLamports: bigint) {
 
 function stripAndValidateComputeBudget(
   instructions: CeremonyInstruction[],
-  spec: PactRelaySpec,
+  spec: PvtyRelaySpec,
 ) {
   if (instructions.length < 2) {
-    throw new OwnerRpcInputError(403, "The fixed PACT priority-fee prefix is missing. Refresh the launch console.");
+    throw new OwnerRpcInputError(403, "The fixed PVTY priority-fee prefix is missing. Refresh the launch console.");
   }
   const [limitInstruction, priceInstruction] = instructions;
   const expectedLimit = encodeComputeUnitLimit(TOKEN_CONFIG.computeUnitLimit);
@@ -570,7 +573,7 @@ function assertLighthouseData(data: Uint8Array) {
 
 function separateLighthouseGuards(
   instructions: CeremonyInstruction[],
-  spec: PactRelaySpec,
+  spec: PvtyRelaySpec,
 ) {
   const isLighthouse = (instruction: CeremonyInstruction) =>
     String(instruction.programAddress) === spec.lighthouseProgram;
@@ -583,10 +586,10 @@ function separateLighthouseGuards(
     }
   }
   if (firstCore < 0 || lastCore < firstCore) {
-    throw new OwnerRpcInputError(403, "PACT mint ceremony instructions are missing.");
+    throw new OwnerRpcInputError(403, "PVTY mint ceremony instructions are missing.");
   }
   if (instructions.slice(firstCore, lastCore + 1).some(isLighthouse)) {
-    throw new OwnerRpcInputError(403, "Phantom Lighthouse assertions cannot interrupt the PACT mint ceremony.");
+    throw new OwnerRpcInputError(403, "Phantom Lighthouse assertions cannot interrupt the PVTY mint ceremony.");
   }
   const guards = [
     ...instructions.slice(0, firstCore),
@@ -603,13 +606,15 @@ function separateLighthouseGuards(
 
 function assertLighthouseGuards(
   guards: CeremonyInstruction[],
-  phase: "create" | "finalise",
-  spec: PactRelaySpec,
+  phase: "create" | "finalise" | "metadata",
+  spec: PvtyRelaySpec,
 ) {
   const permittedTargets = new Set(
     phase === "create"
       ? [spec.owner, spec.mint, spec.metadata]
-      : [spec.owner, spec.mint, spec.treasuryAta],
+      : phase === "finalise"
+        ? [spec.owner, spec.mint, spec.treasuryAta]
+        : [spec.owner, spec.metadata],
   );
   for (const guard of guards) {
     const discriminator = assertLighthouseData(guard.data);
@@ -620,29 +625,29 @@ function assertLighthouseGuards(
       continue;
     }
     if (guard.accounts.length !== 1) {
-      throw new OwnerRpcInputError(403, "Each Phantom Lighthouse account assertion must inspect exactly one PACT account.");
+      throw new OwnerRpcInputError(403, "Each Phantom Lighthouse account assertion must inspect exactly one PVTY account.");
     }
     const target = String(guard.accounts[0]?.address);
     if (!permittedTargets.has(target)) {
-      throw new OwnerRpcInputError(403, "A Phantom Lighthouse assertion targets an account outside this PACT step.");
+      throw new OwnerRpcInputError(403, "A Phantom Lighthouse assertion targets an account outside this PVTY step.");
     }
     const expectedRole = target === spec.owner ? AccountRole.WRITABLE_SIGNER : AccountRole.WRITABLE;
     if (guard.accounts[0]?.role !== expectedRole) {
       throw new OwnerRpcInputError(403, "A Phantom Lighthouse assertion changed an account's transaction role.");
     }
     if ((discriminator === 7 || discriminator === 8) && target !== spec.mint) {
-      throw new OwnerRpcInputError(403, "A Phantom mint assertion may inspect only the canonical PACT mint.");
+      throw new OwnerRpcInputError(403, "A Phantom mint assertion may inspect only the canonical PVTY mint.");
     }
     if (
       (discriminator === 9 || discriminator === 10) &&
       (phase !== "finalise" || target !== spec.treasuryAta)
     ) {
-      throw new OwnerRpcInputError(403, "A Phantom token assertion may inspect only the PACT treasury account.");
+      throw new OwnerRpcInputError(403, "A Phantom token assertion may inspect only the PVTY treasury account.");
     }
   }
 }
 
-function isExactMintCeremonyShape(shape: { program: string; opcode: number }[], spec: PactRelaySpec) {
+function isExactMintCeremonyShape(shape: { program: string; opcode: number }[], spec: PvtyRelaySpec) {
   const normalCreate = [
     { program: spec.systemProgram, opcode: 3 },
     { program: spec.tokenProgram, opcode: 20 },
@@ -664,7 +669,8 @@ function isExactMintCeremonyShape(shape: { program: string; opcode: number }[], 
     { program: spec.tokenProgram, opcode: 6 },
   ];
   const finaliseWithFreezeRemoval = [...finalise, { program: spec.tokenProgram, opcode: 6 }];
-  return [normalCreate, prefundedCreate, toppedUpCreate, finalise, finaliseWithFreezeRemoval].some(
+  const metadataUpdate = [{ program: spec.metadataProgram, opcode: 15 }];
+  return [normalCreate, prefundedCreate, toppedUpCreate, finalise, finaliseWithFreezeRemoval, metadataUpdate].some(
     (expected) =>
       expected.length === shape.length &&
       expected.every((item, index) => item.program === shape[index].program && item.opcode === shape[index].opcode),
@@ -673,7 +679,7 @@ function isExactMintCeremonyShape(shape: { program: string; opcode: number }[], 
 
 function asCeremonyInstruction(instruction: Instruction): CeremonyInstruction {
   if (!instruction.data) {
-    throw new OwnerRpcInputError(403, "Every PACT ceremony instruction must have explicit data.");
+    throw new OwnerRpcInputError(403, "Every PVTY ceremony instruction must have explicit data.");
   }
   return {
     ...instruction,
@@ -687,21 +693,25 @@ function assertAccounts(instruction: CeremonyInstruction, expected: string[], la
     instruction.accounts.length !== expected.length ||
     expected.some((account, index) => String(instruction.accounts[index]?.address) !== account)
   ) {
-    throw new OwnerRpcInputError(403, `${label} account order does not match the PACT specification.`);
+    throw new OwnerRpcInputError(403, `${label} account order does not match the PVTY specification.`);
   }
 }
 
 function assertData(actual: Uint8Array, expected: ArrayLike<number>, label: string) {
   if (actual.length !== expected.length || actual.some((byte, index) => byte !== expected[index])) {
-    throw new OwnerRpcInputError(403, `${label} data does not match the PACT specification.`);
+    throw new OwnerRpcInputError(403, `${label} data does not match the PVTY specification.`);
   }
 }
 
-function assertOwnerRole(message: ReturnType<typeof decompileTransactionMessage>, spec: PactRelaySpec) {
+function assertOwnerRole(message: ReturnType<typeof decompileTransactionMessage>, spec: PvtyRelaySpec) {
   for (const instruction of message.instructions) {
     for (const account of instruction.accounts ?? []) {
-      if (String(account.address) === spec.owner && account.role !== AccountRole.WRITABLE_SIGNER) {
-        throw new OwnerRpcInputError(403, "The PACT owner must remain the writable transaction signer.");
+      if (
+        String(account.address) === spec.owner &&
+        account.role !== AccountRole.WRITABLE_SIGNER &&
+        account.role !== AccountRole.READONLY_SIGNER
+      ) {
+        throw new OwnerRpcInputError(403, "The PVTY owner must remain a transaction signer.");
       }
     }
   }
@@ -709,11 +719,11 @@ function assertOwnerRole(message: ReturnType<typeof decompileTransactionMessage>
 
 function assertRentAmount(amount: bigint) {
   if (amount <= 0n || amount > 5_000_000n) {
-    throw new OwnerRpcInputError(403, "Mint-account rent funding is outside the PACT ceremony limit.");
+    throw new OwnerRpcInputError(403, "Mint-account rent funding is outside the PVTY ceremony limit.");
   }
 }
 
-function assertInitializeMint(instruction: CeremonyInstruction, spec: PactRelaySpec) {
+function assertInitializeMint(instruction: CeremonyInstruction, spec: PvtyRelaySpec) {
   const parsed = parseInitializeMint2Instruction(instruction);
   assertAccounts(instruction, [spec.mint], "InitializeMint2");
   if (
@@ -721,7 +731,7 @@ function assertInitializeMint(instruction: CeremonyInstruction, spec: PactRelayS
     String(parsed.data.mintAuthority) !== spec.owner ||
     isSome(parsed.data.freezeAuthority)
   ) {
-    throw new OwnerRpcInputError(403, "PACT mint decimals or authorities do not match the fixed specification.");
+    throw new OwnerRpcInputError(403, "PVTY mint decimals or authorities do not match the fixed specification.");
   }
   assertData(
     instruction.data,
@@ -734,7 +744,7 @@ function assertInitializeMint(instruction: CeremonyInstruction, spec: PactRelayS
   );
 }
 
-function assertMetadata(instruction: CeremonyInstruction, spec: PactRelaySpec) {
+function assertMetadata(instruction: CeremonyInstruction, spec: PvtyRelaySpec) {
   assertAccounts(
     instruction,
     [spec.metadata, spec.mint, spec.owner, spec.owner, spec.owner, spec.systemProgram],
@@ -759,7 +769,7 @@ function assertMetadata(instruction: CeremonyInstruction, spec: PactRelaySpec) {
   );
 }
 
-function assertNormalCreate(instructions: CeremonyInstruction[], spec: PactRelaySpec) {
+function assertNormalCreate(instructions: CeremonyInstruction[], spec: PvtyRelaySpec) {
   const create = parseCreateAccountWithSeedInstruction(instructions[0]);
   assertAccounts(instructions[0], [spec.owner, spec.mint, spec.owner], "CreateAccountWithSeed");
   assertRentAmount(create.data.amount);
@@ -769,7 +779,7 @@ function assertNormalCreate(instructions: CeremonyInstruction[], spec: PactRelay
     create.data.space !== 82n ||
     String(create.data.programAddress) !== spec.tokenProgram
   ) {
-    throw new OwnerRpcInputError(403, "CreateAccountWithSeed data does not match the canonical PACT mint.");
+    throw new OwnerRpcInputError(403, "CreateAccountWithSeed data does not match the canonical PVTY mint.");
   }
   assertData(
     instructions[0].data,
@@ -786,7 +796,7 @@ function assertNormalCreate(instructions: CeremonyInstruction[], spec: PactRelay
   assertMetadata(instructions[2], spec);
 }
 
-function assertPrefundedCreate(instructions: CeremonyInstruction[], spec: PactRelaySpec, hasTopUp: boolean) {
+function assertPrefundedCreate(instructions: CeremonyInstruction[], spec: PvtyRelaySpec, hasTopUp: boolean) {
   let index = 0;
   if (hasTopUp) {
     const transfer = parseTransferSolInstruction(instructions[index]);
@@ -807,7 +817,7 @@ function assertPrefundedCreate(instructions: CeremonyInstruction[], spec: PactRe
     allocate.data.space !== 82n ||
     String(allocate.data.programAddress) !== spec.tokenProgram
   ) {
-    throw new OwnerRpcInputError(403, "AllocateWithSeed data does not match the canonical PACT mint.");
+    throw new OwnerRpcInputError(403, "AllocateWithSeed data does not match the canonical PVTY mint.");
   }
   assertData(
     instructions[index].data,
@@ -828,7 +838,7 @@ function assertPrefundedCreate(instructions: CeremonyInstruction[], spec: PactRe
     assign.data.seed !== TOKEN_CONFIG.canonicalMintSeed ||
     String(assign.data.programAddress) !== spec.tokenProgram
   ) {
-    throw new OwnerRpcInputError(403, "AssignWithSeed data does not match the canonical PACT mint.");
+    throw new OwnerRpcInputError(403, "AssignWithSeed data does not match the canonical PVTY mint.");
   }
   assertData(
     instructions[index].data,
@@ -843,7 +853,7 @@ function assertPrefundedCreate(instructions: CeremonyInstruction[], spec: PactRe
   assertMetadata(instructions[index + 2], spec);
 }
 
-function assertFinalise(instructions: CeremonyInstruction[], spec: PactRelaySpec) {
+function assertFinalise(instructions: CeremonyInstruction[], spec: PvtyRelaySpec) {
   parseCreateAssociatedTokenIdempotentInstruction(instructions[0]);
   assertAccounts(
     instructions[0],
@@ -855,7 +865,7 @@ function assertFinalise(instructions: CeremonyInstruction[], spec: PactRelaySpec
   const mint = parseMintToCheckedInstruction(instructions[1]);
   assertAccounts(instructions[1], [spec.mint, spec.treasuryAta, spec.owner], "MintToChecked");
   if (mint.data.amount !== 50_000_000_000_000_000n || mint.data.decimals !== TOKEN_CONFIG.decimals) {
-    throw new OwnerRpcInputError(403, "Transaction does not mint exactly 50,000,000 PACT at nine decimals.");
+    throw new OwnerRpcInputError(403, "Transaction does not mint exactly 50,000,000 PVTY at nine decimals.");
   }
   assertData(
     instructions[1].data,
@@ -869,7 +879,7 @@ function assertFinalise(instructions: CeremonyInstruction[], spec: PactRelaySpec
   const mintAuthority = parseSetAuthorityInstruction(instructions[2]);
   assertAccounts(instructions[2], [spec.mint, spec.owner], "Mint-authority removal");
   if (mintAuthority.data.authorityType !== AuthorityType.MintTokens || isSome(mintAuthority.data.newAuthority)) {
-    throw new OwnerRpcInputError(403, "Transaction does not permanently remove PACT mint authority.");
+    throw new OwnerRpcInputError(403, "Transaction does not permanently remove PVTY mint authority.");
   }
   assertData(
     instructions[2].data,
@@ -884,7 +894,7 @@ function assertFinalise(instructions: CeremonyInstruction[], spec: PactRelaySpec
     const freezeAuthority = parseSetAuthorityInstruction(instructions[3]);
     assertAccounts(instructions[3], [spec.mint, spec.owner], "Freeze-authority removal");
     if (freezeAuthority.data.authorityType !== AuthorityType.FreezeAccount || isSome(freezeAuthority.data.newAuthority)) {
-      throw new OwnerRpcInputError(403, "Transaction does not permanently remove PACT freeze authority.");
+      throw new OwnerRpcInputError(403, "Transaction does not permanently remove PVTY freeze authority.");
     }
     assertData(
       instructions[3].data,
@@ -897,7 +907,36 @@ function assertFinalise(instructions: CeremonyInstruction[], spec: PactRelaySpec
   }
 }
 
-function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spec: PactRelaySpec) {
+function assertMetadataUpdate(instruction: CeremonyInstruction, spec: PvtyRelaySpec) {
+  assertAccounts(instruction, [spec.metadata, spec.owner], "Metaplex metadata update");
+  if (
+    instruction.accounts[0]?.role !== AccountRole.WRITABLE ||
+    (instruction.accounts[1]?.role !== AccountRole.READONLY_SIGNER &&
+      instruction.accounts[1]?.role !== AccountRole.WRITABLE_SIGNER)
+  ) {
+    throw new OwnerRpcInputError(403, "Metadata update account roles do not match the PVTY specification.");
+  }
+  assertData(
+    instruction.data,
+    getUpdateMetadataAccountV2InstructionDataSerializer().serialize({
+      data: {
+        name: TOKEN_CONFIG.name,
+        symbol: TOKEN_CONFIG.symbol,
+        uri: TOKEN_CONFIG.metadataUri,
+        sellerFeeBasisPoints: 0,
+        creators: null,
+        collection: null,
+        uses: null,
+      },
+      newUpdateAuthority: null,
+      primarySaleHappened: null,
+      isMutable: true,
+    }),
+    "Metaplex metadata update",
+  );
+}
+
+function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spec: PvtyRelaySpec) {
   const { ceremony: instructions, guards } = separateLighthouseGuards(
     stripAndValidateComputeBudget(
       rawInstructions.map(asCeremonyInstruction),
@@ -907,7 +946,7 @@ function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spe
   );
   const shape = instructionShape(instructions);
   if (!isExactMintCeremonyShape(shape, spec)) {
-    throw new OwnerRpcInputError(403, "Transaction instructions do not match the PACT mint ceremony.");
+    throw new OwnerRpcInputError(403, "Transaction instructions do not match the PVTY mint ceremony.");
   }
   if (shape[0].opcode === 3) {
     assertLighthouseGuards(guards, "create", spec);
@@ -918,6 +957,9 @@ function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spe
   } else if (shape[0].opcode === 2) {
     assertLighthouseGuards(guards, "create", spec);
     assertPrefundedCreate(instructions, spec, true);
+  } else if (shape[0].program === spec.metadataProgram) {
+    assertLighthouseGuards(guards, "metadata", spec);
+    assertMetadataUpdate(instructions[0], spec);
   } else {
     assertLighthouseGuards(guards, "finalise", spec);
     assertFinalise(instructions, spec);
@@ -926,7 +968,7 @@ function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spe
 
 export async function assertOwnerMintTransaction(
   encoded: string,
-  spec: PactRelaySpec = PACT_RELAY_SPEC,
+  spec: PvtyRelaySpec = PVTY_RELAY_SPEC,
 ) {
   try {
     const transaction = createDecoderThatConsumesEntireByteArray(getTransactionDecoder())
@@ -970,7 +1012,7 @@ export async function assertOwnerMintTransaction(
       }
       for (const account of instruction.accounts ?? []) {
         if (!allowedAddresses.has(String(account.address))) {
-          throw new OwnerRpcInputError(403, "Transaction references an account outside the PACT mint ceremony.");
+          throw new OwnerRpcInputError(403, "Transaction references an account outside the PVTY mint ceremony.");
         }
       }
     }

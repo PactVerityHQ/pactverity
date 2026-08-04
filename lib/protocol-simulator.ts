@@ -1,11 +1,11 @@
 import { canonicalize, sha256Hex } from "./proof-engine.ts";
 
 export const SIMULATOR_VERSION = "1.0.0";
-export const SIMULATION_DOMAIN = "PACT-LAYER/SYNTHETIC-STRESS/V1";
+export const SIMULATION_DOMAIN = "PVTY-LAYER/SYNTHETIC-STRESS/V1";
 export const DEFAULT_SIMULATION_INPUT: SimulationInput = {
   agreementCount: 250_000,
   averageNotionalUsdCents: 10_000,
-  seed: "PACT-DEMO-2026",
+  seed: "PVTY-DEMO-2026",
 };
 
 export type SimulationInput = {
