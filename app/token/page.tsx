@@ -3,9 +3,9 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "Token",
-  description: "PVTY's verified 50 million fixed supply on Solana, planned collateral utility and safety disclosures. No public sale is active.",
-  openGraph: { title: "PVTY token — fixed supply live", description: "The verified Solana mint, proposed utility and truthful sale status." },
-  twitter: { card: "summary", title: "PVTY token — fixed supply live", description: "50 million PVTY finalized on Solana. No public sale is active." },
+  description: "PVTY's verified 50 million fixed supply on Solana, official mint address, authority status and planned collateral utility.",
+  openGraph: { title: "PVTY token — fixed supply live", description: "The verified PVTY mint, fixed supply and on-chain authority status." },
+  twitter: { card: "summary", title: "PVTY token — fixed supply live", description: "50 million PVTY finalized on Solana with mint and freeze authorities removed." },
 };
 
 const allocations = [
@@ -24,10 +24,10 @@ export default function TokenPage() {
         index="02"
         label="Token"
         title="Fixed supply live. Collateral utility planned."
-        intro="Exactly 50,000,000 PVTY are finalized on Solana mainnet. Mint and freeze authorities are permanently removed, and the full supply is held in the published owner treasury token account. No public sale is active."
-        aside={<div className="page-hero-aside"><span>Status</span><strong>Mint finalized</strong><i aria-hidden="true" /><span>Symbol</span><strong>PVTY</strong><i aria-hidden="true" /><span>Public sale</span><strong>Not open</strong></div>}
+        intro="Exactly 50,000,000 PVTY are finalized on Solana mainnet. Mint and freeze authorities are permanently removed, and the official mint address and treasury token account are published for independent verification."
+        aside={<div className="page-hero-aside"><span>Status</span><strong>Mint finalized</strong><i aria-hidden="true" /><span>Symbol</span><strong>PVTY</strong><i aria-hidden="true" /><span>Network</span><strong>Solana mainnet</strong></div>}
       />
-      <StatusBanner><strong>Official mint finalized:</strong><span>The fixed supply is live at the address published below. No purchase contract is live—do not send SOL or trust private sale links.</span><a href="https://explorer.solana.com/address/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML" target="_blank" rel="noopener noreferrer">Verify on Solana Explorer</a></StatusBanner>
+      <StatusBanner><strong>Official mint finalized:</strong><span>The fixed supply and removed authorities can be verified directly from Solana. Always match the complete mint address before interacting with PVTY.</span><a href="https://explorer.solana.com/address/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML" target="_blank" rel="noopener noreferrer">Verify on Solana Explorer</a></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="Verified authority status" title="The supply cannot be increased or frozen." text="Finalized Solana state is authoritative. The mint-authority and freeze-authority option fields are both zero. Wallet or scanner labels can lag behind the chain after a new token is created." />
         <div className="content-grid-3">

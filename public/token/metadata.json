@@ -1,7 +1,7 @@
 {
   "name": "PactVerity",
   "symbol": "PVTY",
-  "description": "PVTY is the fixed-supply Solana token for PactVerity, an autonomous-commerce assurance protocol under active development. Exactly 50,000,000 PVTY exist; mint and freeze authorities are permanently removed. No public sale is active.",
+  "description": "PVTY is the fixed-supply Solana token for PactVerity. Exactly 50,000,000 PVTY exist on Solana mainnet, with mint and freeze authorities permanently removed. Official project information is published at pactverity.com.",
   "image": "https://pactverity.com/token/pactverity-token.png",
   "external_url": "https://pactverity.com",
   "website": "https://pactverity.com",
@@ -11,7 +11,6 @@
     { "trait_type": "Fixed supply", "value": "50,000,000 PVTY" },
     { "trait_type": "Mint authority", "value": "Permanently removed" },
     { "trait_type": "Freeze authority", "value": "Permanently removed" },
-    { "trait_type": "Public sale", "value": "Not active" },
     { "trait_type": "Official website", "value": "https://pactverity.com" }
   ],
   "properties": {
