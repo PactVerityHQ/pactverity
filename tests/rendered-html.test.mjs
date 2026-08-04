@@ -174,33 +174,97 @@ async function makeSignedCeremony(options = {}) {
       newAuthority: null,
     }),
   ];
-  async function signInstructions(instructions) {
-    const lighthouseData = new Uint8Array(26);
-    lighthouseData.set([6, 5, 3, 0], 0);
-    new DataView(lighthouseData.buffer).setBigUint64(4, 50_000_000n, true);
-    lighthouseData.set([4, 3, 0, 0, 1], 12);
-    const lighthouseInstruction = {
+  function lighthouseInstruction(target, data) {
+    return {
       programAddress: address(spec.lighthouseProgram),
-      accounts: [
-        {
-          address: options.lighthouseMode === "wrong-target" ? mint : signer.address,
-          role: AccountRole.READONLY,
-        },
-      ],
-      data: lighthouseData,
+      accounts: [{ address: target, role: AccountRole.READONLY }],
+      data,
     };
-    if (options.lighthouseMode === "wrong-discriminator") lighthouseData[0] = 5;
-    if (options.lighthouseMode === "wrong-account-count") {
-      lighthouseInstruction.accounts.push({ address: mint, role: AccountRole.READONLY });
-    }
+  }
 
+  function payerGuard() {
+    const data = new Uint8Array(26);
+    data.set([6, 5, 3, 0], 0);
+    new DataView(data.buffer).setBigUint64(4, 50_000_000n, true);
+    data.set([4, 3, 0, 0, 1], 12);
+    return lighthouseInstruction(signer.address, data);
+  }
+
+  function emptyAccountGuard(target) {
+    return lighthouseInstruction(target, new Uint8Array([6, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+  }
+
+  function singleEmptyAccountGuard(target) {
+    return lighthouseInstruction(target, new Uint8Array([5, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+  }
+
+  function mintGuard() {
+    return lighthouseInstruction(
+      mint,
+      new Uint8Array([8, 4, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 0, 3, 1, 0]),
+    );
+  }
+
+  function singleMintGuard() {
+    return lighthouseInstruction(
+      mint,
+      new Uint8Array([7, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    );
+  }
+
+  function tokenGuard() {
+    const data = new Uint8Array(16);
+    data.set([10, 4, 2, 2], 0);
+    new DataView(data.buffer).setBigUint64(4, 50_000_000_000_000_000n, true);
+    data.set([0, 4, 1, 0], 12);
+    return lighthouseInstruction(treasuryAta, data);
+  }
+
+  function singleTokenGuard() {
+    const data = new Uint8Array(12);
+    data.set([9, 4, 2], 0);
+    new DataView(data.buffer).setBigUint64(3, 50_000_000_000_000_000n, true);
+    data[11] = 0;
+    return lighthouseInstruction(treasuryAta, data);
+  }
+
+  function clockGuard() {
+    const data = new Uint8Array(12);
+    data.set([15, 0, 0], 0);
+    new DataView(data.buffer).setBigUint64(3, 1n, true);
+    data[11] = 4;
+    return { programAddress: address(spec.lighthouseProgram), accounts: [], data };
+  }
+
+  async function signInstructions(instructions, phase) {
     let ceremonyInstructions = [...instructions];
-    if (options.lighthouseMode === "interleaved") {
-      ceremonyInstructions.splice(1, 0, lighthouseInstruction);
-    } else if (options.lighthouseMode === "duplicate") {
-      ceremonyInstructions.push(lighthouseInstruction, lighthouseInstruction);
+    const guard = payerGuard();
+    if (options.lighthouseMode === "multi-valid") {
+      const before = phase === "create"
+        ? [singleEmptyAccountGuard(mint), emptyAccountGuard(metadata)]
+        : [emptyAccountGuard(treasuryAta)];
+      const after = phase === "create"
+        ? [singleMintGuard(), mintGuard(), clockGuard(), payerGuard()]
+        : [mintGuard(), tokenGuard(), singleTokenGuard(), clockGuard(), payerGuard()];
+      ceremonyInstructions = [...before, ...ceremonyInstructions, ...after];
+    } else if (options.lighthouseMode === "interleaved") {
+      ceremonyInstructions.splice(1, 0, guard);
+    } else if (options.lighthouseMode === "too-many") {
+      ceremonyInstructions.push(...Array.from({ length: 9 }, () => payerGuard()));
+    } else if (options.lighthouseMode === "malformed-clock") {
+      const malformed = clockGuard();
+      malformed.data = new Uint8Array([...malformed.data, 0]);
+      ceremonyInstructions.push(malformed);
     } else if (options.lighthouseMode) {
-      ceremonyInstructions.push(lighthouseInstruction);
+      if (options.lighthouseMode === "wrong-target") guard.accounts[0].address = address(spec.systemProgram);
+      if (options.lighthouseMode === "wrong-discriminator") guard.data[0] = 1;
+      if (options.lighthouseMode === "wrong-account-count") {
+        guard.accounts.push({ address: mint, role: AccountRole.READONLY });
+      }
+      if (options.lighthouseMode === "trailing-data") {
+        guard.data = new Uint8Array([...guard.data, 0]);
+      }
+      ceremonyInstructions.push(guard);
     }
 
     let message = pipe(
@@ -241,8 +305,8 @@ async function makeSignedCeremony(options = {}) {
   }
   return {
     spec,
-    create: await signInstructions(createInstructions),
-    finalise: await signInstructions(finalInstructions),
+    create: await signInstructions(createInstructions, "create"),
+    finalise: await signInstructions(finalInstructions, "finalise"),
   };
 }
 
@@ -555,6 +619,10 @@ test("cryptographically permits only the exact signed PACT mint ceremony", async
   await assert.doesNotReject(assertOwnerMintTransaction(phantomGuarded.create, phantomGuarded.spec));
   await assert.doesNotReject(assertOwnerMintTransaction(phantomGuarded.finalise, phantomGuarded.spec));
 
+  const phantomMultiGuarded = await makeSignedCeremony({ lighthouseMode: "multi-valid" });
+  await assert.doesNotReject(assertOwnerMintTransaction(phantomMultiGuarded.create, phantomMultiGuarded.spec));
+  await assert.doesNotReject(assertOwnerMintTransaction(phantomMultiGuarded.finalise, phantomMultiGuarded.spec));
+
   const wrongMetadata = await makeSignedCeremony({ metadataUri: "https://attacker.invalid/token.json" });
   await assert.rejects(
     assertOwnerMintTransaction(wrongMetadata.create, wrongMetadata.spec),
@@ -588,7 +656,9 @@ test("cryptographically permits only the exact signed PACT mint ceremony", async
     "wrong-discriminator",
     "wrong-account-count",
     "interleaved",
-    "duplicate",
+    "too-many",
+    "trailing-data",
+    "malformed-clock",
   ]) {
     const alteredGuard = await makeSignedCeremony({ lighthouseMode });
     await assert.rejects(

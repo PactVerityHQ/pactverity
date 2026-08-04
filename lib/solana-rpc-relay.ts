@@ -364,53 +364,282 @@ function stripAndValidateComputeBudget(
   return ceremony;
 }
 
-function stripAndValidateLighthouse(
+const MAX_LIGHTHOUSE_GUARDS = 8;
+const MAX_LIGHTHOUSE_ASSERTIONS = 12;
+
+class ByteCursor {
+  private offset = 0;
+  private readonly data: Uint8Array;
+
+  constructor(data: Uint8Array) {
+    this.data = data;
+  }
+
+  byte(label: string) {
+    if (this.offset >= this.data.length) {
+      throw new OwnerRpcInputError(403, `Phantom Lighthouse ${label} is truncated.`);
+    }
+    return this.data[this.offset++];
+  }
+
+  bytes(length: number, label: string) {
+    if (!Number.isSafeInteger(length) || length < 0 || this.offset + length > this.data.length) {
+      throw new OwnerRpcInputError(403, `Phantom Lighthouse ${label} is truncated.`);
+    }
+    this.offset += length;
+  }
+
+  compactU64(label: string) {
+    let value = 0n;
+    let shift = 0n;
+    let count = 0;
+    while (count < 10) {
+      const part = this.byte(label);
+      if (count === 9 && part > 1) {
+        throw new OwnerRpcInputError(403, `Phantom Lighthouse ${label} exceeds u64 bounds.`);
+      }
+      value |= BigInt(part & 0x7f) << shift;
+      count += 1;
+      if ((part & 0x80) === 0) {
+        if (count > 1 && part === 0) {
+          throw new OwnerRpcInputError(403, `Phantom Lighthouse ${label} is not canonically encoded.`);
+        }
+        return value;
+      }
+      shift += 7n;
+    }
+    throw new OwnerRpcInputError(403, `Phantom Lighthouse ${label} exceeds u64 bounds.`);
+  }
+
+  finish() {
+    if (this.offset !== this.data.length) {
+      throw new OwnerRpcInputError(403, "Phantom Lighthouse assertion contains trailing data.");
+    }
+  }
+}
+
+function assertEnum(cursor: ByteCursor, maximum: number, label: string) {
+  if (cursor.byte(label) > maximum) {
+    throw new OwnerRpcInputError(403, `Phantom Lighthouse ${label} is not permitted.`);
+  }
+}
+
+function assertBool(cursor: ByteCursor, label: string) {
+  assertEnum(cursor, 1, label);
+}
+
+function consumeOption(cursor: ByteCursor, byteLength: number, label: string) {
+  const option = cursor.byte(label);
+  if (option === 1) cursor.bytes(byteLength, label);
+  else if (option !== 0) throw new OwnerRpcInputError(403, `Phantom Lighthouse ${label} is invalid.`);
+}
+
+function consumeIntegerAssertion(cursor: ByteCursor, byteLength: number, label: string) {
+  cursor.bytes(byteLength, label);
+  assertEnum(cursor, 7, `${label} operator`);
+}
+
+function consumeEquatableAssertion(cursor: ByteCursor, byteLength: number, label: string) {
+  cursor.bytes(byteLength, label);
+  assertEnum(cursor, 1, `${label} operator`);
+}
+
+function consumeAccountInfoAssertion(cursor: ByteCursor) {
+  const variant = cursor.byte("account-info assertion");
+  switch (variant) {
+    case 0:
+    case 1:
+    case 4:
+      consumeIntegerAssertion(cursor, 8, "account-info integer assertion");
+      return;
+    case 2:
+      consumeEquatableAssertion(cursor, 32, "account owner assertion");
+      return;
+    case 3:
+      assertEnum(cursor, 8, "known owner");
+      assertEnum(cursor, 1, "known-owner operator");
+      return;
+    case 5:
+    case 6:
+    case 7:
+      assertBool(cursor, "account-info boolean value");
+      assertEnum(cursor, 1, "account-info boolean operator");
+      return;
+    case 8:
+      cursor.bytes(32, "account data hash");
+      cursor.compactU64("account data-hash offset");
+      cursor.compactU64("account data-hash length");
+      return;
+    default:
+      throw new OwnerRpcInputError(403, "Phantom Lighthouse account-info assertion is unknown.");
+  }
+}
+
+function consumeMintAssertion(cursor: ByteCursor) {
+  const variant = cursor.byte("mint assertion");
+  switch (variant) {
+    case 0:
+    case 4:
+      consumeOption(cursor, 32, "mint authority");
+      assertEnum(cursor, 1, "mint-authority operator");
+      return;
+    case 1:
+      consumeIntegerAssertion(cursor, 8, "mint supply assertion");
+      return;
+    case 2:
+      consumeIntegerAssertion(cursor, 1, "mint decimals assertion");
+      return;
+    case 3:
+      assertBool(cursor, "mint initialization value");
+      assertEnum(cursor, 1, "mint initialization operator");
+      return;
+    default:
+      throw new OwnerRpcInputError(403, "Phantom Lighthouse mint assertion is unknown.");
+  }
+}
+
+function consumeTokenAssertion(cursor: ByteCursor) {
+  const variant = cursor.byte("token-account assertion");
+  switch (variant) {
+    case 0:
+    case 1:
+      consumeEquatableAssertion(cursor, 32, "token-account address assertion");
+      return;
+    case 2:
+    case 6:
+      consumeIntegerAssertion(cursor, 8, "token-account amount assertion");
+      return;
+    case 3:
+    case 7:
+      consumeOption(cursor, 32, "token-account authority");
+      assertEnum(cursor, 1, "token-account authority operator");
+      return;
+    case 4:
+      consumeIntegerAssertion(cursor, 1, "token-account state assertion");
+      return;
+    case 5:
+      consumeOption(cursor, 8, "native-token amount");
+      assertEnum(cursor, 1, "native-token operator");
+      return;
+    case 8:
+      return;
+    default:
+      throw new OwnerRpcInputError(403, "Phantom Lighthouse token-account assertion is unknown.");
+  }
+}
+
+function consumeClockAssertion(cursor: ByteCursor) {
+  const variant = cursor.byte("clock assertion");
+  if (variant > 4) {
+    throw new OwnerRpcInputError(403, "Phantom Lighthouse clock assertion is unknown.");
+  }
+  consumeIntegerAssertion(cursor, 8, "clock assertion");
+}
+
+function assertLighthouseData(data: Uint8Array) {
+  if (data.length < 3 || data.length > 512) {
+    throw new OwnerRpcInputError(403, "Phantom Lighthouse assertion size is outside safe bounds.");
+  }
+  const cursor = new ByteCursor(data);
+  const discriminator = cursor.byte("instruction discriminator");
+  const logLevel = cursor.byte("log level");
+  if (logLevel !== 0 && logLevel !== 4 && logLevel !== 5) {
+    throw new OwnerRpcInputError(403, "Phantom Lighthouse log level is outside the observed read-only guard forms.");
+  }
+  const isMulti = discriminator === 6 || discriminator === 8 || discriminator === 10;
+  const assertionCount = isMulti ? cursor.compactU64("assertion count") : 1n;
+  if (assertionCount < 1n || assertionCount > BigInt(MAX_LIGHTHOUSE_ASSERTIONS)) {
+    throw new OwnerRpcInputError(403, "Phantom Lighthouse assertion count is outside safe bounds.");
+  }
+  const consume = discriminator === 5 || discriminator === 6
+    ? consumeAccountInfoAssertion
+    : discriminator === 7 || discriminator === 8
+      ? consumeMintAssertion
+      : discriminator === 9 || discriminator === 10
+        ? consumeTokenAssertion
+        : discriminator === 15
+          ? consumeClockAssertion
+          : null;
+  if (!consume) {
+    throw new OwnerRpcInputError(403, "Only read-only Phantom account, mint, token and clock assertions are permitted.");
+  }
+  for (let index = 0n; index < assertionCount; index += 1n) consume(cursor);
+  cursor.finish();
+  return discriminator;
+}
+
+function separateLighthouseGuards(
   instructions: CeremonyInstruction[],
   spec: PactRelaySpec,
 ) {
-  const lastInstruction = instructions.at(-1);
-  if (!lastInstruction || String(lastInstruction.programAddress) !== spec.lighthouseProgram) {
-    if (instructions.some((instruction) => String(instruction.programAddress) === spec.lighthouseProgram)) {
-      throw new OwnerRpcInputError(403, "A Phantom Lighthouse guard may appear only after the PACT ceremony.");
+  const isLighthouse = (instruction: CeremonyInstruction) =>
+    String(instruction.programAddress) === spec.lighthouseProgram;
+  const firstCore = instructions.findIndex((instruction) => !isLighthouse(instruction));
+  let lastCore = -1;
+  for (let index = instructions.length - 1; index >= 0; index -= 1) {
+    if (!isLighthouse(instructions[index])) {
+      lastCore = index;
+      break;
     }
-    return instructions;
   }
+  if (firstCore < 0 || lastCore < firstCore) {
+    throw new OwnerRpcInputError(403, "PACT mint ceremony instructions are missing.");
+  }
+  if (instructions.slice(firstCore, lastCore + 1).some(isLighthouse)) {
+    throw new OwnerRpcInputError(403, "Phantom Lighthouse assertions cannot interrupt the PACT mint ceremony.");
+  }
+  const guards = [
+    ...instructions.slice(0, firstCore),
+    ...instructions.slice(lastCore + 1),
+  ];
+  if (guards.length > MAX_LIGHTHOUSE_GUARDS) {
+    throw new OwnerRpcInputError(403, "Too many Phantom Lighthouse safety assertions were added.");
+  }
+  return {
+    ceremony: instructions.slice(firstCore, lastCore + 1),
+    guards,
+  };
+}
 
-  if (
-    lastInstruction.accounts.length !== 1 ||
-    String(lastInstruction.accounts[0]?.address) !== spec.owner ||
-    lastInstruction.accounts[0]?.role !== AccountRole.WRITABLE_SIGNER
-  ) {
-    throw new OwnerRpcInputError(403, "The Phantom Lighthouse guard must protect only the published owner wallet.");
+function assertLighthouseGuards(
+  guards: CeremonyInstruction[],
+  phase: "create" | "finalise",
+  spec: PactRelaySpec,
+) {
+  const permittedTargets = new Set(
+    phase === "create"
+      ? [spec.owner, spec.mint, spec.metadata]
+      : [spec.owner, spec.mint, spec.treasuryAta],
+  );
+  for (const guard of guards) {
+    const discriminator = assertLighthouseData(guard.data);
+    if (discriminator === 15) {
+      if (guard.accounts.length !== 0) {
+        throw new OwnerRpcInputError(403, "A Phantom Lighthouse clock assertion cannot reference accounts.");
+      }
+      continue;
+    }
+    if (guard.accounts.length !== 1) {
+      throw new OwnerRpcInputError(403, "Each Phantom Lighthouse account assertion must inspect exactly one PACT account.");
+    }
+    const target = String(guard.accounts[0]?.address);
+    if (!permittedTargets.has(target)) {
+      throw new OwnerRpcInputError(403, "A Phantom Lighthouse assertion targets an account outside this PACT step.");
+    }
+    const expectedRole = target === spec.owner ? AccountRole.WRITABLE_SIGNER : AccountRole.WRITABLE;
+    if (guard.accounts[0]?.role !== expectedRole) {
+      throw new OwnerRpcInputError(403, "A Phantom Lighthouse assertion changed an account's transaction role.");
+    }
+    if ((discriminator === 7 || discriminator === 8) && target !== spec.mint) {
+      throw new OwnerRpcInputError(403, "A Phantom mint assertion may inspect only the canonical PACT mint.");
+    }
+    if (
+      (discriminator === 9 || discriminator === 10) &&
+      (phase !== "finalise" || target !== spec.treasuryAta)
+    ) {
+      throw new OwnerRpcInputError(403, "A Phantom token assertion may inspect only the PACT treasury account.");
+    }
   }
-
-  const data = lastInstruction.data;
-  const zeroDataLength = data.length === 26 && data.slice(17, 25).every((byte) => byte === 0);
-  const minimumLamports = data.length === 26
-    ? new DataView(data.buffer, data.byteOffset, data.byteLength).getBigUint64(4, true)
-    : 0n;
-  if (
-    !zeroDataLength ||
-    data[0] !== 6 ||
-    (data[1] !== 4 && data[1] !== 5) ||
-    data[2] !== 3 ||
-    data[3] !== 0 ||
-    minimumLamports <= 0n ||
-    data[12] !== 4 ||
-    data[13] !== 3 ||
-    data[14] !== 0 ||
-    data[15] !== 0 ||
-    data[16] !== 1 ||
-    data[25] !== 0
-  ) {
-    throw new OwnerRpcInputError(403, "The Phantom Lighthouse payer guard does not match its canonical read-only form.");
-  }
-
-  const ceremony = instructions.slice(0, -1);
-  if (ceremony.some((instruction) => String(instruction.programAddress) === spec.lighthouseProgram)) {
-    throw new OwnerRpcInputError(403, "Only one final Phantom Lighthouse payer guard is permitted.");
-  }
-  return ceremony;
 }
 
 function isExactMintCeremonyShape(shape: { program: string; opcode: number }[], spec: PactRelaySpec) {
@@ -669,7 +898,7 @@ function assertFinalise(instructions: CeremonyInstruction[], spec: PactRelaySpec
 }
 
 function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spec: PactRelaySpec) {
-  const instructions = stripAndValidateLighthouse(
+  const { ceremony: instructions, guards } = separateLighthouseGuards(
     stripAndValidateComputeBudget(
       rawInstructions.map(asCeremonyInstruction),
       spec,
@@ -681,12 +910,16 @@ function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spe
     throw new OwnerRpcInputError(403, "Transaction instructions do not match the PACT mint ceremony.");
   }
   if (shape[0].opcode === 3) {
+    assertLighthouseGuards(guards, "create", spec);
     assertNormalCreate(instructions, spec);
   } else if (shape[0].opcode === 9) {
+    assertLighthouseGuards(guards, "create", spec);
     assertPrefundedCreate(instructions, spec, false);
   } else if (shape[0].opcode === 2) {
+    assertLighthouseGuards(guards, "create", spec);
     assertPrefundedCreate(instructions, spec, true);
   } else {
+    assertLighthouseGuards(guards, "finalise", spec);
     assertFinalise(instructions, spec);
   }
 }
