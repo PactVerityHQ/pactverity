@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pactlayer.satoshishibatoken.chatgpt.site/specs/pactverity-assurance-receipt-v1.schema.json",
+  "$id": "https://pactverity.com/specs/pactverity-assurance-receipt-v1.schema.json",
   "title": "PactVerity Assurance Receipt v1",
   "description": "Public schema for receipts produced by PactVerity Proof Engine 1.0.0.",
   "type": "object",

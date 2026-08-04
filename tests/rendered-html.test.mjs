@@ -144,7 +144,7 @@ async function makeSignedCeremony(options = {}) {
       data: {
         name: "PactVerity",
         symbol: "PVTY",
-        uri: options.metadataUri ?? "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
+        uri: options.metadataUri ?? "https://pactverity.com/token/metadata.json",
         sellerFeeBasisPoints: 0,
         creators: null,
         collection: null,
@@ -165,7 +165,7 @@ async function makeSignedCeremony(options = {}) {
       data: {
         name: options.updatedName ?? "PactVerity",
         symbol: "PVTY",
-        uri: "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
+        uri: "https://pactverity.com/token/metadata.json",
         sellerFeeBasisPoints: 0,
         creators: null,
         collection: null,
@@ -527,7 +527,7 @@ test("derives one canonical PVTY mint address from the owner, seed and token pro
     data: {
       name: "PactVerity",
       symbol: "PVTY",
-      uri: "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
+      uri: "https://pactverity.com/token/metadata.json",
       sellerFeeBasisPoints: 0,
       creators: null,
       collection: null,
@@ -771,14 +771,14 @@ test("serves discovery files and a custom 404", async () => {
   assert.equal(robots.status, 200);
   const robotsText = await robots.text();
   assert.match(robotsText, /Disallow: \/owner\//i);
-  assert.match(robotsText, /Sitemap: https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/sitemap\.xml/i);
+  assert.match(robotsText, /Sitemap: https:\/\/pactverity\.com\/sitemap\.xml/i);
 
   const sitemap = await fetchRoute("/sitemap.xml");
   assert.equal(sitemap.status, 200);
   const sitemapText = await sitemap.text();
-  assert.match(sitemapText, /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/whitepaper<\/loc>/i);
-  assert.match(sitemapText, /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/proof-engine<\/loc>/i);
-  assert.match(sitemapText, /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/technology<\/loc>/i);
+  assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/whitepaper<\/loc>/i);
+  assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/proof-engine<\/loc>/i);
+  assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/technology<\/loc>/i);
 
   const missing = await fetchRoute("/this-route-does-not-exist");
   assert.equal(missing.status, 404);

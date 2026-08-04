@@ -2,8 +2,8 @@
   "name": "PactVerity",
   "symbol": "PVTY",
   "description": "PVTY is the fixed-supply Solana token for PactVerity, an autonomous-commerce assurance protocol under active development. Exactly 50,000,000 PVTY exist; mint and freeze authorities are permanently removed. No public sale is active.",
-  "image": "https://pactlayer.satoshishibatoken.chatgpt.site/token/pactverity-token.png",
-  "external_url": "https://pactlayer.satoshishibatoken.chatgpt.site",
+  "image": "https://pactverity.com/token/pactverity-token.png",
+  "external_url": "https://pactverity.com",
   "attributes": [
     { "trait_type": "Network", "value": "Solana Mainnet" },
     { "trait_type": "Token type", "value": "Fungible token" },
@@ -13,7 +13,7 @@
     { "trait_type": "Public sale", "value": "Not active" }
   ],
   "extensions": {
-    "website": "https://pactlayer.satoshishibatoken.chatgpt.site",
+    "website": "https://pactverity.com",
     "explorer": "https://explorer.solana.com/address/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"
   }
 }

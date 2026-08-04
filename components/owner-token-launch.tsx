@@ -70,7 +70,7 @@ import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safet
 const TRANSACTION_RELAY_PATH = "/api/v1/solana-rpc";
 const EXPLORER = "https://explorer.solana.com";
 const MINIMUM_LAUNCH_BALANCE = 0.05;
-const RECORD_KEY = "pactverity-mainnet-mint-record-v2";
+const RECORD_KEY = "pactverity-mainnet-mint-record-v3";
 const TOTAL_SUPPLY_RAW = BigInt(TOKEN_CONFIG.totalSupplyRaw);
 const CANONICAL_MINT = TOKEN_CONFIG.canonicalMint;
 const CANONICAL_METADATA = "7CbxwGgZmvCmbiJ76VLwzzi3DwpLDSWxoWWPg1eJiWLg";
@@ -106,7 +106,7 @@ type ChainState =
 
 function createPactVerityClient() {
   const rpcUrl = typeof window === "undefined"
-    ? "https://pactlayer.satoshishibatoken.chatgpt.site/api/v1/solana-rpc"
+    ? "https://pactverity.com/api/v1/solana-rpc"
     : new URL(TRANSACTION_RELAY_PATH, window.location.origin).toString();
   return createClient()
     .use(
@@ -1061,10 +1061,10 @@ export function OwnerTokenLaunch() {
 
       {chainState.phase === "metadata-migration" ? (
         <div className="launch-gate" role="status">
-          <strong>On-chain brand update ready</strong>
-          <p>The fixed supply, treasury balance and removed token authorities are verified. This owner-signed action changes only the Metaplex name, symbol and metadata URI from {chainState.currentName} / {chainState.currentSymbol} to {TOKEN_CONFIG.name} / {TOKEN_CONFIG.symbol}.</p>
+          <strong>Official-domain metadata update ready</strong>
+          <p>The fixed supply, treasury balance and removed token authorities are verified. This owner-signed action publishes {TOKEN_CONFIG.name} / {TOKEN_CONFIG.symbol} with the official PactVerity.com metadata URL. It cannot alter supply, balances or token authorities.</p>
           <button className="button button-primary launch-button" type="button" onClick={() => void migrateMetadata()} disabled={busy || !ownerConnected}>
-            {busy ? "Updating metadata…" : `Update token to ${TOKEN_CONFIG.name} / ${TOKEN_CONFIG.symbol}`}
+            {busy ? "Updating metadata…" : "Publish official metadata URL"}
           </button>
         </div>
       ) : null}
@@ -1079,7 +1079,7 @@ export function OwnerTokenLaunch() {
             {record.finalizeSignature ? <a href={`${EXPLORER}/tx/${record.finalizeSignature}`} target="_blank" rel="noopener noreferrer">Open final transaction <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a> : null}
           </div>
         </div>
-      ) : (
+      ) : chainState.phase !== "metadata-migration" ? (
         <>
           <label className="launch-confirm">
             <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
@@ -1098,7 +1098,7 @@ export function OwnerTokenLaunch() {
             ) : null}
           </div>
         </>
-      )}
+      ) : null}
 
       <p className="launch-status" role="status" aria-live="polite">{displayedStatus}</p>
       <div className="launch-warning">

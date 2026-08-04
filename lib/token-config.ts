@@ -16,7 +16,7 @@ export const TOKEN_CONFIG = {
   mainnetMintBlocker:
     "PVTY is already finalized at its canonical mint. No further minting is permitted, and the separate token sale remains disabled.",
   metadataUri:
-    "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
+    "https://pactverity.com/token/metadata.json",
   mint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
   purchase: {
     state: "blocked",

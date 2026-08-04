@@ -6,7 +6,7 @@
     "description": "Stateless deterministic receipt creation and verification. Caller-supplied evidence only; no custody, independent monitoring, oracle, persistence guarantee or settlement."
   },
   "servers": [
-    { "url": "https://pactlayer.satoshishibatoken.chatgpt.site" }
+    { "url": "https://pactverity.com" }
   ],
   "paths": {
     "/api/v1": {
@@ -51,7 +51,7 @@
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "https://pactlayer.satoshishibatoken.chatgpt.site/specs/pactverity-assurance-receipt-v1.schema.json" }
+              "schema": { "$ref": "https://pactverity.com/specs/pactverity-assurance-receipt-v1.schema.json" }
             }
           }
         },

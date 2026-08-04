@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
   description:
     "Operational Proof Engine v1, public stateless Receipt API beta and deterministic scenario simulator. The fixed 50 million PVTY supply is live on Solana; settlement programs and token sale are not deployed.",
-  metadataBase: new URL("https://pactlayer.satoshishibatoken.chatgpt.site"),
+  metadataBase: new URL("https://pactverity.com"),
   openGraph: {
     title: "PactVerity — Assurance for autonomous commerce",
     description: "Run off-chain evidence checks, create and verify receipts, and inspect the verified fixed-supply PVTY mint. No Solana settlement program or token sale is deployed.",

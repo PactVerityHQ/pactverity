@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Use PactVerity's operational Receipt API beta, Proof Engine v1 and deterministic scenario simulator.",
 };
 
-const createReceiptExample = `curl -sS -X POST https://pactlayer.satoshishibatoken.chatgpt.site/api/v1/receipts \\
+const createReceiptExample = `curl -sS -X POST https://pactverity.com/api/v1/receipts \\
   -H 'Content-Type: application/json' \\
   --data-binary '{
     "agreementId": "demo-2026-08-04",
@@ -29,7 +29,7 @@ const createReceiptExample = `curl -sS -X POST https://pactlayer.satoshishibatok
     }
   }' | jq '.receipt' > pactverity-receipt.json`;
 
-const verifyReceiptExample = `curl -sS -X POST https://pactlayer.satoshishibatoken.chatgpt.site/api/v1/receipts/verify \\
+const verifyReceiptExample = `curl -sS -X POST https://pactverity.com/api/v1/receipts/verify \\
   -H 'Content-Type: application/json' \\
   --data-binary @pactverity-receipt.json`;
 
