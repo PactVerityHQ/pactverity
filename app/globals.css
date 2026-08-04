@@ -12,15 +12,38 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bone);
   color: var(--ink);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+.page-hero, .page-hero-main, .page-hero-aside,
+.content-section, .content-section-title, .content-grid-2, .content-grid-3,
+.whitepaper-layout, .whitepaper-toc, .whitepaper-copy, .whitepaper-copy section {
+  min-width: 0;
+}
+.wallet-value, .technical-hash, code, pre, dd, td, th {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.site-frame main, .site-frame section, .site-frame article, .site-frame aside,
+.site-frame nav, .site-frame header, .site-frame footer {
+  min-width: 0;
+}
+.page-hero-main h1, .content-section-title h2, .section-heading h2,
+.page-end h2, .large-card-title, .callout h2, .callout h3,
+.content-card h3, .status-banner span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.whitepaper-copy code { white-space: normal; }
 .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 ::selection { background: var(--lime); color: var(--ink); }
 .skip-link { position: fixed; z-index: 999; top: 10px; left: 10px; padding: 12px 16px; background: var(--ink); color: white; transform: translateY(-150%); }
@@ -564,6 +587,7 @@ button, input, textarea, select { font: inherit; }
 }
 
 @media (max-width: 820px) {
+  .site-frame { width: 100%; max-width: 100vw; overflow-x: hidden; }
   .shell { width: calc(100% - 32px); }
   .home-status { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 6px; padding: 14px; }
   .header-inner { min-height: 76px; grid-template-columns: 1fr auto; }
@@ -612,11 +636,13 @@ button, input, textarea, select { font: inherit; }
   .page-hero-main h1 { font-size: clamp(52px, 15vw, 78px); }
   .page-intro { font-size: 17px; }
   .status-banner { width: calc(100% - 32px); align-items: start; flex-direction: column; }
+  .status-banner > * { min-width: 0; max-width: 100%; }
   .content-section { padding-block: 70px; }
   .content-section-title, .content-grid-2, .content-grid-3 { grid-template-columns: 1fr; }
   .content-section-title > p:last-child:not(.section-index) { grid-column: auto; }
   .plain-language { grid-template-columns: 1fr; padding: 26px; }
   .data-table { display: block; overflow-x: auto; }
+  .data-table th, .data-table td { min-width: 0; }
   .page-end-inner { align-items: stretch; flex-direction: column; }
   .readiness-card { grid-template-columns: 1fr; }
   .readiness-result { grid-column: auto; }
@@ -674,9 +700,23 @@ button, input, textarea, select { font: inherit; }
   .roadmap-year { flex-direction: row; align-items: center; }
   .roadmap-year strong { font-size: 44px; }
   .roadmap-body ul { grid-template-columns: 1fr; }
-  .whitepaper-layout { grid-template-columns: 1fr; gap: 50px; padding-block: 60px 90px; }
+  .whitepaper-layout { grid-template-columns: minmax(0, 1fr); gap: 50px; padding-block: 60px 90px; }
   .whitepaper-toc { position: static; }
   .whitepaper-toc nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .whitepaper-toc nav a { min-width: 0; overflow-wrap: anywhere; }
+  .whitepaper-copy h2 { max-width: 100%; font-size: clamp(36px, 11vw, 54px); letter-spacing: -.05em; overflow-wrap: anywhere; }
+  .whitepaper-copy h3 { max-width: 100%; font-size: 23px; overflow-wrap: anywhere; }
+  .whitepaper-copy p, .whitepaper-copy li { max-width: 100%; font-size: 16px; line-height: 1.72; overflow-wrap: anywhere; }
+  .paper-lede { font-size: 21px !important; line-height: 1.45 !important; }
+  .paper-highlight { padding: 20px; font-size: 17px; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 480px) {
+  .whitepaper-layout { width: calc(100% - 32px); margin-inline: auto; gap: 38px; padding-block: 42px 72px; }
+  .whitepaper-toc nav { grid-template-columns: minmax(0, 1fr); }
+  .whitepaper-copy section { padding-bottom: 54px; margin-bottom: 54px; }
+  .whitepaper-copy h2 { margin-bottom: 24px; font-size: clamp(34px, 10.5vw, 46px); line-height: 1.02; }
+  .paper-highlight { margin-top: 26px; padding: 18px; font-size: 16px; line-height: 1.55; }
 }
 
 @media print {
