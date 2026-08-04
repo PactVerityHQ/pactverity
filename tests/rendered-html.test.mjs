@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { address, createNoopSigner, getAddressDecoder, getAddressEncoder } from "@solana/kit";
+import { getCreateAccountWithSeedInstruction, parseCreateAccountWithSeedInstruction } from "@solana-program/system";
+import { TOKEN_PROGRAM_ADDRESS, getInitializeMint2Instruction, parseInitializeMint2Instruction } from "@solana-program/token";
+import { getCreateMetadataAccountV3InstructionDataSerializer } from "@metaplex-foundation/mpl-token-metadata";
+import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safety.ts";
 
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
@@ -180,6 +186,64 @@ test("renders the no-index owner console without exposing wallet secrets", async
   assert.doesNotMatch(html, /seed phrase[^<]*(input|textarea)/i);
 });
 
+test("derives one canonical PACT mint address from the owner, seed and token program", () => {
+  const encoder = getAddressEncoder();
+  const owner = encoder.encode(address("6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck"));
+  const seed = new TextEncoder().encode("pactlayer-pact-v1");
+  const tokenProgram = encoder.encode(address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"));
+  const input = new Uint8Array(owner.length + seed.length + tokenProgram.length);
+  input.set(owner, 0);
+  input.set(seed, owner.length);
+  input.set(tokenProgram, owner.length + seed.length);
+  const derived = getAddressDecoder().decode(createHash("sha256").update(input).digest());
+  assert.equal(derived, "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML");
+
+  const ownerSigner = createNoopSigner(address("6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck"));
+  const createInstruction = getCreateAccountWithSeedInstruction({
+    payer: ownerSigner,
+    newAccount: address(derived),
+    baseAccount: ownerSigner,
+    base: ownerSigner.address,
+    seed: "pactlayer-pact-v1",
+    amount: 1_461_600n,
+    space: 82n,
+    programAddress: TOKEN_PROGRAM_ADDRESS,
+  });
+  const parsedCreate = parseCreateAccountWithSeedInstruction(createInstruction);
+  assert.equal(parsedCreate.accounts.newAccount.address, derived);
+  assert.equal(parsedCreate.data.base, ownerSigner.address);
+  assert.equal(parsedCreate.data.seed, "pactlayer-pact-v1");
+  assert.equal(parsedCreate.data.programAddress, TOKEN_PROGRAM_ADDRESS);
+  assert.equal(parsedCreate.data.space, 82n);
+
+  const initializeInstruction = getInitializeMint2Instruction({
+    mint: address(derived),
+    decimals: 9,
+    mintAuthority: ownerSigner.address,
+    freezeAuthority: null,
+  });
+  const parsedInitialize = parseInitializeMint2Instruction(initializeInstruction);
+  assert.equal(parsedInitialize.accounts.mint.address, derived);
+  assert.equal(parsedInitialize.data.decimals, 9);
+  assert.equal(parsedInitialize.data.mintAuthority, ownerSigner.address);
+  assert.equal(parsedInitialize.data.freezeAuthority.__option, "None");
+
+  const metadataData = getCreateMetadataAccountV3InstructionDataSerializer().serialize({
+    data: {
+      name: "PactLayer",
+      symbol: "PACT",
+      uri: "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
+      sellerFeeBasisPoints: 0,
+      creators: null,
+      collection: null,
+      uses: null,
+    },
+    isMutable: true,
+    collectionDetails: null,
+  });
+  assert.equal(metadataData[0], 33, "Metaplex CreateMetadataAccountV3 discriminator");
+});
+
 test("pins the irreversible mint and recovery invariants in source", async () => {
   const [ownerSource, configSource, packageSource] = await Promise.all([
     readFile(new URL("../components/owner-token-launch.tsx", import.meta.url), "utf8"),
@@ -189,16 +253,62 @@ test("pins the irreversible mint and recovery invariants in source", async () =>
   const packageJson = JSON.parse(packageSource);
 
   assert.match(configSource, /totalSupplyRaw:\s*"50000000000000000"/);
-  assert.match(configSource, /mainnetMintEnabled:\s*false/);
+  assert.match(configSource, /mainnetMintEnabled:\s*true/);
+  assert.match(configSource, /canonicalMintSeed:\s*"pactlayer-pact-v1"/);
+  assert.match(configSource, /canonicalMint:\s*"8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"/);
   assert.match(ownerSource, /freezeAuthority:\s*null/);
+  assert.match(ownerSource, /getCreateAccountWithSeedInstruction/);
+  assert.match(ownerSource, /getAllocateWithSeedInstruction/);
+  assert.match(ownerSource, /getAssignWithSeedInstruction/);
+  assert.match(ownerSource, /getInitializeMint2Instruction/);
   assert.match(ownerSource, /amount:\s*TOTAL_SUPPLY_RAW/);
   assert.match(ownerSource, /authorityType:\s*AuthorityType\.MintTokens/);
   assert.match(ownerSource, /downloadRecoveryRecord\(prepared\)/);
-  assert.match(ownerSource, /async function importRecoveryAddress/);
-  assert.match(ownerSource, /const fresh = await inspectMint\(client, record\.mint\)/);
+  assert.doesNotMatch(ownerSource, /generateKeyPairSigner|async function importRecoveryAddress/);
+  assert.match(ownerSource, /const existing = await inspectMint\(client, CANONICAL_MINT\)/);
+  assert.match(ownerSource, /data\.state === AccountState\.Initialized/);
+  assert.match(ownerSource, /!isSome\(data\.delegate\)/);
+  assert.match(ownerSource, /!isSome\(data\.closeAuthority\)/);
+  assert.match(ownerSource, /getLatestBlockhash/);
+  assert.match(ownerSource, /getSignatureStatuses/);
+  assert.match(ownerSource, /isBlockhashValid/);
+  assert.match(ownerSource, /lastValidBlockHeight/);
+  assert.match(ownerSource, /isRecoverablePrefundedSystemAccount/);
   assert.equal(packageJson.dependencies.react, "19.2.8");
   assert.equal(packageJson.dependencies["react-dom"], "19.2.8");
   assert.equal(packageJson.devDependencies["react-server-dom-webpack"], "19.2.8");
+});
+
+test("allows only the narrow recoverable prefunded System-account state", () => {
+  const systemProgram = "11111111111111111111111111111111";
+  assert.equal(
+    isRecoverablePrefundedSystemAccount(
+      { owner: systemProgram, space: 0n, executable: false },
+      systemProgram,
+    ),
+    true,
+  );
+  assert.equal(
+    isRecoverablePrefundedSystemAccount(
+      { owner: systemProgram, space: 1n, executable: false },
+      systemProgram,
+    ),
+    false,
+  );
+  assert.equal(
+    isRecoverablePrefundedSystemAccount(
+      { owner: systemProgram, space: 0n, executable: true },
+      systemProgram,
+    ),
+    false,
+  );
+  assert.equal(
+    isRecoverablePrefundedSystemAccount(
+      { owner: TOKEN_PROGRAM_ADDRESS, space: 0n, executable: false },
+      systemProgram,
+    ),
+    false,
+  );
 });
 
 test("serves discovery files and a custom 404", async () => {

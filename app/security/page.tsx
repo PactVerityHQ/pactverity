@@ -16,7 +16,7 @@ export default function SecurityPage() {
         intro="Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator are operational but unaudited. PactLayer will not call a Solana protocol audited, decentralised or production-ready until it is deployed and those claims can be linked to public evidence."
         aside={<div className="page-hero-aside"><span>Audit</span><strong>No completed audit</strong><i aria-hidden="true" /><span>Bug bounty</span><strong>Not open</strong><i aria-hidden="true" /><span>Mainnet protocol</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Current status:</strong><span>The browser engine, stateless Receipt API beta and deterministic simulator move no funds and have not received an independent security audit. No receipt database is operated. The PACT mint is not created, and no Solana escrow, collateral, slashing, settlement or sale program exists.</span></StatusBanner>
+      <StatusBanner tone="dark"><strong>Current status:</strong><span>The browser engine, stateless Receipt API beta and deterministic simulator move no funds and have not received an independent security audit. Public unaudited Solana sale and escrow candidates compile to SBF and passed isolated local execution, but they are not deployed to devnet or mainnet. The PACT mint is not created until the owner-signed launch confirms.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="00 / Live off-chain boundary" title="Receipt integrity is not evidence truth." text="The browser engine and Receipt API beta strict-parse receipt data, re-run the checks, recompute the digest and validate an optional wallet signature. The API processes submitted JSON through hosting infrastructure; it does not turn supplied evidence into an independent measurement." />
@@ -66,7 +66,7 @@ export default function SecurityPage() {
             <tr><th scope="row">Upgrade authority</th><td>Any future PactLayer protocol or sale-program upgrade authority must be disclosed, protected by appropriate controls and constrained by published delays.</td></tr>
           </tbody>
         </table>
-        <div className="callout" style={{ marginTop: 28 }}><h3>Reporting channel not yet published.</h3><p>No public protocol code release exists today. An authenticated vulnerability-reporting channel, response target and disclosure policy must be published before any buyer funds or protocol value go live. Never include private keys or seed phrases in a report.</p></div>
+        <div className="callout" style={{ marginTop: 28 }}><h3>Public candidate source; reporting channel pending.</h3><p>The sale and escrow audit-candidate source and local validation manifest are public for review. An authenticated vulnerability-reporting channel, response target and disclosure policy must still be published before any buyer funds or protocol value go live. Never include private keys or seed phrases in a report.</p></div>
       </section>
 
       <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Security principle</p><h2>Audits reduce risk. They never create certainty.</h2></div><span className="tag tag-planned">Pre-audit</span></div></section>

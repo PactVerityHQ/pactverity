@@ -46,8 +46,17 @@ export async function GET() {
         tokenPurchase: false,
       },
       deployment: {
+        solanaAuditCandidate: {
+          status: "local_validation_passed",
+          manifest: "/solana-source/v0.1/manifest.json",
+          independentAudit: "pending",
+          devnet: "not_deployed",
+          mainnetPrograms: "not_deployed",
+        },
         solanaSettlement: "not_deployed",
         pactMint: "not_created",
+        pactCanonicalMint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+        ownerMintSigning: "enabled",
         publicSale: "disabled",
       },
       custody: "none",

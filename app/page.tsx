@@ -53,7 +53,7 @@ export default function Home() {
       <main id="main-content">
         <div className="home-status" role="note">
           <span>Operational technology</span>
-          <p>Proof Engine v1, the public receipt API beta and deterministic scale simulator are live. Solana escrow, the PACT mint and public sale are not deployed.</p>
+          <p>Proof Engine v1, the receipt API beta and simulator are live. Selected Solana program source, SBF artifact hashes and a summary of isolated local-validator checks are published; mainnet programs and public sale are not deployed. Owner-signed PACT mint creation is enabled.</p>
           <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">

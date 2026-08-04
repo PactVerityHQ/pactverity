@@ -3,15 +3,23 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   AccountRole,
+  appendTransactionMessageInstructions,
   address,
+  blockhash,
   createClient,
+  createTransactionMessage,
   fetchEncodedAccount,
-  generateKeyPairSigner,
+  getSignatureFromTransaction,
   getAddressEncoder,
   getProgramDerivedAddress,
   getUtf8Encoder,
   isSome,
-  nonDivisibleSequentialInstructionPlan,
+  pipe,
+  sendAndConfirmTransactionFactory,
+  setTransactionMessageFeePayerSigner,
+  setTransactionMessageLifetimeUsingBlockhash,
+  signTransactionMessageWithSigners,
+  signature,
   type AccountSignerMeta,
   type Instruction,
   type TransactionSigner,
@@ -26,17 +34,27 @@ import {
   useWallets,
 } from "@solana/kit-plugin-wallet/react";
 import {
+  AccountState,
   AuthorityType,
   TOKEN_PROGRAM_ADDRESS,
   fetchMint,
   fetchMaybeToken,
   findAssociatedTokenPda,
   getCreateAssociatedTokenIdempotentInstruction,
+  getInitializeMint2Instruction,
+  getMintSize,
   getMintToCheckedInstruction,
   getSetAuthorityInstruction,
   tokenProgram,
+  type Token,
 } from "@solana-program/token";
-import { SYSTEM_PROGRAM_ADDRESS } from "@solana-program/system";
+import {
+  SYSTEM_PROGRAM_ADDRESS,
+  getAllocateWithSeedInstruction,
+  getAssignWithSeedInstruction,
+  getCreateAccountWithSeedInstruction,
+  getTransferSolInstruction,
+} from "@solana-program/system";
 import {
   Key,
   TokenStandard,
@@ -44,13 +62,14 @@ import {
   getMetadataAccountDataSerializer,
 } from "@metaplex-foundation/mpl-token-metadata";
 import { TOKEN_CONFIG } from "../lib/token-config";
+import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safety";
 
 const RPC_URL = "https://api.mainnet-beta.solana.com";
 const EXPLORER = "https://explorer.solana.com";
 const MINIMUM_LAUNCH_BALANCE = 0.05;
 const RECORD_KEY = "pactlayer-mainnet-mint-record-v2";
-const AMBIGUOUS_ATTEMPT_DELAY_MS = 120_000;
 const TOTAL_SUPPLY_RAW = BigInt(TOKEN_CONFIG.totalSupplyRaw);
+const CANONICAL_MINT = TOKEN_CONFIG.canonicalMint;
 const METADATA_PROGRAM_ADDRESS = address("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
 
 type LaunchStage = "prepared" | "created" | "verified";
@@ -60,13 +79,18 @@ type LaunchRecord = {
   stage: LaunchStage;
   createAttemptedAt?: number;
   createSignature?: string;
+  createBlockhash?: string;
+  createLastValidBlockHeight?: string;
   finalizeAttemptedAt?: number;
   finalizeSignature?: string;
+  finalizeBlockhash?: string;
+  finalizeLastValidBlockHeight?: string;
 };
 
 type ChainState =
   | { phase: "unchecked" }
   | { phase: "missing"; mint: string }
+  | { phase: "prefunded"; mint: string; lamports: bigint }
   | { phase: "ready"; mint: string; treasuryAta: string; freezeAuthorityActive: boolean }
   | { phase: "verified"; mint: string; treasuryAta: string }
   | { phase: "invalid"; mint: string; reason: string };
@@ -100,12 +124,24 @@ function parseRecord(): LaunchRecord | null {
     const value = JSON.parse(raw) as Partial<LaunchRecord>;
     if (
       typeof value.mint !== "string" ||
+      value.mint !== CANONICAL_MINT ||
       !["prepared", "created", "verified"].includes(value.stage ?? "")
     ) {
       return null;
     }
     address(value.mint);
-    return value as LaunchRecord;
+    return {
+      mint: CANONICAL_MINT,
+      stage: value.stage as LaunchStage,
+      createAttemptedAt: typeof value.createAttemptedAt === "number" ? value.createAttemptedAt : undefined,
+      createSignature: typeof value.createSignature === "string" ? value.createSignature : undefined,
+      createBlockhash: typeof value.createBlockhash === "string" ? value.createBlockhash : undefined,
+      createLastValidBlockHeight: typeof value.createLastValidBlockHeight === "string" ? value.createLastValidBlockHeight : undefined,
+      finalizeAttemptedAt: typeof value.finalizeAttemptedAt === "number" ? value.finalizeAttemptedAt : undefined,
+      finalizeSignature: typeof value.finalizeSignature === "string" ? value.finalizeSignature : undefined,
+      finalizeBlockhash: typeof value.finalizeBlockhash === "string" ? value.finalizeBlockhash : undefined,
+      finalizeLastValidBlockHeight: typeof value.finalizeLastValidBlockHeight === "string" ? value.finalizeLastValidBlockHeight : undefined,
+    };
   } catch {
     return null;
   }
@@ -126,6 +162,19 @@ function cleanMetadataText(value: string) {
 function errorMessage(error: unknown) {
   if (error instanceof Error) return error.message;
   return "The Solana action did not complete.";
+}
+
+function isCleanTreasuryAccount(data: Token, owner: string, mint: string, amount: bigint) {
+  return (
+    String(data.owner) === owner &&
+    String(data.mint) === mint &&
+    data.amount === amount &&
+    data.state === AccountState.Initialized &&
+    !isSome(data.delegate) &&
+    data.delegatedAmount === 0n &&
+    !isSome(data.closeAuthority) &&
+    !isSome(data.isNative)
+  );
 }
 
 async function inspectMint(client: PactClient, mintValue: string): Promise<ChainState> {
@@ -152,6 +201,9 @@ async function inspectMint(client: PactClient, mintValue: string): Promise<Chain
   ]);
 
   if (!rawMint.value) return { phase: "missing", mint: mintValue };
+  if (isRecoverablePrefundedSystemAccount(rawMint.value, String(SYSTEM_PROGRAM_ADDRESS))) {
+    return { phase: "prefunded", mint: mintValue, lamports: rawMint.value.lamports };
+  }
   if (String(rawMint.value.owner) !== String(TOKEN_PROGRAM_ADDRESS)) {
     return { phase: "invalid", mint: mintValue, reason: "The mint account is not owned by the original SPL Token Program." };
   }
@@ -202,17 +254,24 @@ async function inspectMint(client: PactClient, mintValue: string): Promise<Chain
       return { phase: "invalid", mint: mintValue, reason: "The intermediate freeze authority is not the authorised owner wallet." };
     }
     if (rawAta.value) {
-      if (String(rawAta.value.owner) !== String(TOKEN_PROGRAM_ADDRESS)) {
+      const prefundedSystemAta = isRecoverablePrefundedSystemAccount(
+        rawAta.value,
+        String(SYSTEM_PROGRAM_ADDRESS),
+      );
+      if (
+        String(rawAta.value.owner) !== String(TOKEN_PROGRAM_ADDRESS) &&
+        !prefundedSystemAta
+      ) {
         return { phase: "invalid", mint: mintValue, reason: "The deterministic treasury token account has the wrong program owner." };
       }
-      const tokenAccount = await fetchMaybeToken(client.rpc, treasuryAta, { commitment: "finalized" });
-      if (
-        !tokenAccount.exists ||
-        String(tokenAccount.data.owner) !== TOKEN_CONFIG.ownerWallet ||
-        String(tokenAccount.data.mint) !== mintValue ||
-        tokenAccount.data.amount !== 0n
-      ) {
-        return { phase: "invalid", mint: mintValue, reason: "The existing treasury token account does not match the expected empty account." };
+      if (!prefundedSystemAta) {
+        const tokenAccount = await fetchMaybeToken(client.rpc, treasuryAta, { commitment: "finalized" });
+        if (
+          !tokenAccount.exists ||
+          !isCleanTreasuryAccount(tokenAccount.data, TOKEN_CONFIG.ownerWallet, mintValue, 0n)
+        ) {
+          return { phase: "invalid", mint: mintValue, reason: "The existing treasury token account is not a clean, initialized, empty owner account." };
+        }
       }
     }
     return {
@@ -235,11 +294,9 @@ async function inspectMint(client: PactClient, mintValue: string): Promise<Chain
   const tokenAccount = await fetchMaybeToken(client.rpc, treasuryAta, { commitment: "finalized" });
   if (
     !tokenAccount.exists ||
-    String(tokenAccount.data.owner) !== TOKEN_CONFIG.ownerWallet ||
-    String(tokenAccount.data.mint) !== mintValue ||
-    tokenAccount.data.amount !== TOTAL_SUPPLY_RAW
+    !isCleanTreasuryAccount(tokenAccount.data, TOKEN_CONFIG.ownerWallet, mintValue, TOTAL_SUPPLY_RAW)
   ) {
-    return { phase: "invalid", mint: mintValue, reason: "The treasury account does not hold the complete verified supply." };
+    return { phase: "invalid", mint: mintValue, reason: "The clean, initialized treasury account does not hold the complete verified supply." };
   }
   return { phase: "verified", mint: mintValue, treasuryAta: String(treasuryAta) };
 }
@@ -258,6 +315,72 @@ async function waitForChainPhase(
   return latest;
 }
 
+type AttemptKind = "create" | "finalize";
+
+function attemptLifetime(record: LaunchRecord, kind: AttemptKind) {
+  return kind === "create"
+    ? {
+        savedSignature: record.createSignature,
+        savedBlockhash: record.createBlockhash,
+        savedLastValidBlockHeight: record.createLastValidBlockHeight,
+      }
+    : {
+        savedSignature: record.finalizeSignature,
+        savedBlockhash: record.finalizeBlockhash,
+        savedLastValidBlockHeight: record.finalizeLastValidBlockHeight,
+      };
+}
+
+async function assertAttemptMayRetry(client: PactClient, record: LaunchRecord, kind: AttemptKind) {
+  const { savedSignature, savedBlockhash, savedLastValidBlockHeight } = attemptLifetime(record, kind);
+  if (!savedBlockhash || !savedLastValidBlockHeight) return;
+
+  if (savedSignature) {
+    const statuses = await client.rpc
+      .getSignatureStatuses([signature(savedSignature)], { searchTransactionHistory: true })
+      .send();
+    const status = statuses.value[0];
+    if (status && !status.err) {
+      throw new Error(`The previous ${kind} transaction is on Solana and must be reconciled before any retry.`);
+    }
+    if (status?.err) return;
+  }
+
+  const [{ value: isStillValid }, currentHeight] = await Promise.all([
+    client.rpc.isBlockhashValid(blockhash(savedBlockhash), { commitment: "finalized" }).send(),
+    client.rpc.getBlockHeight({ commitment: "finalized" }).send(),
+  ]);
+  if (isStillValid && currentHeight <= BigInt(savedLastValidBlockHeight)) {
+    throw new Error(`The previous ${kind} transaction can still land. Reconcile it after its recorded blockhash expires.`);
+  }
+}
+
+async function signSendTracked(
+  client: PactClient,
+  payer: TransactionSigner,
+  instructions: Instruction[],
+  onSigned: (attempt: { signature: string; blockhash: string; lastValidBlockHeight: string }) => void,
+) {
+  const lifetime = (await client.rpc.getLatestBlockhash({ commitment: "confirmed" }).send()).value;
+  const message = pipe(
+    createTransactionMessage({ version: "legacy" }),
+    (transaction) => setTransactionMessageFeePayerSigner(payer, transaction),
+    (transaction) => setTransactionMessageLifetimeUsingBlockhash(lifetime, transaction),
+    (transaction) => appendTransactionMessageInstructions(instructions, transaction),
+  );
+  const transaction = await signTransactionMessageWithSigners(message);
+  const transactionSignature = String(getSignatureFromTransaction(transaction));
+  onSigned({
+    signature: transactionSignature,
+    blockhash: String(lifetime.blockhash),
+    lastValidBlockHeight: lifetime.lastValidBlockHeight.toString(),
+  });
+  await sendAndConfirmTransactionFactory({ rpc: client.rpc, rpcSubscriptions: client.rpcSubscriptions })(transaction, {
+    commitment: "confirmed",
+  });
+  return transactionSignature;
+}
+
 export function OwnerTokenLaunch() {
   const client = useMemo(() => createPactClient(), []);
   const walletStatus = useWalletStatus(client);
@@ -266,12 +389,11 @@ export function OwnerTokenLaunch() {
   const connectAction = useConnect(client);
   const disconnectAction = useDisconnect(client);
   const [balance, setBalance] = useState<number | null>(null);
-  const [record, setRecord] = useState<LaunchRecord | null>(() => parseRecord());
+  const [record, setRecord] = useState<LaunchRecord>(() => parseRecord() ?? ({ mint: CANONICAL_MINT, stage: "prepared" }));
   const [chainState, setChainState] = useState<ChainState>({ phase: "unchecked" });
   const [status, setStatus] = useState("Connect the authorised owner wallet to begin.");
   const [busy, setBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const [recoveryMint, setRecoveryMint] = useState("");
 
   const connectedWallet = connected ? String(connected.account.address) : null;
   const ownerConnected = connectedWallet === TOKEN_CONFIG.ownerWallet && connected?.signer !== null;
@@ -295,8 +417,12 @@ export function OwnerTokenLaunch() {
           setStatus("The mint and metadata are verified at finality. Connect the owner wallet to mint and lock the supply.");
         } else if (next.phase === "invalid") {
           setStatus(next.reason);
+        } else if (next.phase === "prefunded") {
+          setStatus("The canonical address contains only a prefunded empty System account. The owner transaction can safely allocate and initialize that same address.");
+        } else if (record.createAttemptedAt) {
+          setStatus("The canonical mint is not visible at finality yet. Keep reconciling the same address; no second PACT identity can be generated.");
         } else {
-          setStatus("The saved mint is not visible at finality yet. Reconcile again after the transaction expiry window.");
+          setStatus("The canonical PACT mint address is unused and ready for the authorised owner transaction.");
         }
       })
       .catch((error: unknown) => {
@@ -345,7 +471,11 @@ export function OwnerTokenLaunch() {
       mint: current.mint,
       stage: current.stage,
       createSignature: current.createSignature ?? null,
+      createBlockhash: current.createBlockhash ?? null,
+      createLastValidBlockHeight: current.createLastValidBlockHeight ?? null,
       finalizeSignature: current.finalizeSignature ?? null,
+      finalizeBlockhash: current.finalizeBlockhash ?? null,
+      finalizeLastValidBlockHeight: current.finalizeLastValidBlockHeight ?? null,
       exportedAt: new Date().toISOString(),
       notice: "This file contains public recovery identifiers only. It contains no private key or seed phrase.",
     }, null, 2);
@@ -355,46 +485,6 @@ export function OwnerTokenLaunch() {
     link.download = `pactlayer-mint-recovery-${current.mint}.json`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
-  }
-
-  async function importRecoveryAddress() {
-    const mintValue = recoveryMint.trim();
-    try {
-      address(mintValue);
-    } catch {
-      setStatus("Enter a complete, valid Solana mint address.");
-      return;
-    }
-    setBusy(true);
-    setStatus("Checking the imported mint address against finalized Solana state…");
-    try {
-      const next = await inspectMint(client, mintValue);
-      if (next.phase === "invalid") {
-        setChainState(next);
-        setStatus(next.reason);
-        return;
-      }
-      const imported: LaunchRecord = {
-        mint: mintValue,
-        stage: next.phase === "verified" ? "verified" : next.phase === "ready" ? "created" : "prepared",
-        createAttemptedAt: next.phase === "missing" ? Date.now() : undefined,
-      };
-      saveRecord(imported);
-      setRecord(imported);
-      setChainState(next);
-      setRecoveryMint("");
-      setStatus(
-        next.phase === "verified"
-          ? "Imported and verified: the fixed PACT supply matches finalized Solana state."
-          : next.phase === "ready"
-            ? "Imported and verified: the mint and metadata are ready for supply finalization."
-            : "The address is not visible at finality yet. It was saved for reconciliation; do not create another mint during the ambiguity window.",
-      );
-    } catch (error) {
-      setStatus(`The recovery address could not be checked: ${errorMessage(error)}`);
-    } finally {
-      setBusy(false);
-    }
   }
 
   async function reconcile() {
@@ -416,8 +506,10 @@ export function OwnerTokenLaunch() {
         setStatus("Verified at finality: mint and metadata are ready for the atomic supply-lock transaction.");
       } else if (next.phase === "invalid") {
         setStatus(next.reason);
+      } else if (next.phase === "prefunded") {
+        setStatus("The canonical address is an empty prefunded System account. Creation will top it up if needed, then allocate and assign it using the owner signature.");
       } else {
-        setStatus("The prepared mint is not visible at finality. Do not create another until the two-minute ambiguity window has passed.");
+        setStatus("The canonical mint is not visible at finality. Reconcile this same address before retrying; a different PACT identity cannot be generated by this console.");
       }
     } catch (error) {
       setStatus(`Solana verification was unavailable: ${errorMessage(error)}`);
@@ -443,13 +535,7 @@ export function OwnerTokenLaunch() {
     if (inspected.phase !== "ready") {
       throw new Error(inspected.phase === "invalid" ? inspected.reason : "The mint is not ready at finality. Reconcile before retrying.");
     }
-    if (
-      current.finalizeAttemptedAt &&
-      Date.now() - current.finalizeAttemptedAt < AMBIGUOUS_ATTEMPT_DELAY_MS
-    ) {
-      throw new Error("A finalization attempt is still inside the ambiguity window. Reconcile it instead of submitting a duplicate transaction.");
-    }
-
+    await assertAttemptMayRetry(client, current, "finalize");
     const owner = address(TOKEN_CONFIG.ownerWallet);
     const mint = address(current.mint);
     const signer = connected.signer as TransactionSigner;
@@ -498,10 +584,20 @@ export function OwnerTokenLaunch() {
         ? "Awaiting one wallet approval: create the owner treasury account, mint exactly 50 million PACT, then permanently remove mint and freeze authority in the same transaction."
         : "Awaiting one wallet approval: create the owner treasury account, mint exactly 50 million PACT, then permanently remove mint authority in the same transaction. Freeze authority was absent from creation.",
     );
-    const result = await client.sendTransaction(nonDivisibleSequentialInstructionPlan(instructions));
+    let signedAttempt: LaunchRecord = attempting;
+    const transactionSignature = await signSendTracked(client, signer, instructions, (tracked) => {
+      signedAttempt = {
+        ...attempting,
+        finalizeSignature: tracked.signature,
+        finalizeBlockhash: tracked.blockhash,
+        finalizeLastValidBlockHeight: tracked.lastValidBlockHeight,
+      };
+      saveRecord(signedAttempt);
+      setRecord(signedAttempt);
+    });
     const sent: LaunchRecord = {
-      ...attempting,
-      finalizeSignature: String(result.context.signature),
+      ...signedAttempt,
+      finalizeSignature: transactionSignature,
     };
     saveRecord(sent);
     setRecord(sent);
@@ -538,17 +634,35 @@ export function OwnerTokenLaunch() {
       setStatus("Confirm that you understand the fixed supply and irreversible authority removal.");
       return;
     }
-    if (record) {
-      setStatus("A recovery record already exists. Reconcile it before attempting any new mint.");
-      return;
-    }
 
     setBusy(true);
     try {
-      const mintSigner = await generateKeyPairSigner();
+      const existing = await inspectMint(client, CANONICAL_MINT);
+      setChainState(existing);
+      if (existing.phase === "verified") {
+        const verified: LaunchRecord = { ...record, stage: "verified" };
+        saveRecord(verified);
+        setRecord(verified);
+        setStatus("The canonical PACT mint already exists and matches finalized state. No creation transaction was submitted.");
+        return;
+      }
+      if (existing.phase === "ready") {
+        const created: LaunchRecord = { ...record, stage: "created" };
+        saveRecord(created);
+        setRecord(created);
+        setStatus("The canonical mint and metadata already exist. Continue with the atomic supply-lock transaction.");
+        return;
+      }
+      if (existing.phase === "invalid") {
+        throw new Error(existing.reason);
+      }
+      await assertAttemptMayRetry(client, record, "create");
+
       const ownerSigner = connected.signer as TransactionSigner;
+      const owner = address(TOKEN_CONFIG.ownerWallet);
+      const mint = address(CANONICAL_MINT);
       const prepared: LaunchRecord = {
-        mint: String(mintSigner.address),
+        mint: CANONICAL_MINT,
         stage: "prepared",
         createAttemptedAt: Date.now(),
       };
@@ -557,9 +671,42 @@ export function OwnerTokenLaunch() {
       setChainState({ phase: "missing", mint: prepared.mint });
       downloadRecoveryRecord(prepared);
 
-      const owner = address(TOKEN_CONFIG.ownerWallet);
-      const createMintPlan = await client.token.instructions.createMint({
-        newMint: mintSigner,
+      const mintRent = await client.rpc.getMinimumBalanceForRentExemption(BigInt(getMintSize()), { commitment: "finalized" }).send();
+      const accountSetup: Instruction[] = existing.phase === "prefunded"
+        ? [
+            ...(existing.lamports < mintRent
+              ? [getTransferSolInstruction({ source: ownerSigner, destination: mint, amount: mintRent - existing.lamports })]
+              : []),
+            getAllocateWithSeedInstruction({
+              newAccount: mint,
+              baseAccount: ownerSigner,
+              base: owner,
+              seed: TOKEN_CONFIG.canonicalMintSeed,
+              space: BigInt(getMintSize()),
+              programAddress: TOKEN_PROGRAM_ADDRESS,
+            }),
+            getAssignWithSeedInstruction({
+              account: mint,
+              baseAccount: ownerSigner,
+              base: owner,
+              seed: TOKEN_CONFIG.canonicalMintSeed,
+              programAddress: TOKEN_PROGRAM_ADDRESS,
+            }),
+          ]
+        : [
+            getCreateAccountWithSeedInstruction({
+              payer: ownerSigner,
+              newAccount: mint,
+              baseAccount: ownerSigner,
+              base: owner,
+              seed: TOKEN_CONFIG.canonicalMintSeed,
+              amount: mintRent,
+              space: BigInt(getMintSize()),
+              programAddress: TOKEN_PROGRAM_ADDRESS,
+            }),
+          ];
+      const initializeMint = getInitializeMint2Instruction({
+        mint,
         decimals: TOKEN_CONFIG.decimals,
         mintAuthority: owner,
         freezeAuthority: null,
@@ -569,7 +716,7 @@ export function OwnerTokenLaunch() {
         seeds: [
           getUtf8Encoder().encode("metadata"),
           getAddressEncoder().encode(METADATA_PROGRAM_ADDRESS),
-          getAddressEncoder().encode(mintSigner.address),
+          getAddressEncoder().encode(mint),
         ],
       });
       const mintAuthorityMeta: AccountSignerMeta = {
@@ -586,7 +733,7 @@ export function OwnerTokenLaunch() {
         programAddress: METADATA_PROGRAM_ADDRESS,
         accounts: [
           { address: metadata, role: AccountRole.WRITABLE },
-          { address: mintSigner.address, role: AccountRole.READONLY },
+          { address: mint, role: AccountRole.READONLY },
           mintAuthorityMeta,
           payerMeta,
           { address: ownerSigner.address, role: AccountRole.READONLY },
@@ -607,14 +754,27 @@ export function OwnerTokenLaunch() {
         }),
       };
 
-      setStatus("Awaiting wallet approval to create the standard SPL mint and Metaplex metadata. A one-time mint-account signer exists only in this browser session.");
-      const result = await client.sendTransaction(
-        nonDivisibleSequentialInstructionPlan([createMintPlan, metadataInstruction]),
+      setStatus("Awaiting wallet approval to create the canonical standard SPL mint and Metaplex metadata. The fixed seed and owner wallet resolve to the same mint address on every device.");
+      let signedAttempt: LaunchRecord = prepared;
+      const transactionSignature = await signSendTracked(
+        client,
+        ownerSigner,
+        [...accountSetup, initializeMint, metadataInstruction],
+        (tracked) => {
+          signedAttempt = {
+            ...prepared,
+            createSignature: tracked.signature,
+            createBlockhash: tracked.blockhash,
+            createLastValidBlockHeight: tracked.lastValidBlockHeight,
+          };
+          saveRecord(signedAttempt);
+          setRecord(signedAttempt);
+        },
       );
       const created: LaunchRecord = {
-        ...prepared,
+        ...signedAttempt,
         stage: "created",
-        createSignature: String(result.context.signature),
+        createSignature: transactionSignature,
       };
       saveRecord(created);
       setRecord(created);
@@ -625,12 +785,12 @@ export function OwnerTokenLaunch() {
         throw new Error(
           readyState.phase === "invalid"
             ? readyState.reason
-            : "The creation is not finalized yet. Keep this recovery record and use Reconcile; do not create another mint.",
+            : "The creation is not finalized yet. Keep this canonical address and use Reconcile before retrying.",
         );
       }
       await finalizeExisting(created);
     } catch (error) {
-      setStatus(`${errorMessage(error)} The saved public mint address remains available for on-chain reconciliation.`);
+      setStatus(`${errorMessage(error)} The canonical public mint address remains available for on-chain reconciliation.`);
     } finally {
       setBusy(false);
     }
@@ -648,42 +808,6 @@ export function OwnerTokenLaunch() {
     }
   }
 
-  async function clearUnusedRecord() {
-    if (!record || chainState.phase !== "missing") return;
-    const attemptedAt = record.createAttemptedAt ?? 0;
-    if (Date.now() - attemptedAt < AMBIGUOUS_ATTEMPT_DELAY_MS) {
-      setStatus("Wait for the two-minute ambiguity window and reconcile before clearing this record.");
-      return;
-    }
-    setBusy(true);
-    setStatus("Performing one fresh finalized Solana check before clearing the local record…");
-    try {
-      const fresh = await inspectMint(client, record.mint);
-      setChainState(fresh);
-      if (fresh.phase !== "missing") {
-        setStatus(
-          fresh.phase === "invalid"
-            ? fresh.reason
-            : "The mint is now visible on-chain. Its recovery record was kept; reconcile or finalize it instead of creating another mint.",
-        );
-        return;
-      }
-      window.localStorage.removeItem(RECORD_KEY);
-      setRecord(null);
-      setChainState({ phase: "unchecked" });
-      setStatus("A fresh finalized check confirmed that no mint account exists. The unused local record was cleared; no on-chain account was deleted.");
-    } catch (error) {
-      setStatus(`The record was not cleared because Solana verification failed: ${errorMessage(error)}`);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const finalizationBlockedByRecentAttempt = Boolean(
-    record?.finalizeAttemptedAt &&
-    Date.now() - record.finalizeAttemptedAt < AMBIGUOUS_ATTEMPT_DELAY_MS &&
-    chainState.phase !== "verified",
-  );
   const displayedStatus = connectAction.error
     ? errorMessage(connectAction.error)
     : connectedWallet && !ownerConnected
@@ -697,7 +821,7 @@ export function OwnerTokenLaunch() {
           <p className="section-index">Owner-only mainnet action</p>
           <h2>Create the real PACT mint</h2>
           <p>
-            Owner authorization stays inside the connected wallet. A one-time mint-account signer is generated in browser memory for account creation and is not saved. This page never asks for the owner&apos;s seed phrase, private key or recovery words.
+            Owner authorization stays inside the connected wallet. A fixed public seed and the owner address produce one canonical PACT mint address on every device, preventing this console from generating a second official identity. This page never asks for the owner&apos;s seed phrase, private key or recovery words.
           </p>
         </div>
         <div className="launch-network"><span />Solana mainnet</div>
@@ -712,44 +836,25 @@ export function OwnerTokenLaunch() {
         <div><dt>Mint authority</dt><dd>Permanently removed after minting</dd></div>
         <div><dt>Metadata authority</dt><dd>Published owner wallet; retained for corrections</dd></div>
         <div><dt>Owner wallet</dt><dd className="wallet-value">{TOKEN_CONFIG.ownerWallet}</dd></div>
+        <div><dt>Canonical mint</dt><dd className="wallet-value">{CANONICAL_MINT}</dd></div>
+        <div><dt>Public derivation seed</dt><dd>{TOKEN_CONFIG.canonicalMintSeed}</dd></div>
       </dl>
 
-      {record ? (
-        <div className="launch-recovery" role="status">
-          <span>Public recovery mint address</span>
-          <strong>{record.mint}</strong>
-          {record.createSignature ? <small>Create transaction: {record.createSignature}</small> : null}
-          {record.finalizeSignature ? <small>Final transaction: {record.finalizeSignature}</small> : null}
-          <div>
-            <button className="button button-secondary" type="button" onClick={() => downloadRecoveryRecord(record)}>
-              Download public recovery file
-            </button>
-            <button className="button button-secondary" type="button" onClick={() => void reconcile()} disabled={busy}>
-              {busy ? "Checking Solana…" : "Reconcile on-chain state"}
-            </button>
-          </div>
-          <p>Keep this address outside the browser before approving a transaction. The file contains public identifiers only—never wallet secrets.</p>
+      <div className="launch-recovery" role="status">
+        <span>Canonical public mint address</span>
+        <strong>{record.mint}</strong>
+        {record.createSignature ? <small>Create transaction: {record.createSignature}</small> : null}
+        {record.finalizeSignature ? <small>Final transaction: {record.finalizeSignature}</small> : null}
+        <div>
+          <button className="button button-secondary" type="button" onClick={() => downloadRecoveryRecord(record)}>
+            Download public recovery file
+          </button>
+          <button className="button button-secondary" type="button" onClick={() => void reconcile()} disabled={busy}>
+            {busy ? "Checking Solana…" : "Reconcile on-chain state"}
+          </button>
         </div>
-      ) : (
-        <div className="launch-import">
-          <label htmlFor="recovery-mint">Recover an existing PACT mint address</label>
-          <div>
-            <input
-              id="recovery-mint"
-              type="text"
-              value={recoveryMint}
-              onChange={(event) => setRecoveryMint(event.target.value)}
-              placeholder="Paste the complete public mint address"
-              autoComplete="off"
-              spellCheck={false}
-            />
-            <button className="button button-secondary" type="button" onClick={() => void importRecoveryAddress()} disabled={busy || !recoveryMint.trim()}>
-              Import and verify
-            </button>
-          </div>
-          <p>Use this if browser storage was cleared after a creation attempt. Importing never grants authority and never asks for a secret.</p>
-        </div>
-      )}
+        <p>The same address is derived after browser storage is cleared. The file contains public identifiers only—never wallet secrets.</p>
+      </div>
 
       {!TOKEN_CONFIG.mainnetMintEnabled ? (
         <div className="launch-gate" role="status">
@@ -824,31 +929,25 @@ export function OwnerTokenLaunch() {
             <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
             <span>I understand that exactly 50,000,000 PACT will be created and that removing token authorities is permanent.</span>
           </label>
-          {record ? (
-            <div className="launch-recovery-actions">
-              {chainState.phase === "ready" ? (
-                <button className="button button-primary launch-button" type="button" onClick={() => void resumeFinalization()} disabled={busy || !confirmed || !ownerConnected || !TOKEN_CONFIG.mainnetMintEnabled || finalizationBlockedByRecentAttempt}>
-                  {!TOKEN_CONFIG.mainnetMintEnabled ? "Mainnet signing locked—rehearsal pending" : busy ? "Finalising…" : finalizationBlockedByRecentAttempt ? "Reconcile pending attempt" : "Mint 50M and permanently lock supply"}
-                </button>
-              ) : null}
-              {chainState.phase === "missing" ? (
-                <button className="button button-secondary" type="button" onClick={() => void clearUnusedRecord()} disabled={busy}>
-                  Clear unused local record after expiry
-                </button>
-              ) : null}
-            </div>
-          ) : (
+          <div className="launch-recovery-actions">
+            {chainState.phase === "ready" ? (
+              <button className="button button-primary launch-button" type="button" onClick={() => void resumeFinalization()} disabled={busy || !confirmed || !ownerConnected || !TOKEN_CONFIG.mainnetMintEnabled}>
+                {!TOKEN_CONFIG.mainnetMintEnabled ? "Mainnet signing locked—rehearsal pending" : busy ? "Finalising…" : "Mint 50M and permanently lock supply"}
+              </button>
+            ) : null}
+            {chainState.phase === "missing" || chainState.phase === "prefunded" ? (
             <button className="button button-primary launch-button" type="button" onClick={() => void createMint()} disabled={busy || !ownerConnected || !confirmed || !TOKEN_CONFIG.mainnetMintEnabled || (balance ?? 0) < MINIMUM_LAUNCH_BALANCE}>
               {!TOKEN_CONFIG.mainnetMintEnabled ? "Mainnet signing locked—rehearsal pending" : busy ? "Creating PACT…" : "Create 50,000,000 PACT on mainnet"}
             </button>
-          )}
+            ) : null}
+          </div>
         </>
       )}
 
       <p className="launch-status" role="status" aria-live="polite">{displayedStatus}</p>
       <div className="launch-warning">
         <strong>This creates the token—not a sale.</strong>
-        <p>The public SOL purchase function remains locked until a verified atomic sale program, funded PACT vault, operator identity and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
+        <p>This one-time console submits through Solana&apos;s public mainnet RPC. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. The public SOL purchase function remains locked until a verified atomic sale program, funded PACT vault, independent audit and complete operator and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
       </div>
     </div>
   );

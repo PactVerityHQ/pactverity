@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Roadmap", description: "PactLayer de
 const phases = [
   {
     year: "2026", phase: "Phase 01", title: "Off-chain MVP and specifications", status: "Current",
-    items: ["Completed: launch deterministic Proof Engine v1 with export and independent re-verification", "Completed: add optional off-chain Solana-wallet receipt signatures", "Completed: launch the bounded, stateless Receipt API beta with public OpenAPI 3.1 documentation", "Completed: publish a live health endpoint with deterministic known-answer self-tests", "Completed: launch the reproducible scenario simulator and disclose its synthetic metrics", "Pending: publish the Solana program specification and threat model", "Pending: create and independently verify the fixed-supply PACT mainnet mint", "Pending: publish treasury, supply and authority records", "Pending: build and test the Solana devnet proof of concept", "Pending: implement escrow, bonding, custody, challenges and settlement", "Keep public purchase disabled until technical, security, operator and sale gates pass"],
+    items: ["Completed: launch deterministic Proof Engine v1 with export and independent re-verification", "Completed: launch the bounded, stateless Receipt API beta, health self-tests and deterministic scenario simulator", "Completed: publish selected Solana sale and escrow Rust source, threat model, reserved identities and SBF artifact hashes", "Completed: load both SBF programs on an isolated local validator; execute the sale's atomic purchase and rollback paths; and exercise the escrow bootstrap as an unsigned account-meta simulation with RPC signature verification disabled", "Enabled: owner-signed creation of the fixed 50,000,000 PACT mainnet mint", "Pending: independently verify and publish the resulting PACT mint, treasury account and transaction records", "Pending: deploy the frozen Solana programs to devnet and execute full multi-wallet lifecycle tests", "Pending: commission an independent audit and resolve material findings", "Keep public purchase disabled until technical, security, operator and sale gates pass"],
   },
   {
     year: "2027", phase: "Phase 02", title: "Devnet and controlled testing", status: "Planned",
@@ -22,7 +22,7 @@ export default function RoadmapPage() {
   return (
     <PageFrame>
       <PageHero index="04" label="Roadmap" title="Milestones before markets." intro="PactLayer&apos;s roadmap is organised around technical evidence, security and product use—not token-price targets, countdowns or promised exchange listings." />
-      <StatusBanner><strong>Current phase:</strong><span>Proof Engine v1, the public stateless Receipt API beta and the deterministic scenario simulator are operational. Solana settlement programs, the PACT mint and any public sale are not deployed.</span></StatusBanner>
+      <StatusBanner><strong>Current phase:</strong><span>The off-chain stack is operational. Selected Solana source, SBF artifact hashes and a summary of isolated local-validator checks are published. Owner-signed mainnet mint creation is enabled; public-network programs, independent audit and token sale remain pending.</span></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Sequence" title="Build. Test. Prove. Then expand." text="Dates are targets, not guarantees. A later phase cannot begin simply because a calendar date arrives; its launch gates must be satisfied." />
         <div className="roadmap-list">

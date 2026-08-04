@@ -7,9 +7,11 @@ export const TOKEN_CONFIG = {
   totalSupply: "50,000,000",
   totalSupplyRaw: "50000000000000000",
   ownerWallet: "6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck",
-  mainnetMintEnabled: false,
+  canonicalMintSeed: "pactlayer-pact-v1",
+  canonicalMint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+  mainnetMintEnabled: true,
   mainnetMintBlocker:
-    "End-to-end Wallet Standard rehearsal on devnet and a production RPC endpoint are still pending.",
+    "Owner-signed fixed-supply mint creation is enabled. The separate token sale remains disabled.",
   metadataUri:
     "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
   mint: null,

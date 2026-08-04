@@ -61,7 +61,7 @@ export function TechnologyStatus() {
         <article><span>Proof Engine</span><strong>Operational</strong><p>Four deterministic evidence rules and portable SHA-256 receipts.</p></article>
         <article><span>Receipt API beta</span><strong>{state === "operational" ? "Self-test passed" : state === "checking" ? "Checking" : "Check unavailable"}</strong><p>Stateless creation and verification endpoints with no custody.</p></article>
         <article><span>Scale simulator</span><strong>{payload?.selfTest?.simulationChecksEvaluated === "4000" ? "Self-test passed" : "Operational model"}</strong><p>Reproducible synthetic scenarios using integer rules and hashes.</p></article>
-        <article className="technology-status-pending"><span>Solana value layer</span><strong>Not deployed</strong><p>No escrow, bonding, settlement, PACT mint or public sale.</p></article>
+        <article className="technology-status-pending"><span>Solana audit candidates</span><strong>Local validation passed</strong><p>Source, SBF hashes and isolated runtime evidence are public; no public-network program or sale is deployed.</p></article>
       </div>
     </div>
   );

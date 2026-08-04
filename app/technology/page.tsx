@@ -19,8 +19,8 @@ export default function TechnologyPage() {
         index="01"
         label="Technology"
         title="Working system. Verifiable boundaries."
-        intro="PactLayer's off-chain evidence stack is operational: a browser Proof Engine, a stateless public receipt API beta and a deterministic scale simulator. The Solana value layer is not deployed."
-        aside={<div className="page-hero-aside"><span>Proof Engine</span><strong>Operational</strong><i aria-hidden="true" /><span>Receipt API</span><strong>Beta operational</strong><i aria-hidden="true" /><span>Solana settlement</span><strong>Not deployed</strong></div>}
+        intro="PactLayer's off-chain evidence stack is operational. Its public Solana sale and service-escrow audit candidates compile to SBF and load on an isolated local validator. The sale's purchase and rollback paths executed end to end; the escrow bootstrap was exercised only through an unsigned account-meta simulation with RPC signature verification disabled. Neither program is deployed to a public network."
+        aside={<div className="page-hero-aside"><span>Proof Engine</span><strong>Operational</strong><i aria-hidden="true" /><span>Solana candidates</span><strong>Local runtime passed</strong><i aria-hidden="true" /><span>Mainnet programs</span><strong>Not deployed</strong></div>}
       />
       <StatusBanner tone="dark"><strong>Metrics boundary:</strong><span>$25,000,000 is the default simulated nominal scenario. Actual PactLayer funds moved: $0. No TVL, revenue, customers, settlements or adoption are claimed.</span></StatusBanner>
 
@@ -45,12 +45,13 @@ export default function TechnologyPage() {
       </section>
 
       <section className="content-section shell">
-        <SectionTitle index="04 / Not deployed" title="The website does not pretend code is on-chain." text="The next layer requires a dedicated Solana RPC, funded deployment wallet, devnet rehearsal, public program IDs, independent security review and operator readiness." />
+        <SectionTitle index="04 / Solana audit candidate" title="Built and checked locally. Public-network deployment remains locked." text="Selected Rust source files, reserved identities, SBF artifact hashes and a summary of local-validator checks are public. The binaries, runtime harness and raw execution log are not presently published. Devnet, independent audit and mainnet deployment remain required." />
         <div className="content-grid-3">
-          <article className="content-card"><div className="card-kicker"><span>Escrow</span><span>×</span></div><h3>No asset custody</h3><p>No PactLayer program currently receives buyer funds, provider bonds or settlement fees.</p></article>
-          <article className="content-card"><div className="card-kicker"><span>PACT</span><span>×</span></div><h3>No official mint</h3><p>The 50 million fixed-supply configuration is prepared, but the mint has not been created.</p></article>
-          <article className="content-card"><div className="card-kicker"><span>Sale</span><span>×</span></div><h3>No purchase function</h3><p>No buyer should send SOL. The sale remains disabled until a verified atomic program and full operator terms exist.</p></article>
+          <article className="content-card blue"><div className="card-kicker"><span>Escrow</span><span>Local</span></div><h3>State machine compiled</h3><p>The isolated-vault escrow candidate passed its SBF stack-frame gate and 9/9 state-model checks, loaded locally, and completed an unsigned bootstrap account-meta simulation with RPC signature verification disabled. It has never held public funds.</p></article>
+          <article className="content-card highlight"><div className="card-kicker"><span>PACT</span><span>Owner action</span></div><h3>Mainnet mint console enabled</h3><p>The exact 50 million fixed-supply mint flow is ready for the published owner wallet to sign. No official mint exists until finalized state is independently verified and published.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>Sale</span><span>Local</span></div><h3>Atomic paths executed</h3><p>Local success and slippage-rollback paths passed. No buyer should send SOL: the unaudited program is not deployed and purchasing remains disabled.</p></article>
         </div>
+        <div style={{ marginTop: 28 }}><NextLink href="/technology/solana">Inspect source, hashes and the local-check summary</NextLink></div>
       </section>
 
       <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Build from the live interface</p><h2>Integrate the receipt API beta.</h2></div><NextLink href="/developers">Developer documentation</NextLink></div></section>

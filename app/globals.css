@@ -694,3 +694,8 @@ button, input, textarea, select { font: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+/* Long on-chain identities and artifact hashes must remain readable on mobile. */
+.technical-hash {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
