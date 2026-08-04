@@ -29,6 +29,14 @@ export default function TokenPage() {
       />
       <StatusBanner><strong>Official mint finalized:</strong><span>The fixed supply is live at the address published below. No purchase contract is live—do not send SOL or trust private sale links.</span><a href="https://explorer.solana.com/address/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML" target="_blank" rel="noopener noreferrer">Verify on Solana Explorer</a></StatusBanner>
       <section className="content-section shell">
+        <SectionTitle index="Verified authority status" title="The supply cannot be increased or frozen." text="Finalized Solana state is authoritative. The mint-authority and freeze-authority option fields are both zero. Wallet or scanner labels can lag behind the chain after a new token is created." />
+        <div className="content-grid-3">
+          <article className="content-card highlight"><div className="card-kicker"><span>Mint authority</span><span>✓</span></div><h3>Permanently removed</h3><p>No wallet can create additional PACT. The finalized supply is exactly 50,000,000.</p></article>
+          <article className="content-card highlight"><div className="card-kicker"><span>Freeze authority</span><span>✓</span></div><h3>Permanently removed</h3><p>No issuer authority can freeze a holder’s standard SPL token account.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>Metadata</span><span>Temporary</span></div><h3>Branding remains updateable</h3><p>The metadata authority can update the name, description, image link and website; it cannot mint or freeze PACT. It will not be made immutable until the logo and metadata are stored at a permanent content address.</p></article>
+        </div>
+      </section>
+      <section className="content-section shell">
         <SectionTitle index="01 / Planned utility" title="How PACT is intended to secure behaviour." text="If the Solana protocol is built and approved for launch, PACT could serve as working collateral. It would not replace the stablecoin proposed for ordinary service payments." />
         <div className="content-grid-3">
           <article className="content-card blue"><div className="card-kicker"><span>Providers</span><i /></div><h3>Potential eligibility stake</h3><p>Under the proposed model, providers would lock PACT for eligibility and post a separate stablecoin performance bond for each protected exposure.</p></article>
