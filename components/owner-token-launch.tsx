@@ -11,7 +11,6 @@ import {
   createTransactionMessage,
   extendClient,
   fetchEncodedAccount,
-  getBase64EncodedWireTransaction,
   getSignatureFromTransaction,
   getAddressEncoder,
   getProgramDerivedAddress,
@@ -67,8 +66,7 @@ import {
 import { TOKEN_CONFIG } from "../lib/token-config";
 import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safety";
 
-const PUBLIC_RPC_URL = "https://solana-rpc.publicnode.com";
-const TRANSACTION_VALIDATOR_PATH = "/api/v1/solana-rpc";
+const TRANSACTION_RELAY_PATH = "/api/v1/solana-rpc";
 const EXPLORER = "https://explorer.solana.com";
 const MINIMUM_LAUNCH_BALANCE = 0.05;
 const RECORD_KEY = "pactlayer-mainnet-mint-record-v2";
@@ -100,6 +98,9 @@ type ChainState =
   | { phase: "invalid"; mint: string; reason: string };
 
 function createPactClient() {
+  const rpcUrl = typeof window === "undefined"
+    ? "https://pactlayer.satoshishibatoken.chatgpt.site/api/v1/solana-rpc"
+    : new URL(TRANSACTION_RELAY_PATH, window.location.origin).toString();
   return createClient()
     .use(
       walletSigner({
@@ -108,7 +109,7 @@ function createPactClient() {
         autoConnect: false,
       }),
     )
-    .use((client) => extendClient(client, { rpc: createSolanaRpc(PUBLIC_RPC_URL) }));
+    .use((client) => extendClient(client, { rpc: createSolanaRpc(rpcUrl) }));
 }
 
 type PactClient = ReturnType<typeof createPactClient>;
@@ -382,29 +383,6 @@ async function signSendTracked(
     blockhash: String(lifetime.blockhash),
     lastValidBlockHeight: lifetime.lastValidBlockHeight.toString(),
   });
-  const validationResponse = await fetch(TRANSACTION_VALIDATOR_PATH, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id: 1,
-      method: "sendTransaction",
-      params: [
-        getBase64EncodedWireTransaction(transaction),
-        { encoding: "base64", preflightCommitment: "confirmed", skipPreflight: false },
-      ],
-    }),
-  });
-  const validationBody = await validationResponse.json().catch(() => null) as {
-    result?: { validated?: boolean };
-    error?: { message?: string };
-  } | null;
-  if (!validationResponse.ok || validationBody?.result?.validated !== true) {
-    throw new Error(
-      validationBody?.error?.message ??
-      "The signed transaction did not pass PactLayer's server-side ceremony validation and was not broadcast.",
-    );
-  }
   await sendTransactionWithoutConfirmingFactory({ rpc: client.rpc })(transaction, {
     commitment: "confirmed",
     skipPreflight: false,
@@ -1002,7 +980,7 @@ export function OwnerTokenLaunch() {
       <p className="launch-status" role="status" aria-live="polite">{displayedStatus}</p>
       <div className="launch-warning">
         <strong>This creates the token—not a sale.</strong>
-        <p>This one-time console reads and broadcasts through PublicNode&apos;s Solana mainnet RPC. Before broadcast, each signed transaction must pass PactLayer&apos;s same-origin validator, which permits only the exact published mint ceremony. Neither path receives a wallet secret. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. The public SOL purchase function remains locked until a verified atomic sale program, funded PACT vault, independent audit and complete operator and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
+        <p>This one-time console reads and broadcasts through PactLayer&apos;s restricted same-site Solana relay. Every request is limited to the published owner, mint, metadata and treasury accounts, and each signed transaction must cryptographically match the exact published mint ceremony before broadcast. The relay never receives a wallet secret. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. The public SOL purchase function remains locked until a verified atomic sale program, funded PACT vault, independent audit and complete operator and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
       </div>
     </div>
   );

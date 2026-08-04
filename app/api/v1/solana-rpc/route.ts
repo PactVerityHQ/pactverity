@@ -8,6 +8,10 @@ import {
 const WINDOW_MS = 60_000;
 const REQUEST_LIMIT = 240;
 const SEND_LIMIT = 4;
+const UPSTREAM_RPC_URLS = [
+  "https://solana-rpc.publicnode.com",
+  "https://api.mainnet-beta.solana.com",
+] as const;
 const counters = new Map<string, { startedAt: number; requests: number; sends: number }>();
 
 const RESPONSE_HEADERS = {
@@ -71,6 +75,35 @@ function enforceSendRateLimit(request: Request) {
   }
 }
 
+async function relayToSolana(envelope: ReturnType<typeof parseOwnerRpcEnvelope>) {
+  let lastTransportFailure = "No Solana RPC endpoint accepted the request.";
+  for (const endpoint of UPSTREAM_RPC_URLS) {
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "accept": "application/json",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(envelope),
+      });
+      if (!response.ok) {
+        lastTransportFailure = `Solana RPC transport returned HTTP ${response.status}.`;
+        continue;
+      }
+      const body = await response.json().catch(() => null);
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        lastTransportFailure = "Solana RPC returned an invalid response.";
+        continue;
+      }
+      return body;
+    } catch {
+      lastTransportFailure = "Solana RPC transport was temporarily unavailable.";
+    }
+  }
+  throw new OwnerRpcInputError(503, lastTransportFailure);
+}
+
 export async function POST(request: Request) {
   let id: string | number | null = null;
   try {
@@ -79,12 +112,12 @@ export async function POST(request: Request) {
     const input = await readBoundedJson(request, 12_000);
     const envelope = parseOwnerRpcEnvelope(input);
     id = envelope.id;
-    if (envelope.method !== "sendTransaction") {
-      throw new OwnerRpcInputError(403, "This endpoint validates signed PACT mint transactions only.");
+    if (envelope.method === "sendTransaction") {
+      enforceSendRateLimit(request);
+      await assertOwnerMintTransaction(String(envelope.params[0]));
     }
-    enforceSendRateLimit(request);
-    await assertOwnerMintTransaction(String(envelope.params[0]));
-    return json({ jsonrpc: "2.0", id, result: { validated: true } }, 200);
+    const upstream = await relayToSolana(envelope);
+    return json(upstream, 200);
   } catch (error) {
     if (error instanceof OwnerRpcInputError || error instanceof ApiInputError) {
       return json({ jsonrpc: "2.0", id, error: { code: -32600, message: error.message } }, error.status);
@@ -97,7 +130,7 @@ export async function POST(request: Request) {
 }
 
 export function GET() {
-  return json({ ok: false, error: "Use the owner launch console to validate a signed PACT ceremony transaction." }, 405);
+  return json({ ok: false, error: "Use the owner launch console for restricted PACT mainnet RPC access." }, 405);
 }
 
 export function OPTIONS() {
