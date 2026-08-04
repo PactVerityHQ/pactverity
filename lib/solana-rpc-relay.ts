@@ -47,6 +47,8 @@ export type PactRelaySpec = {
   tokenProgram: string;
   associatedTokenProgram: string;
   metadataProgram: string;
+  computeBudgetProgram: string;
+  lighthouseProgram: string;
 };
 
 export const PACT_RELAY_SPEC: PactRelaySpec = {
@@ -58,6 +60,8 @@ export const PACT_RELAY_SPEC: PactRelaySpec = {
   tokenProgram: TOKEN_CONFIG.tokenProgram,
   associatedTokenProgram: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
   metadataProgram: "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+  computeBudgetProgram: "ComputeBudget111111111111111111111111111111",
+  lighthouseProgram: "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
 };
 
 export const OWNER_RPC_METHODS = new Set([
@@ -307,6 +311,108 @@ function instructionShape(instructions: readonly { programAddress: unknown; data
   }));
 }
 
+const MAX_PRIORITY_FEE_LAMPORTS = 5_000_000n;
+
+function encodeComputeUnitLimit(units: number) {
+  const data = new Uint8Array(5);
+  data[0] = 2;
+  new DataView(data.buffer).setUint32(1, units, true);
+  return data;
+}
+
+function encodeComputeUnitPrice(microLamports: bigint) {
+  const data = new Uint8Array(9);
+  data[0] = 3;
+  new DataView(data.buffer).setBigUint64(1, microLamports, true);
+  return data;
+}
+
+function stripAndValidateComputeBudget(
+  instructions: CeremonyInstruction[],
+  spec: PactRelaySpec,
+) {
+  if (instructions.length < 2) {
+    throw new OwnerRpcInputError(403, "The fixed PACT priority-fee prefix is missing. Refresh the launch console.");
+  }
+  const [limitInstruction, priceInstruction] = instructions;
+  const expectedLimit = encodeComputeUnitLimit(TOKEN_CONFIG.computeUnitLimit);
+  const expectedPrice = encodeComputeUnitPrice(BigInt(TOKEN_CONFIG.computeUnitPriceMicroLamports));
+  if (
+    String(limitInstruction.programAddress) !== spec.computeBudgetProgram ||
+    limitInstruction.accounts.length !== 0
+  ) {
+    throw new OwnerRpcInputError(403, "The fixed compute-unit limit instruction is missing or malformed.");
+  }
+  if (
+    String(priceInstruction.programAddress) !== spec.computeBudgetProgram ||
+    priceInstruction.accounts.length !== 0
+  ) {
+    throw new OwnerRpcInputError(403, "The fixed priority-price instruction is missing or malformed.");
+  }
+  assertData(limitInstruction.data, expectedLimit, "Compute-unit limit");
+  assertData(priceInstruction.data, expectedPrice, "Compute-unit price");
+  const computeUnitLimit = BigInt(TOKEN_CONFIG.computeUnitLimit);
+  const computeUnitPrice = BigInt(TOKEN_CONFIG.computeUnitPriceMicroLamports);
+  const priorityFee = (computeUnitLimit * computeUnitPrice + 999_999n) / 1_000_000n;
+  if (priorityFee > MAX_PRIORITY_FEE_LAMPORTS) {
+    throw new OwnerRpcInputError(403, "Configured priority fee exceeds the 0.005 SOL safety cap.");
+  }
+  const ceremony = instructions.slice(2);
+  if (ceremony.some((instruction) => String(instruction.programAddress) === spec.computeBudgetProgram)) {
+    throw new OwnerRpcInputError(403, "Priority-fee instructions must appear before the mint ceremony.");
+  }
+  return ceremony;
+}
+
+function stripAndValidateLighthouse(
+  instructions: CeremonyInstruction[],
+  spec: PactRelaySpec,
+) {
+  const lastInstruction = instructions.at(-1);
+  if (!lastInstruction || String(lastInstruction.programAddress) !== spec.lighthouseProgram) {
+    if (instructions.some((instruction) => String(instruction.programAddress) === spec.lighthouseProgram)) {
+      throw new OwnerRpcInputError(403, "A Phantom Lighthouse guard may appear only after the PACT ceremony.");
+    }
+    return instructions;
+  }
+
+  if (
+    lastInstruction.accounts.length !== 1 ||
+    String(lastInstruction.accounts[0]?.address) !== spec.owner ||
+    lastInstruction.accounts[0]?.role !== AccountRole.WRITABLE_SIGNER
+  ) {
+    throw new OwnerRpcInputError(403, "The Phantom Lighthouse guard must protect only the published owner wallet.");
+  }
+
+  const data = lastInstruction.data;
+  const zeroDataLength = data.length === 26 && data.slice(17, 25).every((byte) => byte === 0);
+  const minimumLamports = data.length === 26
+    ? new DataView(data.buffer, data.byteOffset, data.byteLength).getBigUint64(4, true)
+    : 0n;
+  if (
+    !zeroDataLength ||
+    data[0] !== 6 ||
+    (data[1] !== 4 && data[1] !== 5) ||
+    data[2] !== 3 ||
+    data[3] !== 0 ||
+    minimumLamports <= 0n ||
+    data[12] !== 4 ||
+    data[13] !== 3 ||
+    data[14] !== 0 ||
+    data[15] !== 0 ||
+    data[16] !== 1 ||
+    data[25] !== 0
+  ) {
+    throw new OwnerRpcInputError(403, "The Phantom Lighthouse payer guard does not match its canonical read-only form.");
+  }
+
+  const ceremony = instructions.slice(0, -1);
+  if (ceremony.some((instruction) => String(instruction.programAddress) === spec.lighthouseProgram)) {
+    throw new OwnerRpcInputError(403, "Only one final Phantom Lighthouse payer guard is permitted.");
+  }
+  return ceremony;
+}
+
 function isExactMintCeremonyShape(shape: { program: string; opcode: number }[], spec: PactRelaySpec) {
   const normalCreate = [
     { program: spec.systemProgram, opcode: 3 },
@@ -337,10 +443,14 @@ function isExactMintCeremonyShape(shape: { program: string; opcode: number }[], 
 }
 
 function asCeremonyInstruction(instruction: Instruction): CeremonyInstruction {
-  if (!instruction.accounts || !instruction.data) {
-    throw new OwnerRpcInputError(403, "Every PACT ceremony instruction must have explicit accounts and data.");
+  if (!instruction.data) {
+    throw new OwnerRpcInputError(403, "Every PACT ceremony instruction must have explicit data.");
   }
-  return instruction as CeremonyInstruction;
+  return {
+    ...instruction,
+    accounts: instruction.accounts ?? [],
+    data: new Uint8Array(instruction.data),
+  } as CeremonyInstruction;
 }
 
 function assertAccounts(instruction: CeremonyInstruction, expected: string[], label: string) {
@@ -559,7 +669,13 @@ function assertFinalise(instructions: CeremonyInstruction[], spec: PactRelaySpec
 }
 
 function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spec: PactRelaySpec) {
-  const instructions = rawInstructions.map(asCeremonyInstruction);
+  const instructions = stripAndValidateLighthouse(
+    stripAndValidateComputeBudget(
+      rawInstructions.map(asCeremonyInstruction),
+      spec,
+    ),
+    spec,
+  );
   const shape = instructionShape(instructions);
   if (!isExactMintCeremonyShape(shape, spec)) {
     throw new OwnerRpcInputError(403, "Transaction instructions do not match the PACT mint ceremony.");
@@ -614,7 +730,10 @@ export async function assertOwnerMintTransaction(
     const allowedAddresses = new Set(Object.values(spec));
     for (const instruction of message.instructions) {
       if (!allowedAddresses.has(String(instruction.programAddress))) {
-        throw new OwnerRpcInputError(403, "Transaction invokes a program outside the PACT mint ceremony.");
+        throw new OwnerRpcInputError(
+          403,
+          `Transaction invokes unapproved program ${String(instruction.programAddress)}.`,
+        );
       }
       for (const account of instruction.accounts ?? []) {
         if (!allowedAddresses.has(String(account.address))) {

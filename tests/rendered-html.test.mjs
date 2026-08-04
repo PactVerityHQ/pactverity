@@ -17,6 +17,8 @@ import {
   getProgramDerivedAddress,
   getUtf8Encoder,
   pipe,
+  setTransactionMessageComputeUnitLimit,
+  setTransactionMessageComputeUnitPrice,
   setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash,
   signTransactionMessageWithSigners,
@@ -39,6 +41,7 @@ import {
   assertOwnerMintTransaction,
   parseOwnerRpcEnvelope,
 } from "../lib/solana-rpc-relay.ts";
+import { TOKEN_CONFIG } from "../lib/token-config.ts";
 
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
@@ -105,6 +108,8 @@ async function makeSignedCeremony(options = {}) {
     tokenProgram: String(TOKEN_PROGRAM_ADDRESS),
     associatedTokenProgram: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
     metadataProgram: String(metadataProgram),
+    computeBudgetProgram: "ComputeBudget111111111111111111111111111111",
+    lighthouseProgram: "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
   };
   const create = getCreateAccountWithSeedInstruction({
     payer: signer,
@@ -170,15 +175,68 @@ async function makeSignedCeremony(options = {}) {
     }),
   ];
   async function signInstructions(instructions) {
-    const message = pipe(
+    const lighthouseData = new Uint8Array(26);
+    lighthouseData.set([6, 5, 3, 0], 0);
+    new DataView(lighthouseData.buffer).setBigUint64(4, 50_000_000n, true);
+    lighthouseData.set([4, 3, 0, 0, 1], 12);
+    const lighthouseInstruction = {
+      programAddress: address(spec.lighthouseProgram),
+      accounts: [
+        {
+          address: options.lighthouseMode === "wrong-target" ? mint : signer.address,
+          role: AccountRole.READONLY,
+        },
+      ],
+      data: lighthouseData,
+    };
+    if (options.lighthouseMode === "wrong-discriminator") lighthouseData[0] = 5;
+    if (options.lighthouseMode === "wrong-account-count") {
+      lighthouseInstruction.accounts.push({ address: mint, role: AccountRole.READONLY });
+    }
+
+    let ceremonyInstructions = [...instructions];
+    if (options.lighthouseMode === "interleaved") {
+      ceremonyInstructions.splice(1, 0, lighthouseInstruction);
+    } else if (options.lighthouseMode === "duplicate") {
+      ceremonyInstructions.push(lighthouseInstruction, lighthouseInstruction);
+    } else if (options.lighthouseMode) {
+      ceremonyInstructions.push(lighthouseInstruction);
+    }
+
+    let message = pipe(
       createTransactionMessage({ version: "legacy" }),
       (transaction) => setTransactionMessageFeePayerSigner(signer, transaction),
       (transaction) => setTransactionMessageLifetimeUsingBlockhash({
         blockhash: blockhash("11111111111111111111111111111111"),
         lastValidBlockHeight: 1n,
       }, transaction),
-      (transaction) => appendTransactionMessageInstructions(instructions, transaction),
     );
+
+    if (options.computeBudgetMode === "suffix") {
+      message = appendTransactionMessageInstructions(ceremonyInstructions, message);
+    }
+
+    if (options.computeBudgetMode !== "none") {
+      const limit = options.computeBudgetMode === "wrong-limit"
+        ? TOKEN_CONFIG.computeUnitLimit + 1
+        : TOKEN_CONFIG.computeUnitLimit;
+      const price = options.computeBudgetMode === "wrong-price"
+        ? BigInt(TOKEN_CONFIG.computeUnitPriceMicroLamports) + 1n
+        : BigInt(TOKEN_CONFIG.computeUnitPriceMicroLamports);
+      if (options.computeBudgetMode === "reversed") {
+        message = setTransactionMessageComputeUnitPrice(price, message);
+        message = setTransactionMessageComputeUnitLimit(limit, message);
+      } else {
+        message = setTransactionMessageComputeUnitLimit(limit, message);
+        if (options.computeBudgetMode !== "limit-only") {
+          message = setTransactionMessageComputeUnitPrice(price, message);
+        }
+      }
+    }
+
+    if (options.computeBudgetMode !== "suffix") {
+      message = appendTransactionMessageInstructions(ceremonyInstructions, message);
+    }
     return getBase64EncodedWireTransaction(await signTransactionMessageWithSigners(message));
   }
   return {
@@ -493,6 +551,10 @@ test("cryptographically permits only the exact signed PACT mint ceremony", async
   await assert.doesNotReject(assertOwnerMintTransaction(valid.create, valid.spec));
   await assert.doesNotReject(assertOwnerMintTransaction(valid.finalise, valid.spec));
 
+  const phantomGuarded = await makeSignedCeremony({ lighthouseMode: "valid" });
+  await assert.doesNotReject(assertOwnerMintTransaction(phantomGuarded.create, phantomGuarded.spec));
+  await assert.doesNotReject(assertOwnerMintTransaction(phantomGuarded.finalise, phantomGuarded.spec));
+
   const wrongMetadata = await makeSignedCeremony({ metadataUri: "https://attacker.invalid/token.json" });
   await assert.rejects(
     assertOwnerMintTransaction(wrongMetadata.create, wrongMetadata.spec),
@@ -504,6 +566,37 @@ test("cryptographically permits only the exact signed PACT mint ceremony", async
     assertOwnerMintTransaction(wrongAmount.finalise, wrongAmount.spec),
     OwnerRpcInputError,
   );
+
+  for (const computeBudgetMode of [
+    "none",
+    "wrong-limit",
+    "wrong-price",
+    "reversed",
+    "limit-only",
+    "suffix",
+  ]) {
+    const alteredBudget = await makeSignedCeremony({ computeBudgetMode });
+    await assert.rejects(
+      assertOwnerMintTransaction(alteredBudget.create, alteredBudget.spec),
+      OwnerRpcInputError,
+      `${computeBudgetMode} compute-budget shape must be rejected`,
+    );
+  }
+
+  for (const lighthouseMode of [
+    "wrong-target",
+    "wrong-discriminator",
+    "wrong-account-count",
+    "interleaved",
+    "duplicate",
+  ]) {
+    const alteredGuard = await makeSignedCeremony({ lighthouseMode });
+    await assert.rejects(
+      assertOwnerMintTransaction(alteredGuard.create, alteredGuard.spec),
+      OwnerRpcInputError,
+      `${lighthouseMode} Lighthouse guard must be rejected`,
+    );
+  }
 
   const tamperedBytes = Uint8Array.from(atob(valid.create), (character) => character.charCodeAt(0));
   tamperedBytes[1] ^= 1;

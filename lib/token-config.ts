@@ -9,6 +9,8 @@ export const TOKEN_CONFIG = {
   ownerWallet: "6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck",
   canonicalMintSeed: "pactlayer-pact-v1",
   canonicalMint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+  computeUnitLimit: 200_000,
+  computeUnitPriceMicroLamports: "10000",
   mainnetMintEnabled: true,
   mainnetMintBlocker:
     "Owner-signed fixed-supply mint creation is enabled. The separate token sale remains disabled.",

@@ -19,6 +19,8 @@ import {
   isSome,
   pipe,
   sendTransactionWithoutConfirmingFactory,
+  setTransactionMessageComputeUnitLimit,
+  setTransactionMessageComputeUnitPrice,
   setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash,
   signTransactionMessageWithSigners,
@@ -366,6 +368,11 @@ async function signSendTracked(
     createTransactionMessage({ version: "legacy" }),
     (transaction) => setTransactionMessageFeePayerSigner(payer, transaction),
     (transaction) => setTransactionMessageLifetimeUsingBlockhash(lifetime, transaction),
+    (transaction) => setTransactionMessageComputeUnitLimit(TOKEN_CONFIG.computeUnitLimit, transaction),
+    (transaction) => setTransactionMessageComputeUnitPrice(
+      BigInt(TOKEN_CONFIG.computeUnitPriceMicroLamports),
+      transaction,
+    ),
     (transaction) => appendTransactionMessageInstructions(instructions, transaction),
   );
   const transaction = await signTransactionMessageWithSigners(message);
