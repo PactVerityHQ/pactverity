@@ -196,6 +196,7 @@ test("renders development preview metadata and security headers", async () => {
   assert.equal(response.headers.get("x-frame-options"), "DENY");
   assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
   assert.match(response.headers.get("content-security-policy") ?? "", /connect-src 'self'/);
+  assert.match(response.headers.get("content-security-policy") ?? "", /https:\/\/solana-rpc\.publicnode\.com/);
   assert.doesNotMatch(response.headers.get("content-security-policy") ?? "", /api\.mainnet-beta\.solana\.com/);
   assert.match(await response.text(), developmentPreviewMeta);
 });
@@ -535,6 +536,25 @@ test("rejects cross-origin access to the owner Solana relay", async () => {
   assert.equal(response.status, 403);
   assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/i);
   assert.match(await response.text(), /same-origin/i);
+});
+
+test("keeps the same-origin endpoint validation-only", async () => {
+  const response = await fetchApi("/api/v1/solana-rpc", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: "http://localhost",
+      "sec-fetch-site": "same-origin",
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "getBalance",
+      params: ["6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck", { commitment: "confirmed" }],
+    }),
+  });
+  assert.equal(response.status, 403);
+  assert.match(await response.text(), /validates signed PACT mint transactions only/i);
 });
 
 test("serves discovery files and a custom 404", async () => {
