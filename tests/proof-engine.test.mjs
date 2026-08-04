@@ -70,16 +70,54 @@ test("verifies an Ed25519 signature from a Solana-format address", async () => {
     keys.privateKey,
     new TextEncoder().encode(receiptSigningMessage(receipt.payloadHash)),
   ));
-  const signed = attachWalletSignature(receipt, walletAddress, signature);
+  const signed = await attachWalletSignature(receipt, walletAddress, signature);
   const verified = await verifyReceipt(signed);
   assert.equal(verified.valid, true);
   assert.equal(verified.signatureStatus, "valid");
 
   const forged = structuredClone(signed);
-  forged.walletSignature.signatureBase64 = forged.walletSignature.signatureBase64.replace(/^./, "A");
+  const forgedBytes = Buffer.from(forged.walletSignature.signatureBase64, "base64");
+  forgedBytes[0] ^= 1;
+  forged.walletSignature.signatureBase64 = forgedBytes.toString("base64");
   const forgedResult = await verifyReceipt(forged);
   assert.equal(forgedResult.valid, false);
   assert.equal(forgedResult.signatureStatus, "invalid");
+
+  const malformed = structuredClone(signed);
+  malformed.walletSignature.signatureBase64 = "A";
+  const malformedResult = await verifyReceipt(malformed);
+  assert.equal(malformedResult.valid, false);
+  assert.equal(malformedResult.signatureStatus, "invalid");
+  assert.match(malformedResult.errors.join(" "), /base64/i);
+
+  const lowOrder = {
+    ...receipt,
+    walletSignature: {
+      algorithm: "Ed25519",
+      chain: "solana",
+      address: "11111111111111111111111111111111",
+      message: receiptSigningMessage(receipt.payloadHash),
+      signatureBase64: Buffer.alloc(64).toString("base64"),
+    },
+  };
+  const lowOrderResult = await verifyReceipt(lowOrder);
+  assert.equal(lowOrderResult.valid, false);
+  assert.equal(lowOrderResult.signatureStatus, "invalid");
+  assert.equal(lowOrderResult.receipt, null);
+});
+
+test("rejects non-canonical timestamps and deeply structured check values", async () => {
+  await assert.rejects(
+    createReceipt({ ...passingInput, issuedAt: "2026-08-04 12:00:00Z" }),
+    /canonical UTC format/i,
+  );
+  const receipt = await createReceipt(passingInput);
+  const nested = structuredClone(receipt);
+  nested.checks[0].expected = { nested: { value: 900 } };
+  const result = await verifyReceipt(nested);
+  assert.equal(result.valid, false);
+  assert.equal(result.receipt, null);
+  assert.match(result.errors.join(" "), /whole number/i);
 });
 
 test("rejects malformed, oversized and unsupported receipts", async () => {

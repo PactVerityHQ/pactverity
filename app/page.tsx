@@ -42,7 +42,7 @@ const layers = [
     index: "C",
     label: "Receipt",
     title: "Portable verification",
-    text: "A domain-separated digest protects receipt integrity; an optional Solana-wallet signature can prove authorship of that exact digest.",
+    text: "A domain-separated digest protects receipt integrity; an optional Solana-wallet signature proves control of that key when signing the exact digest.",
   },
 ];
 
@@ -52,9 +52,9 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content">
         <div className="home-status" role="note">
-          <span>Working MVP live</span>
-          <p>Deterministic evidence checks and cryptographic receipt verification are operational. The PACT mint, Solana settlement programs and public sale remain pending.</p>
-          <Link href="/proof-engine">Open Proof Engine <span aria-hidden="true">→</span></Link>
+          <span>Operational technology</span>
+          <p>Proof Engine v1, the public receipt API beta and deterministic scale simulator are live. Solana escrow, the PACT mint and public sale are not deployed.</p>
+          <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -80,16 +80,24 @@ export default function Home() {
             </div>
             <div className="proof-chips" aria-label="Product status">
               <span><i aria-hidden="true" />Proof Engine live</span>
-              <span><i aria-hidden="true" />Portable receipts</span>
-              <span><i aria-hidden="true" />Solana settlement planned</span>
+              <span><i aria-hidden="true" />Receipt API beta live</span>
+              <span><i aria-hidden="true" />Scale simulator live</span>
             </div>
           </div>
           <AssuranceFlow />
         </section>
 
+        <section className="operational-metrics shell" aria-label="PactLayer operating and simulation metrics">
+          <article className="metric-simulated"><span>Simulated nominal protected volume</span><strong>$25.0M</strong><small>250,000 synthetic agreements × $100</small></article>
+          <article className="metric-actual"><span>Actual PactLayer funds moved</span><strong>$0</strong><small>No live custody or settlement program</small></article>
+          <article><span>Default deterministic checks</span><strong>1.0M</strong><small>Four rules per synthetic agreement</small></article>
+          <article><span>Public execution surfaces</span><strong>3</strong><small>Browser engine · API beta · simulator</small></article>
+          <p><strong>Simulation only.</strong> $25.0M is reproducible model input—not TVL, revenue, customer activity, adoption, funds secured or historical funds moved.</p>
+        </section>
+
         <section className="section shell" id="how-it-works" aria-labelledby="how-title">
           <div className="section-heading">
-            <p className="section-index">02 / How it works</p>
+            <p className="section-index">03 / How it works</p>
             <h2 id="how-title">A working verification path today.</h2>
             <p>
               The public engine turns explicit service terms and supplied evidence
@@ -110,7 +118,7 @@ export default function Home() {
         <section className="section section-blue" aria-labelledby="stack-title">
           <div className="shell">
             <div className="section-heading section-heading-inverse">
-              <p className="section-index">03 / Verification stack</p>
+              <p className="section-index">04 / Verification stack</p>
               <h2 id="stack-title">Inspect the inputs. Recompute the outcome.</h2>
               <p>
                 The live MVP does not move funds. It exposes a deterministic evidence
@@ -134,10 +142,10 @@ export default function Home() {
 
         <section className="section shell token-preview" aria-labelledby="token-title">
           <div className="token-preview-copy">
-            <p className="section-index">04 / Network token</p>
+            <p className="section-index">05 / Network token</p>
             <h2 id="token-title">Utility before liquidity.</h2>
             <p>
-              The PactLayer token is designed as slashable working collateral
+              The PactLayer token is intended to become slashable working collateral
               for providers and verifiers—not as the payment customers are
               forced to use. PACT is configured with a 50 million fixed cap;
               the mainnet mint and purchase function are not yet active.

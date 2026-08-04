@@ -32,6 +32,10 @@ function fetchRoute(path) {
   );
 }
 
+function fetchApi(path, init = {}) {
+  return worker.fetch(new Request(`http://localhost${path}`, init), env, ctx);
+}
+
 test("renders development preview metadata and security headers", async () => {
   const response = await fetchRoute("/");
   assert.equal(response.status, 200);
@@ -46,7 +50,7 @@ test("renders development preview metadata and security headers", async () => {
 test("renders every public content route", async () => {
   const routes = [
     "/", "/about", "/buy", "/developers", "/faq", "/privacy", "/protocol",
-    "/proof-engine", "/risks", "/roadmap", "/security", "/terms", "/token", "/use-cases",
+    "/proof-engine", "/risks", "/roadmap", "/security", "/technology", "/terms", "/token", "/use-cases",
     "/whitepaper",
   ];
 
@@ -68,14 +72,84 @@ test("publishes the working Proof Engine without overstating the protocol", asyn
     homeResponse.text(), engineResponse.text(), casesResponse.text(), roadmapResponse.text(),
   ]);
 
-  assert.match(homeHtml, /Working MVP live/i);
+  assert.match(homeHtml, /Operational technology/i);
   assert.match(homeHtml, /Proof Engine live/i);
   assert.match(engineHtml, /Evidence in\. Verifiable receipt out\./i);
   assert.match(engineHtml, /does not independently monitor a service/i);
   assert.match(casesHtml, /Working technology:/i);
-  assert.match(casesHtml, /functional MVP, not evidence of customers, integrations or adoption/i);
-  assert.match(roadmapHtml, /Proof Engine v1 is complete and public/i);
-  assert.match(`${homeHtml}${engineHtml}`, /PACT mint, Solana settlement programs and public sale remain pending/i);
+  assert.match(casesHtml, /not evidence of customers, integrations, revenue or adoption/i);
+  assert.match(roadmapHtml, /Proof Engine v1/i);
+  assert.match(`${homeHtml}${engineHtml}`, /PACT mint/i);
+  assert.match(`${homeHtml}${engineHtml}`, /not deployed|remain pending/i);
+});
+
+test("runs the public receipt API and its known-answer health check", async () => {
+  const health = await fetchApi("/api/v1/health", { headers: { accept: "application/json" } });
+  assert.equal(health.status, 200);
+  assert.equal(health.headers.get("access-control-allow-origin"), "*");
+  const healthBody = await health.json();
+  assert.equal(healthBody.status, "operational");
+  assert.equal(healthBody.selfTest.receiptChecksPassed, 4);
+  assert.equal(healthBody.capabilities.movesFunds, false);
+  assert.equal(healthBody.deployment.solanaSettlement, "not_deployed");
+
+  const input = {
+    agreementId: "api-test-001",
+    serviceName: "Test API response",
+    providerReference: "provider.test",
+    buyerReference: "buyer.test",
+    issuedAt: "2026-08-04T12:00:00.000Z",
+    criteria: { maxLatencyMs: 900, minUptimeBps: 9950, maxFreshnessSeconds: 120, expectedOutputSha256: "0".repeat(64) },
+    evidence: { measuredLatencyMs: 620, uptimeBps: 9982, freshnessSeconds: 44, observedOutputSha256: "0".repeat(64), observedAt: "2026-08-04T11:59:58.000Z" },
+  };
+  const created = await fetchApi("/api/v1/receipts", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  assert.equal(created.status, 200);
+  const createdBody = await created.json();
+  assert.equal(createdBody.ok, true);
+  assert.equal(createdBody.boundary.fundsMoved, false);
+  assert.match(createdBody.receipt.payloadHash, /^[0-9a-f]{64}$/);
+
+  const verified = await fetchApi("/api/v1/receipts/verify", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(createdBody.receipt),
+  });
+  assert.equal(verified.status, 200);
+  assert.equal((await verified.json()).verification.valid, true);
+
+  createdBody.receipt.evidence.measuredLatencyMs = 1;
+  const tampered = await fetchApi("/api/v1/receipts/verify", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(createdBody.receipt),
+  });
+  assert.equal(tampered.status, 422);
+  const tamperedBody = await tampered.json();
+  assert.equal(tamperedBody.verification.valid, false);
+  assert.equal(tamperedBody.verification.receipt, null);
+});
+
+test("enforces API media type, JSON and body limits", async () => {
+  const wrongType = await fetchApi("/api/v1/receipts", { method: "POST", headers: { "content-type": "text/plain" }, body: "{}" });
+  assert.equal(wrongType.status, 415);
+  const malformed = await fetchApi("/api/v1/receipts", { method: "POST", headers: { "content-type": "application/json" }, body: "{" });
+  assert.equal(malformed.status, 400);
+  const oversized = await fetchApi("/api/v1/receipts", { method: "POST", headers: { "content-type": "application/json" }, body: `"${"x".repeat(33_000)}"` });
+  assert.equal(oversized.status, 413);
+});
+
+test("labels the multi-million figure as synthetic beside zero actual funds", async () => {
+  const [home, technology] = await Promise.all([fetchRoute("/"), fetchRoute("/technology")]);
+  const combined = `${await home.text()}${await technology.text()}`;
+  assert.match(combined, /simulated nominal protected volume/i);
+  assert.match(combined, /\$25(?:\.0)?M|\$25,000,000/i);
+  assert.match(combined, /Actual PactLayer funds moved/i);
+  assert.match(combined, />\$0</i);
+  assert.doesNotMatch(combined, /(?:actual|historical|customer) funds moved[^<]{0,80}\$25/i);
 });
 
 test("keeps token purchase disabled and disclosures visible", async () => {
@@ -139,6 +213,7 @@ test("serves discovery files and a custom 404", async () => {
   const sitemapText = await sitemap.text();
   assert.match(sitemapText, /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/whitepaper<\/loc>/i);
   assert.match(sitemapText, /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/proof-engine<\/loc>/i);
+  assert.match(sitemapText, /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/technology<\/loc>/i);
 
   const missing = await fetchRoute("/this-route-does-not-exist");
   assert.equal(missing.status, 404);

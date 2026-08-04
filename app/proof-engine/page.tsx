@@ -26,10 +26,10 @@ export default function ProofEnginePage() {
         <ProofEngineLoader />
       </section>
       <section className="content-section shell">
-        <SectionTitle index="04 / What it proves" title="Consistency and authorship—within clear limits." text="The verifier exposes what can be recomputed and what still requires trusted evidence collection or on-chain enforcement." />
+        <SectionTitle index="04 / What it proves" title="Consistency and key control—within clear limits." text="The verifier exposes what can be recomputed and what still requires trusted evidence collection or on-chain enforcement." />
         <div className="content-grid-3">
           <article className="content-card highlight"><div className="card-kicker"><span>Proves</span><span>✓</span></div><h3>Deterministic result</h3><p>The normalized inputs reproduce the listed checks, outcome and domain-separated SHA-256 digest under engine version 1.0.0.</p></article>
-          <article className="content-card blue"><div className="card-kicker"><span>Optional</span><span>⌁</span></div><h3>Wallet authorship</h3><p>A valid Ed25519 signature proves that the listed Solana wallet signed that exact receipt digest. It does not prove a real-world identity.</p></article>
+          <article className="content-card blue"><div className="card-kicker"><span>Optional</span><span>⌁</span></div><h3>Wallet key control</h3><p>A valid Ed25519 signature proves that the corresponding Solana key signed that exact receipt digest. It does not prove a real-world identity, role or evidence source.</p></article>
           <article className="content-card"><div className="card-kicker"><span>Does not prove</span><span>×</span></div><h3>Evidence truth</h3><p>The MVP does not independently collect evidence, establish trusted time, confirm service delivery, move funds or execute a refund.</p></article>
         </div>
       </section>

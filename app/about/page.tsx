@@ -3,7 +3,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "About",
-  description: "PactLayer's mission, project principles and current public status.",
+  description: "PactLayer's operational off-chain evidence stack, project principles and explicit Solana deployment boundary.",
 };
 
 export default function AboutPage() {
@@ -13,18 +13,18 @@ export default function AboutPage() {
         index="09"
         label="About"
         title="Make machine commerce answerable."
-        intro="PactLayer is building an open evidence and settlement layer for measurable digital services. Its first working component is a public deterministic Proof Engine."
+        intro="PactLayer is building an open evidence and settlement layer for measurable digital services. Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator are operational today; the Solana value layer is not deployed."
       />
-      <StatusBanner><strong>Current facts:</strong><span>Proof Engine v1 is operational as a browser MVP. No Solana escrow program, PACT mint, public sale, legal entity, public team roster, investor, customer or partner is represented as live or confirmed on this website.</span></StatusBanner>
+      <StatusBanner><strong>Current facts:</strong><span>The browser engine, stateless Receipt API beta and scenario simulator are operational off-chain. The simulator&apos;s default $25,000,000 is synthetic nominal volume from 250,000 model agreements at $100 each and 1,000,000 checks; actual funds moved by PactLayer are $0. No Solana escrow, collateral, slashing or settlement program, PACT mint, public sale, audit, legal entity, public team roster, investor, customer or partner is represented as live or confirmed.</span></StatusBanner>
       <section className="content-section shell">
-        <SectionTitle index="01 / Mission" title="Open rules for unfamiliar counterparties." text="The working engine makes evidence rules and receipt calculations inspectable today. The next layer is on-chain enforcement after testing and audit." />
+        <SectionTitle index="01 / Mission" title="Open rules for unfamiliar counterparties." text="The working engine, API and simulator make evidence rules, receipt calculations and synthetic scenario results inspectable today. On-chain enforcement remains a future layer requiring implementation, testing and independent review." />
         <div className="plain-language"><span>Working thesis</span><p>Autonomous payments need a neutral way to turn measurable promises into reproducible evidence before they can have enforceable consequences.</p></div>
       </section>
       <section className="content-section shell">
         <SectionTitle index="02 / Principles" title="The product must earn trust." />
         <div className="content-grid-3">
           <article className="content-card blue"><div className="card-kicker"><span>01</span><i /></div><h3>Evidence before claims</h3><p>Deployment, audits, users, partners and performance should only be stated when they can be independently checked.</p></article>
-          <article className="content-card"><div className="card-kicker"><span>02</span><i /></div><h3>Utility before a market</h3><p>Creating a fixed-supply token does not justify a public market. Any sale or liquidity decision follows working protocol demand, security testing and legal readiness.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>02</span><i /></div><h3>Utility before a market</h3><p>Specifying or creating a fixed-supply token does not justify a public market. Any sale or liquidity decision would follow working protocol demand, security testing and legal readiness.</p></article>
           <article className="content-card highlight"><div className="card-kicker"><span>03</span><span>✓</span></div><h3>Limits before scale</h3><p>Start with objective services, controlled exposure and challengeable evidence, then expand only after measured reliability.</p></article>
         </div>
       </section>
@@ -38,7 +38,7 @@ export default function AboutPage() {
           <li>Evidence for any named investor, partner, customer or usage claim.</li>
         </ul>
       </section>
-      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Inspect the evidence</p><h2>Use the working component.</h2></div><NextLink href="/proof-engine">Open Proof Engine</NextLink></div></section>
+      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Inspect the evidence</p><h2>Check the operational stack and its limits.</h2></div><NextLink href="/technology">Open technology status</NextLink></div></section>
     </PageFrame>
   );
 }

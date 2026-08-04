@@ -9,7 +9,7 @@
   "properties": {
     "schema": { "const": "pactlayer.assurance-receipt.v1" },
     "engineVersion": { "const": "1.0.0" },
-    "issuedAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+    "issuedAt": { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$" },
     "agreement": {
       "type": "object",
       "additionalProperties": false,
@@ -41,25 +41,20 @@
         "uptimeBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
         "freshnessSeconds": { "type": "integer", "minimum": 0, "maximum": 31536000 },
         "observedOutputSha256": { "type": "string", "pattern": "^$|^[0-9a-f]{64}$" },
-        "observedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+        "observedAt": { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$" }
       }
     },
     "checks": {
       "type": "array",
       "minItems": 4,
       "maxItems": 4,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["key", "status", "operator", "expected", "actual"],
-        "properties": {
-          "key": { "enum": ["latency", "uptime", "freshness", "output_hash"] },
-          "status": { "enum": ["pass", "fail", "not_evaluated"] },
-          "operator": { "enum": ["lte", "gte", "eq"] },
-          "expected": { "type": ["integer", "string", "null"] },
-          "actual": { "type": ["integer", "string", "null"] }
-        }
-      }
+      "prefixItems": [
+        { "$ref": "#/$defs/latencyCheck" },
+        { "$ref": "#/$defs/uptimeCheck" },
+        { "$ref": "#/$defs/freshnessCheck" },
+        { "$ref": "#/$defs/outputHashCheck" }
+      ],
+      "items": false
     },
     "outcome": { "enum": ["pass", "fail"] },
     "payloadHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
@@ -70,9 +65,44 @@
       "properties": {
         "algorithm": { "const": "Ed25519" },
         "chain": { "const": "solana" },
-        "address": { "type": "string", "minLength": 32, "maxLength": 44 },
+        "address": { "type": "string", "minLength": 32, "maxLength": 44, "pattern": "^[1-9A-HJ-NP-Za-km-z]+$" },
         "message": { "type": "string", "pattern": "^PACTLAYER-RECEIPT-V1\\n[0-9a-f]{64}$" },
-        "signatureBase64": { "type": "string", "maxLength": 128 }
+        "signatureBase64": { "type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$" }
+      }
+    }
+  },
+  "$defs": {
+    "latencyCheck": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "status", "operator", "expected", "actual"],
+      "properties": {
+        "key": { "const": "latency" }, "status": { "enum": ["pass", "fail"] }, "operator": { "const": "lte" },
+        "expected": { "type": "integer", "minimum": 1, "maximum": 10000000 }, "actual": { "type": "integer", "minimum": 0, "maximum": 10000000 }
+      }
+    },
+    "uptimeCheck": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "status", "operator", "expected", "actual"],
+      "properties": {
+        "key": { "const": "uptime" }, "status": { "enum": ["pass", "fail"] }, "operator": { "const": "gte" },
+        "expected": { "type": "integer", "minimum": 0, "maximum": 10000 }, "actual": { "type": "integer", "minimum": 0, "maximum": 10000 }
+      }
+    },
+    "freshnessCheck": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "status", "operator", "expected", "actual"],
+      "properties": {
+        "key": { "const": "freshness" }, "status": { "enum": ["pass", "fail"] }, "operator": { "const": "lte" },
+        "expected": { "type": "integer", "minimum": 0, "maximum": 31536000 }, "actual": { "type": "integer", "minimum": 0, "maximum": 31536000 }
+      }
+    },
+    "outputHashCheck": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "status", "operator", "expected", "actual"],
+      "properties": {
+        "key": { "const": "output_hash" }, "status": { "enum": ["pass", "fail", "not_evaluated"] }, "operator": { "const": "eq" },
+        "expected": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] },
+        "actual": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] }
       }
     }
   }

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const mobileNavItems = [
   ["Protocol", "/protocol"],
+  ["Technology", "/technology"],
   ["Proof Engine", "/proof-engine"],
   ["Use cases", "/use-cases"],
   ["Token", "/token"],
@@ -29,8 +30,8 @@ export function SiteHeader() {
           <Brand />
           <nav className="desktop-nav" aria-label="Primary navigation">
             <Link href="/protocol">Protocol</Link>
+            <Link href="/technology">Technology</Link>
             <Link href="/proof-engine">Proof Engine</Link>
-            <Link href="/use-cases">Use cases</Link>
             <div className="nav-group">
               <Link href="/token">Token</Link>
               <div className="nav-dropdown">
@@ -42,7 +43,7 @@ export function SiteHeader() {
             <Link href="/roadmap">Roadmap</Link>
             <Link href="/whitepaper">Whitepaper</Link>
           </nav>
-          <Link className="header-cta" href="/proof-engine">Open engine <span aria-hidden="true">↗</span></Link>
+          <Link className="header-cta" href="/technology">System status <span aria-hidden="true">↗</span></Link>
           <details className="mobile-menu">
             <summary aria-label="Navigation menu"><span /><span /></summary>
             <nav aria-label="Mobile navigation">
@@ -63,12 +64,13 @@ export function SiteFooter() {
       <div className="shell footer-main">
         <div>
           <Brand />
-          <p>Working evidence verification for autonomous services, with a Solana settlement layer in development.</p>
+          <p>Operational evidence verification and public receipt API beta, with the Solana settlement layer not yet deployed.</p>
         </div>
         <div className="footer-nav">
           <div>
             <p>Protocol</p>
             <Link href="/protocol">How it works</Link>
+            <Link href="/technology">System status</Link>
             <Link href="/token">Token</Link>
             <Link href="/buy">How to buy</Link>
             <Link href="/roadmap">Roadmap</Link>
@@ -92,7 +94,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="shell footer-bottom">
-        <span>© 2026 PactLayer. Proof Engine MVP live; Solana settlement layer in development.</span>
+        <span>© 2026 PactLayer. Proof Engine, API beta and simulator operational.</span>
         <span>PACT mint creation and public purchase are pending.</span>
       </div>
     </footer>

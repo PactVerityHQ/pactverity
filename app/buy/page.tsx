@@ -4,29 +4,29 @@ import { TokenReadiness } from "../../components/token-readiness";
 
 export const metadata: Metadata = {
   title: "How to buy",
-  description: "The planned SOL-to-PACT purchase flow, current launch gate and buyer safety checks.",
-  openGraph: { title: "Buy PACT with SOL — unavailable", description: "The 50 million PACT specification is ready, but no mint or verified sale is live yet." },
+  description: "The future SOL-to-PACT interface, undeployed sale program, current launch gate and buyer safety checks.",
+  openGraph: { title: "Buy PACT with SOL — unavailable", description: "A 50 million PACT specification is selected, but no mint or verified sale is live." },
   twitter: { card: "summary", title: "PactLayer purchase status — unavailable", description: "Education is live. Trading is not." },
 };
 
 const steps = [
-  ["01", "Use a compatible Solana wallet", "Install a wallet from its official source. Never share its recovery phrase or private key with PactLayer, a website or a support account."],
-  ["02", "Fund it with SOL", "You will need SOL for the purchase plus a small remaining balance for network and account-creation fees. The interface must never wrap or spend your maximum balance."],
-  ["03", "Return through this domain", "Use only the purchase function published on this website. Ignore private messages, unofficial advertisements and copied websites."],
-  ["04", "Verify the complete mint", "Compare the entire on-chain PACT mint address—not just the token name or symbol—with the address published beside the purchase button."],
-  ["05", "Review the exact exchange", "Check SOL paid, PACT received, program fees, the treasury recipient and the fixed on-chain SOL rate. A displayed USD amount is only an estimate."],
-  ["06", "Approve the atomic transaction", "The intended transaction transfers PACT to you and routes SOL to the disclosed treasury as one on-chain operation. After confirmation, verify both transfers in Solana Explorer."],
+  ["01", "Use a compatible Solana wallet", "If a sale opens, use a wallet installed from its official source. Never share its recovery phrase or private key with PactLayer, a website or a support account."],
+  ["02", "Fund it with SOL", "A future purchase would require SOL for the exchange plus a small remaining balance for network and account-creation fees. The future interface must not wrap or spend a buyer's maximum balance."],
+  ["03", "Return through this domain", "If an official purchase function is eventually published, use only the function on this domain. Ignore private messages, unofficial advertisements and copied websites."],
+  ["04", "Verify the complete mint", "Before any future purchase, compare the entire on-chain PACT mint address—not just the token name or symbol—with the address published beside the action."],
+  ["05", "Review the exact exchange", "A future interface must show SOL paid, PACT received, program fees, the treasury recipient and the fixed on-chain SOL rate. Any displayed USD amount would be only an estimate."],
+  ["06", "Approve the atomic transaction", "The intended future transaction would transfer PACT to the buyer and route SOL to the disclosed treasury as one on-chain operation. After confirmation, both transfers should be verified in Solana Explorer."],
 ];
 
 export default function BuyPage() {
   return (
     <PageFrame>
-      <PageHero index="03" label="How to buy" title="SOL in. PACT out. Not live yet." intro="The selected supply is 50,000,000 PACT. This page documents the intended direct SOL purchase, but it cannot activate until the owner creates the mint and a production-ready atomic sale is independently verified." aside={<div className="page-hero-aside"><span>Purchase status</span><strong>Disabled</strong><i aria-hidden="true" /><span>Reason</span><strong>Mint + sale pending</strong></div>} />
+      <PageHero index="03" label="How to buy" title="SOL in. PACT out. Not live yet." intro="The selected specification sets a 50,000,000 PACT supply. This page documents a possible future direct SOL purchase, but it cannot activate until the owner creates the mint and a production-ready atomic sale is independently verified." aside={<div className="page-hero-aside"><span>Purchase status</span><strong>Disabled</strong><i aria-hidden="true" /><span>Reason</span><strong>Mint + sale pending</strong></div>} />
       <StatusBanner tone="dark"><strong>Important:</strong><span>There is no official PACT mint, public sale or purchase contract today. Do not send SOL to anyone claiming otherwise.</span></StatusBanner>
-      <div className="shell"><div className="callout" style={{ marginTop: 34 }}><h2>The product proof is live; trading is not.</h2><p>Investors and users can run PactLayer&apos;s operational Proof Engine and recheck its receipts now. That working browser technology is separate from the uncreated PACT mint and undeployed purchase contract.</p><NextLink href="/proof-engine">Open the working engine</NextLink></div></div>
-      <div className="shell"><div className="callout buy-price-callout"><h2>Opening reference: $0.01 per PACT.</h2><p>The launch interface would convert that reference into a fixed PACT-per-SOL rate using a named public SOL/USD price immediately before launch. Its dollar equivalent then moves with SOL; it is not a guaranteed price, value or resale quote.</p></div></div>
+      <div className="shell"><div className="callout" style={{ marginTop: 34 }}><h2>The off-chain technology is live; trading is not.</h2><p>Anyone can run Proof Engine v1, call the public stateless Receipt API beta and inspect the deterministic simulator. The default $25,000,000 scenario is synthetic nominal volume; actual funds moved are $0. These tools are separate from the uncreated PACT mint and undeployed purchase program.</p><NextLink href="/technology">Inspect technology status</NextLink></div></div>
+      <div className="shell"><div className="callout buy-price-callout"><h2>Illustrative future reference: $0.01 per PACT.</h2><p>No active PACT price or offer exists. A future launch interface could convert that reference into a fixed PACT-per-SOL rate using a named public SOL/USD price immediately before launch. Its dollar equivalent would then move with SOL; it would not be a guaranteed price, value or resale quote.</p></div></div>
       <section className="content-section shell">
-        <SectionTitle index="01 / Planned process" title="Six checks before one signature." text="The intended purchase is a non-custodial, atomic Solana exchange. The website builds the transaction; the buyer reviews and signs in their own wallet; the on-chain program enforces delivery." />
+        <SectionTitle index="01 / Future interface" title="Six checks before one signature." text="If a reviewed sale program is deployed, the intended purchase would be a non-custodial, atomic Solana exchange. A future website interface would build the transaction; the buyer would review and sign in their own wallet; the on-chain program would enforce delivery." />
         <div className="buy-steps">
           {steps.map(([number, title, text]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}
         </div>

@@ -3,7 +3,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "Use cases",
-  description: "Working PactLayer Proof Engine checks and future machine-verifiable service categories.",
+  description: "Operational PactLayer Proof Engine and Receipt API checks, a deterministic synthetic simulator and future machine-verifiable service categories.",
 };
 
 const cases = [
@@ -12,7 +12,8 @@ const cases = [
   ["03", "Freshness threshold", "Working now: test supplied data age against the maximum number of seconds allowed by the agreement."],
   ["04", "Output integrity", "Working now: hash expected and observed output text locally, then compare only their SHA-256 commitments."],
   ["05", "Portable receipts", "Working now: export a versioned JSON receipt and re-run its checks and domain-separated digest after import."],
-  ["06", "Wallet authorship", "Working now when a compatible wallet supports message signing: attach and verify an off-chain Solana Ed25519 signature."],
+  ["06", "Wallet key control", "Working now when a compatible wallet supports message signing: attach and verify an off-chain Solana Ed25519 signature proving control of that key."],
+  ["07", "Stateless API", "Working beta: submit the same user-supplied evidence to public JSON endpoints that create or verify a receipt without moving funds."],
 ];
 
 export default function UseCasesPage() {
@@ -22,9 +23,9 @@ export default function UseCasesPage() {
         index="02"
         label="Use cases"
         title="Protect what software can measure."
-        intro="PactLayer starts with digital services whose success conditions can be written before payment and checked independently after delivery."
+        intro="PactLayer starts with digital services whose success conditions can be written before payment and rechecked deterministically from supplied evidence after delivery."
       />
-      <StatusBanner tone="blue"><strong>Working technology:</strong><span>The public Proof Engine performs deterministic checks for maximum latency, minimum uptime, maximum data freshness and an optional SHA-256 output hash. It creates portable receipts and verifies their digest and optional Solana-wallet signature. This is a functional MVP, not evidence of customers, integrations or adoption.</span></StatusBanner>
+      <StatusBanner tone="blue"><strong>Working technology:</strong><span>Proof Engine v1 and the public stateless Receipt API beta perform deterministic checks for maximum latency, minimum uptime, maximum data freshness and an optional SHA-256 output hash. The scenario simulator is also live at Technology. These operational off-chain tools move no funds and are not evidence of customers, integrations, revenue or adoption.</span></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Live capabilities" title="Objective signals first." text="Each receipt exposes its agreement, supplied evidence, individual check results, overall outcome and verification digest." />
         <div className="content-grid-3">
@@ -38,7 +39,7 @@ export default function UseCasesPage() {
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="02 / Example" title="A measurable API receipt, in plain English." text="This logic is implemented in the public Proof Engine. It evaluates user-supplied evidence; it does not independently collect measurements or move funds." />
+        <SectionTitle index="02 / Example" title="A measurable API receipt, in plain English." text="This logic is implemented in Proof Engine v1 and the public Receipt API beta. Both evaluate user-supplied evidence; neither independently collects measurements nor moves funds." />
         <table className="data-table">
           <caption className="sr-only">Working PactLayer API evidence receipt inputs and outputs</caption>
           <tbody>
@@ -51,7 +52,11 @@ export default function UseCasesPage() {
         </table>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Not suitable first" title="Some outcomes cannot be reduced to a clean proof." text="PactLayer should not imply certainty where evidence remains subjective, incomplete or high stakes." />
+        <SectionTitle index="03 / Synthetic stress test" title="Model scale without inventing activity." text="The live deterministic simulator can reproduce a default $25,000,000 synthetic nominal scenario: 250,000 model agreements at $100 with 1,000,000 checks. Actual funds moved are $0; the result is not TVL, revenue, customer volume, adoption or assets secured." />
+        <div className="callout"><h3>Inspect the model and its digest.</h3><p>Change the agreement count, nominal amount or seed, then reproduce the scenario. The simulator performs computation only and never creates a financial transaction.</p><NextLink href="/technology">Open technology status and simulator</NextLink></div>
+      </section>
+      <section className="content-section shell">
+        <SectionTitle index="04 / Not suitable first" title="Some outcomes cannot be reduced to a clean proof." text="PactLayer should not imply certainty where evidence remains subjective, incomplete or high stakes." />
         <div className="content-grid-2">
           <article className="content-card highlight"><div className="card-kicker"><span>Good fit</span><span>✓</span></div><h3>Pre-agreed machine tests</h3><p>Latency, availability, timestamps, signatures, hashes, schemas and deterministic output with bounded exposure.</p></article>
           <article className="content-card"><div className="card-kicker"><span>Not an initial fit</span><span>×</span></div><h3>Subjective or safety-critical judgement</h3><p>Creative quality, medical or legal conclusions, physical delivery and open-ended claims of factual truth.</p></article>

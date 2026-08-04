@@ -185,10 +185,14 @@ export function ProofEngine() {
     setEngineBusy(true);
     setEngineError("");
     try {
+      const preflight = await verifyReceipt(receipt);
+      if (!preflight.valid || preflight.signatureStatus !== "unsigned") {
+        throw new Error("Recreate the receipt before requesting a wallet signature.");
+      }
       const signature = await signMessageAction.dispatchAsync(
         new TextEncoder().encode(receiptSigningMessage(receipt.payloadHash)),
       );
-      const signed = attachWalletSignature(receipt, connectedAddress, signature);
+      const signed = await attachWalletSignature(receipt, connectedAddress, signature);
       const checked = await verifyReceipt(signed);
       if (!checked.valid || checked.signatureStatus !== "valid") throw new Error("The returned wallet signature could not be verified.");
       setReceipt(signed);
@@ -348,7 +352,7 @@ export function ProofEngine() {
         </div>
         <div className="proof-verifier-input">
           <label htmlFor="receipt-json">Receipt JSON</label>
-          <textarea id="receipt-json" value={verifyText} onChange={(event) => { setVerifyText(event.target.value); setVerification(null); }} rows={12} placeholder="Paste a PactLayer receipt here…" spellCheck={false} />
+          <textarea id="receipt-json" value={verifyText} onChange={(event) => { setVerifyText(event.target.value.slice(0, 100_000)); setVerification(null); }} maxLength={100_000} rows={12} placeholder="Paste a PactLayer receipt here…" spellCheck={false} />
           <button className="button button-primary" type="button" onClick={() => void verifyImported()} disabled={verifyBusy || verifyText.trim().length === 0}>{verifyBusy ? "Rechecking…" : "Verify receipt"}</button>
         </div>
         <div className="proof-verifier-result" aria-live="polite">

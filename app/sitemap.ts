@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const baseUrl = "https://pactlayer.satoshishibatoken.chatgpt.site";
-const routes = ["", "/protocol", "/proof-engine", "/use-cases", "/token", "/buy", "/roadmap", "/whitepaper", "/developers", "/security", "/faq", "/about", "/risks", "/privacy", "/terms"];
+const routes = ["", "/protocol", "/technology", "/proof-engine", "/use-cases", "/token", "/buy", "/roadmap", "/whitepaper", "/developers", "/security", "/faq", "/about", "/risks", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
