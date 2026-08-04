@@ -2,11 +2,43 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { address, createNoopSigner, getAddressDecoder, getAddressEncoder } from "@solana/kit";
+import {
+  AccountRole,
+  address,
+  appendTransactionMessageInstructions,
+  blockhash,
+  createAddressWithSeed,
+  createNoopSigner,
+  createTransactionMessage,
+  generateKeyPairSigner,
+  getAddressDecoder,
+  getAddressEncoder,
+  getBase64EncodedWireTransaction,
+  getProgramDerivedAddress,
+  getUtf8Encoder,
+  pipe,
+  setTransactionMessageFeePayerSigner,
+  setTransactionMessageLifetimeUsingBlockhash,
+  signTransactionMessageWithSigners,
+} from "@solana/kit";
 import { getCreateAccountWithSeedInstruction, parseCreateAccountWithSeedInstruction } from "@solana-program/system";
-import { TOKEN_PROGRAM_ADDRESS, getInitializeMint2Instruction, parseInitializeMint2Instruction } from "@solana-program/token";
+import {
+  AuthorityType,
+  TOKEN_PROGRAM_ADDRESS,
+  findAssociatedTokenPda,
+  getCreateAssociatedTokenIdempotentInstruction,
+  getInitializeMint2Instruction,
+  getMintToCheckedInstruction,
+  getSetAuthorityInstruction,
+  parseInitializeMint2Instruction,
+} from "@solana-program/token";
 import { getCreateMetadataAccountV3InstructionDataSerializer } from "@metaplex-foundation/mpl-token-metadata";
 import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safety.ts";
+import {
+  OwnerRpcInputError,
+  assertOwnerMintTransaction,
+  parseOwnerRpcEnvelope,
+} from "../lib/solana-rpc-relay.ts";
 
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
@@ -42,6 +74,120 @@ function fetchApi(path, init = {}) {
   return worker.fetch(new Request(`http://localhost${path}`, init), env, ctx);
 }
 
+async function makeSignedCeremony(options = {}) {
+  const signer = await generateKeyPairSigner();
+  const seed = "pactlayer-pact-v1";
+  const mint = await createAddressWithSeed({
+    baseAddress: signer.address,
+    seed,
+    programAddress: TOKEN_PROGRAM_ADDRESS,
+  });
+  const [treasuryAta] = await findAssociatedTokenPda({
+    owner: signer.address,
+    mint,
+    tokenProgram: TOKEN_PROGRAM_ADDRESS,
+  });
+  const metadataProgram = address("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
+  const [metadata] = await getProgramDerivedAddress({
+    programAddress: metadataProgram,
+    seeds: [
+      getUtf8Encoder().encode("metadata"),
+      getAddressEncoder().encode(metadataProgram),
+      getAddressEncoder().encode(mint),
+    ],
+  });
+  const spec = {
+    owner: String(signer.address),
+    mint: String(mint),
+    treasuryAta: String(treasuryAta),
+    metadata: String(metadata),
+    systemProgram: "11111111111111111111111111111111",
+    tokenProgram: String(TOKEN_PROGRAM_ADDRESS),
+    associatedTokenProgram: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+    metadataProgram: String(metadataProgram),
+  };
+  const create = getCreateAccountWithSeedInstruction({
+    payer: signer,
+    newAccount: mint,
+    baseAccount: signer,
+    base: signer.address,
+    seed,
+    amount: 1_461_600n,
+    space: 82n,
+    programAddress: TOKEN_PROGRAM_ADDRESS,
+  });
+  const initialize = getInitializeMint2Instruction({
+    mint,
+    decimals: options.decimals ?? 9,
+    mintAuthority: signer.address,
+    freezeAuthority: null,
+  });
+  const metadataInstruction = {
+    programAddress: metadataProgram,
+    accounts: [
+      { address: metadata, role: AccountRole.WRITABLE },
+      { address: mint, role: AccountRole.READONLY },
+      { address: signer.address, role: AccountRole.READONLY_SIGNER, signer },
+      { address: signer.address, role: AccountRole.WRITABLE_SIGNER, signer },
+      { address: signer.address, role: AccountRole.READONLY },
+      { address: address(spec.systemProgram), role: AccountRole.READONLY },
+    ],
+    data: getCreateMetadataAccountV3InstructionDataSerializer().serialize({
+      data: {
+        name: "PactLayer",
+        symbol: "PACT",
+        uri: options.metadataUri ?? "https://pactlayer.satoshishibatoken.chatgpt.site/token/metadata.json",
+        sellerFeeBasisPoints: 0,
+        creators: null,
+        collection: null,
+        uses: null,
+      },
+      isMutable: true,
+      collectionDetails: null,
+    }),
+  };
+  const createInstructions = [create, initialize, metadataInstruction];
+  const finalInstructions = [
+    getCreateAssociatedTokenIdempotentInstruction({
+      payer: signer,
+      ata: treasuryAta,
+      owner: signer.address,
+      mint,
+      tokenProgram: TOKEN_PROGRAM_ADDRESS,
+    }),
+    getMintToCheckedInstruction({
+      mint,
+      token: treasuryAta,
+      mintAuthority: signer,
+      amount: options.amount ?? 50_000_000_000_000_000n,
+      decimals: 9,
+    }),
+    getSetAuthorityInstruction({
+      owned: mint,
+      owner: signer,
+      authorityType: AuthorityType.MintTokens,
+      newAuthority: null,
+    }),
+  ];
+  async function signInstructions(instructions) {
+    const message = pipe(
+      createTransactionMessage({ version: "legacy" }),
+      (transaction) => setTransactionMessageFeePayerSigner(signer, transaction),
+      (transaction) => setTransactionMessageLifetimeUsingBlockhash({
+        blockhash: blockhash("11111111111111111111111111111111"),
+        lastValidBlockHeight: 1n,
+      }, transaction),
+      (transaction) => appendTransactionMessageInstructions(instructions, transaction),
+    );
+    return getBase64EncodedWireTransaction(await signTransactionMessageWithSigners(message));
+  }
+  return {
+    spec,
+    create: await signInstructions(createInstructions),
+    finalise: await signInstructions(finalInstructions),
+  };
+}
+
 test("renders development preview metadata and security headers", async () => {
   const response = await fetchRoute("/");
   assert.equal(response.status, 200);
@@ -49,7 +195,8 @@ test("renders development preview metadata and security headers", async () => {
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.equal(response.headers.get("x-frame-options"), "DENY");
   assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
-  assert.match(response.headers.get("content-security-policy") ?? "", /connect-src[^;]*api\.mainnet-beta\.solana\.com/);
+  assert.match(response.headers.get("content-security-policy") ?? "", /connect-src 'self'/);
+  assert.doesNotMatch(response.headers.get("content-security-policy") ?? "", /api\.mainnet-beta\.solana\.com/);
   assert.match(await response.text(), developmentPreviewMeta);
 });
 
@@ -309,6 +456,85 @@ test("allows only the narrow recoverable prefunded System-account state", () => 
     ),
     false,
   );
+});
+
+test("allows only bounded RPC methods needed by the owner mint ceremony", () => {
+  assert.deepEqual(
+    parseOwnerRpcEnvelope({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "getBalance",
+      params: ["6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck", { commitment: "confirmed" }],
+    }),
+    {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "getBalance",
+      params: ["6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck", { commitment: "confirmed" }],
+    },
+  );
+  assert.throws(
+    () => parseOwnerRpcEnvelope({ jsonrpc: "2.0", id: 2, method: "requestAirdrop", params: [] }),
+    OwnerRpcInputError,
+  );
+  assert.throws(
+    () => parseOwnerRpcEnvelope([{ jsonrpc: "2.0", id: 3, method: "getBalance", params: [] }]),
+    OwnerRpcInputError,
+  );
+  assert.throws(
+    () => parseOwnerRpcEnvelope({ jsonrpc: "2.0", id: 4, method: "sendTransaction", params: ["short"] }),
+    OwnerRpcInputError,
+  );
+});
+
+test("cryptographically permits only the exact signed PACT mint ceremony", async () => {
+  const valid = await makeSignedCeremony();
+  await assert.doesNotReject(assertOwnerMintTransaction(valid.create, valid.spec));
+  await assert.doesNotReject(assertOwnerMintTransaction(valid.finalise, valid.spec));
+
+  const wrongMetadata = await makeSignedCeremony({ metadataUri: "https://attacker.invalid/token.json" });
+  await assert.rejects(
+    assertOwnerMintTransaction(wrongMetadata.create, wrongMetadata.spec),
+    OwnerRpcInputError,
+  );
+
+  const wrongAmount = await makeSignedCeremony({ amount: 49_999_999_000_000_000n });
+  await assert.rejects(
+    assertOwnerMintTransaction(wrongAmount.finalise, wrongAmount.spec),
+    OwnerRpcInputError,
+  );
+
+  const tamperedBytes = Uint8Array.from(atob(valid.create), (character) => character.charCodeAt(0));
+  tamperedBytes[1] ^= 1;
+  const tamperedSignature = btoa(String.fromCharCode(...tamperedBytes));
+  await assert.rejects(
+    assertOwnerMintTransaction(tamperedSignature, valid.spec),
+    OwnerRpcInputError,
+  );
+
+  const trailingBytes = new Uint8Array(tamperedBytes.length + 1);
+  const originalBytes = Uint8Array.from(atob(valid.create), (character) => character.charCodeAt(0));
+  trailingBytes.set(originalBytes);
+  trailingBytes[trailingBytes.length - 1] = 1;
+  await assert.rejects(
+    assertOwnerMintTransaction(btoa(String.fromCharCode(...trailingBytes)), valid.spec),
+    OwnerRpcInputError,
+  );
+});
+
+test("rejects cross-origin access to the owner Solana relay", async () => {
+  const response = await fetchApi("/api/v1/solana-rpc", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: "https://attacker.invalid",
+      "sec-fetch-site": "cross-site",
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [] }),
+  });
+  assert.equal(response.status, 403);
+  assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/i);
+  assert.match(await response.text(), /same-origin/i);
 });
 
 test("serves discovery files and a custom 404", async () => {

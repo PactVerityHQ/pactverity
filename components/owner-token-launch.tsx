@@ -7,7 +7,9 @@ import {
   address,
   blockhash,
   createClient,
+  createSolanaRpc,
   createTransactionMessage,
+  extendClient,
   fetchEncodedAccount,
   getSignatureFromTransaction,
   getAddressEncoder,
@@ -15,7 +17,7 @@ import {
   getUtf8Encoder,
   isSome,
   pipe,
-  sendAndConfirmTransactionFactory,
+  sendTransactionWithoutConfirmingFactory,
   setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash,
   signTransactionMessageWithSigners,
@@ -24,7 +26,6 @@ import {
   type Instruction,
   type TransactionSigner,
 } from "@solana/kit";
-import { solanaMainnetRpc } from "@solana/kit-plugin-rpc";
 import { walletSigner } from "@solana/kit-plugin-wallet";
 import {
   useConnect,
@@ -45,7 +46,6 @@ import {
   getMintSize,
   getMintToCheckedInstruction,
   getSetAuthorityInstruction,
-  tokenProgram,
   type Token,
 } from "@solana-program/token";
 import {
@@ -64,7 +64,8 @@ import {
 import { TOKEN_CONFIG } from "../lib/token-config";
 import { isRecoverablePrefundedSystemAccount } from "../lib/solana-account-safety";
 
-const RPC_URL = "https://api.mainnet-beta.solana.com";
+const RPC_PATH = "/api/v1/solana-rpc";
+const CANONICAL_SITE_ORIGIN = "https://pactlayer.satoshishibatoken.chatgpt.site";
 const EXPLORER = "https://explorer.solana.com";
 const MINIMUM_LAUNCH_BALANCE = 0.05;
 const RECORD_KEY = "pactlayer-mainnet-mint-record-v2";
@@ -96,6 +97,9 @@ type ChainState =
   | { phase: "invalid"; mint: string; reason: string };
 
 function createPactClient() {
+  const rpcUrl = typeof window === "undefined"
+    ? `${CANONICAL_SITE_ORIGIN}${RPC_PATH}`
+    : new URL(RPC_PATH, window.location.origin).toString();
   return createClient()
     .use(
       walletSigner({
@@ -104,14 +108,7 @@ function createPactClient() {
         autoConnect: false,
       }),
     )
-    .use(
-      solanaMainnetRpc({
-        rpcUrl: RPC_URL,
-        skipPreflight: false,
-        transactionConfig: { version: "legacy", estimateResourceLimits: true },
-      }),
-    )
-    .use(tokenProgram());
+    .use((client) => extendClient(client, { rpc: createSolanaRpc(rpcUrl) }));
 }
 
 type PactClient = ReturnType<typeof createPactClient>;
@@ -160,7 +157,12 @@ function cleanMetadataText(value: string) {
 }
 
 function errorMessage(error: unknown) {
-  if (error instanceof Error) return error.message;
+  if (error instanceof Error) {
+    if (error.message.includes("#8100002")) {
+      return "The secure Solana relay could not be reached. Do not sign or retry until the balance is displayed.";
+    }
+    return error.message;
+  }
   return "The Solana action did not complete.";
 }
 
@@ -375,10 +377,35 @@ async function signSendTracked(
     blockhash: String(lifetime.blockhash),
     lastValidBlockHeight: lifetime.lastValidBlockHeight.toString(),
   });
-  await sendAndConfirmTransactionFactory({ rpc: client.rpc, rpcSubscriptions: client.rpcSubscriptions })(transaction, {
+  await sendTransactionWithoutConfirmingFactory({ rpc: client.rpc })(transaction, {
     commitment: "confirmed",
+    skipPreflight: false,
   });
-  return transactionSignature;
+  const confirmationDeadline = Date.now() + 75_000;
+  const readConfirmation = async (searchTransactionHistory: boolean) => {
+    const statuses = await client.rpc
+      .getSignatureStatuses(
+        [signature(transactionSignature)],
+        searchTransactionHistory ? { searchTransactionHistory: true } : undefined,
+      )
+      .send();
+    const confirmation = statuses.value[0];
+    if (confirmation?.err) {
+      throw new Error(`Solana rejected the transaction: ${JSON.stringify(confirmation.err)}`);
+    }
+    return confirmation?.confirmationStatus === "confirmed" || confirmation?.confirmationStatus === "finalized";
+  };
+  while (Date.now() < confirmationDeadline) {
+    if (await readConfirmation(false)) return transactionSignature;
+    const currentHeight = await client.rpc.getBlockHeight({ commitment: "confirmed" }).send();
+    if (currentHeight > lifetime.lastValidBlockHeight) {
+      if (await readConfirmation(true)) return transactionSignature;
+      throw new Error("The signed transaction expired before confirmation. Reconcile finalized state before retrying.");
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, 1_500));
+  }
+  if (await readConfirmation(true)) return transactionSignature;
+  throw new Error("Confirmation is still pending. Keep the recovery record and reconcile before any retry.");
 }
 
 export function OwnerTokenLaunch() {
@@ -947,7 +974,7 @@ export function OwnerTokenLaunch() {
       <p className="launch-status" role="status" aria-live="polite">{displayedStatus}</p>
       <div className="launch-warning">
         <strong>This creates the token—not a sale.</strong>
-        <p>This one-time console submits through Solana&apos;s public mainnet RPC. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. The public SOL purchase function remains locked until a verified atomic sale program, funded PACT vault, independent audit and complete operator and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
+        <p>This one-time console sends a narrowly allowlisted set of requests through PactLayer&apos;s same-origin relay to Solana mainnet. It never relays a wallet secret. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. The public SOL purchase function remains locked until a verified atomic sale program, funded PACT vault, independent audit and complete operator and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
       </div>
     </div>
   );
