@@ -5,7 +5,10 @@ import {
   parseOwnerRpcEnvelope,
 } from "../../../../lib/solana-rpc-relay";
 
-const SOLANA_MAINNET_RPC = "https://api.mainnet.solana.com";
+const SOLANA_MAINNET_RPCS = [
+  "https://solana-rpc.publicnode.com",
+  "https://api.mainnet-beta.solana.com",
+] as const;
 const WINDOW_MS = 60_000;
 const REQUEST_LIMIT = 240;
 const SEND_LIMIT = 4;
@@ -85,22 +88,40 @@ export async function POST(request: Request) {
       await assertOwnerMintTransaction(String(envelope.params[0]));
     }
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15_000);
-    let upstream: Response;
-    try {
-      upstream = await fetch(SOLANA_MAINNET_RPC, {
-        method: "POST",
-        headers: {
-          accept: "application/json",
-          "content-type": "application/json; charset=utf-8",
-        },
-        body: JSON.stringify(envelope),
-        redirect: "error",
-        signal: controller.signal,
-      });
-    } finally {
-      clearTimeout(timeout);
+    const upstreamBody = JSON.stringify(envelope);
+    let upstream: Response | null = null;
+    for (const endpoint of SOLANA_MAINNET_RPCS) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10_000);
+      try {
+        const candidate = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            "content-type": "application/json; charset=utf-8",
+          },
+          body: upstreamBody,
+          redirect: "error",
+          signal: controller.signal,
+        });
+        if (candidate.ok) {
+          upstream = candidate;
+          break;
+        }
+        if (candidate.status === 429) upstream = candidate;
+      } catch {
+        // Try the next fixed mainnet endpoint. Re-sending an identical signed
+        // transaction is safe because its Solana signature is its identity.
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    if (!upstream) {
+      return json(
+        { jsonrpc: "2.0", id, error: { code: -32000, message: "Solana mainnet is temporarily unreachable." } },
+        503,
+      );
     }
 
     if (!upstream.ok) {
