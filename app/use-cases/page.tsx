@@ -3,16 +3,16 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "Use cases",
-  description: "Initial machine-verifiable service categories proposed for PactLayer on Solana.",
+  description: "Working PactLayer Proof Engine checks and future machine-verifiable service categories.",
 };
 
 const cases = [
-  ["01", "API reliability", "Protect a paid API job with agreed uptime, response-time and error-rate thresholds measured over a fixed window."],
-  ["02", "Fresh data delivery", "Verify that a signed dataset or feed arrived before a deadline, matches a declared schema and meets a freshness rule."],
-  ["03", "Deterministic compute", "Re-run a defined workload and compare output commitments, execution parameters and completion evidence."],
-  ["04", "Digital artifact delivery", "Confirm delivery time, file integrity and a pre-agreed machine-readable specification without placing the private file on-chain."],
-  ["05", "Webhook fulfilment", "Check whether signed events were delivered to the expected endpoint within an agreed time and retry policy."],
-  ["06", "Agent tool calls", "Give an autonomous buyer a bounded payment and refund path when purchasing a measurable tool result from an unfamiliar provider."],
+  ["01", "Latency threshold", "Working now: compare supplied service latency against an explicit maximum measured in whole milliseconds."],
+  ["02", "Uptime threshold", "Working now: convert supplied uptime percentages into integer basis points and compare them with the agreed minimum."],
+  ["03", "Freshness threshold", "Working now: test supplied data age against the maximum number of seconds allowed by the agreement."],
+  ["04", "Output integrity", "Working now: hash expected and observed output text locally, then compare only their SHA-256 commitments."],
+  ["05", "Portable receipts", "Working now: export a versioned JSON receipt and re-run its checks and domain-separated digest after import."],
+  ["06", "Wallet authorship", "Working now when a compatible wallet supports message signing: attach and verify an off-chain Solana Ed25519 signature."],
 ];
 
 export default function UseCasesPage() {
@@ -24,9 +24,9 @@ export default function UseCasesPage() {
         title="Protect what software can measure."
         intro="PactLayer starts with digital services whose success conditions can be written before payment and checked independently after delivery."
       />
-      <StatusBanner tone="blue"><strong>Design boundary:</strong><span>These are proposed launch categories, not live products or evidence of adoption.</span></StatusBanner>
+      <StatusBanner tone="blue"><strong>Working technology:</strong><span>The public Proof Engine performs deterministic checks for maximum latency, minimum uptime, maximum data freshness and an optional SHA-256 output hash. It creates portable receipts and verifies their digest and optional Solana-wallet signature. This is a functional MVP, not evidence of customers, integrations or adoption.</span></StatusBanner>
       <section className="content-section shell">
-        <SectionTitle index="01 / Initial categories" title="Objective signals first." text="Each job needs an explicit deadline, evidence source, threshold, challenge window and maximum financial exposure." />
+        <SectionTitle index="01 / Live capabilities" title="Objective signals first." text="Each receipt exposes its agreement, supplied evidence, individual check results, overall outcome and verification digest." />
         <div className="content-grid-3">
           {cases.map(([index, title, text]) => (
             <article className="content-card" key={title}>
@@ -38,15 +38,15 @@ export default function UseCasesPage() {
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="02 / Example" title="A protected API job, in plain English." text="The example shows the intended logic. No PactLayer program is deployed today." />
+        <SectionTitle index="02 / Example" title="A measurable API receipt, in plain English." text="This logic is implemented in the public Proof Engine. It evaluates user-supplied evidence; it does not independently collect measurements or move funds." />
         <table className="data-table">
-          <caption className="sr-only">Illustrative protected API job terms and outcomes</caption>
+          <caption className="sr-only">Working PactLayer API evidence receipt inputs and outputs</caption>
           <tbody>
-            <tr><th scope="row">Buyer asks</th><td>Process 10,000 records by 14:00 UTC with a maximum error rate of 0.5%.</td></tr>
-            <tr><th scope="row">Provider commits</th><td>Accept the terms and lock the disclosed performance bond.</td></tr>
-            <tr><th scope="row">Buyer funds</th><td>Place the service price and transparent protocol fee in stablecoin escrow.</td></tr>
-            <tr><th scope="row">Evidence checks</th><td>Signed request logs, completion time, output hash and deterministic sample re-execution.</td></tr>
-            <tr><th scope="row">Possible outcome</th><td>Release payment, apply the agreed refund and bond consequence, or open a challenge window.</td></tr>
+            <tr><th scope="row">Agreement records</th><td>Maximum latency, minimum uptime, maximum data age and an optional expected-output digest.</td></tr>
+            <tr><th scope="row">Evidence supplies</th><td>Measured latency, measured uptime, data age, evidence timestamp and optional observed output.</td></tr>
+            <tr><th scope="row">Engine calculates</th><td>One deterministic status per rule plus an overall PASS or FAIL outcome.</td></tr>
+            <tr><th scope="row">Receipt commits</th><td>Normalized inputs and results under a domain-separated SHA-256 payload digest.</td></tr>
+            <tr><th scope="row">Verifier confirms</th><td>Receipt structure, recomputed checks, digest integrity and any optional Solana-wallet signature.</td></tr>
           </tbody>
         </table>
       </section>
@@ -57,7 +57,7 @@ export default function UseCasesPage() {
           <article className="content-card"><div className="card-kicker"><span>Not an initial fit</span><span>×</span></div><h3>Subjective or safety-critical judgement</h3><p>Creative quality, medical or legal conclusions, physical delivery and open-ended claims of factual truth.</p></article>
         </div>
       </section>
-      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Next</p><h2>See how each job settles.</h2></div><NextLink href="/protocol">Protocol lifecycle</NextLink></div></section>
+      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Try it now</p><h2>Run the working engine yourself.</h2></div><NextLink href="/proof-engine">Open Proof Engine</NextLink></div></section>
     </PageFrame>
   );
 }

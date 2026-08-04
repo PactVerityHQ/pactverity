@@ -6,11 +6,13 @@ export const metadata: Metadata = { title: "Terms", description: "PactLayer info
 export default function TermsPage() {
   return (
     <PageFrame>
-      <PageHero index="11" label="Terms" title="Terms for an early project website." intro="By using this website, you acknowledge that PactLayer is a proposed project and not a live protocol or token sale." />
+      <PageHero index="11" label="Terms" title="Terms for an early product website." intro="This website includes a working evidence-receipt MVP. The broader Solana protocol and token sale are not live." />
       <article className="content-section shell legal-copy">
         <p><strong>Last updated: 4 August 2026.</strong></p>
         <h2>Informational purpose</h2>
-        <p>The website and whitepaper describe concepts, selected technical parameters and non-final plans. They do not create an obligation to build, launch, sell or support any feature or token.</p>
+        <p>The website includes a working browser Proof Engine and describes broader concepts, selected technical parameters and non-final plans. It does not create an obligation to build, launch, sell or support any future feature or token.</p>
+        <h2>Proof Engine boundary</h2>
+        <p>The Proof Engine applies deterministic rules to user-supplied data and creates a receipt whose checks, digest and optional wallet signature can be reverified. It is not an independent monitoring service, oracle, trusted timestamp, audit, escrow, insurance policy or guarantee that the evidence or service is truthful, complete or delivered. Users are responsible for the content they enter and export.</p>
         <h2>No financial service or offer</h2>
         <p>Nothing on this website is financial, investment, legal or tax advice, an offer, a solicitation or a guarantee of availability, performance, value, liquidity or return.</p>
         <h2>No live sale</h2>

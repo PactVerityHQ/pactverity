@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const mobileNavItems = [
   ["Protocol", "/protocol"],
+  ["Proof Engine", "/proof-engine"],
   ["Use cases", "/use-cases"],
   ["Token", "/token"],
   ["How to buy", "/buy"],
@@ -28,6 +29,7 @@ export function SiteHeader() {
           <Brand />
           <nav className="desktop-nav" aria-label="Primary navigation">
             <Link href="/protocol">Protocol</Link>
+            <Link href="/proof-engine">Proof Engine</Link>
             <Link href="/use-cases">Use cases</Link>
             <div className="nav-group">
               <Link href="/token">Token</Link>
@@ -39,9 +41,8 @@ export function SiteHeader() {
             </div>
             <Link href="/roadmap">Roadmap</Link>
             <Link href="/whitepaper">Whitepaper</Link>
-            <Link href="/developers">Developers</Link>
           </nav>
-          <Link className="header-cta" href="/token">Token status <span aria-hidden="true">↗</span></Link>
+          <Link className="header-cta" href="/proof-engine">Open engine <span aria-hidden="true">↗</span></Link>
           <details className="mobile-menu">
             <summary aria-label="Navigation menu"><span /><span /></summary>
             <nav aria-label="Mobile navigation">
@@ -62,7 +63,7 @@ export function SiteFooter() {
       <div className="shell footer-main">
         <div>
           <Brand />
-          <p>Objective assurance for autonomous services, designed for Solana.</p>
+          <p>Working evidence verification for autonomous services, with a Solana settlement layer in development.</p>
         </div>
         <div className="footer-nav">
           <div>
@@ -74,6 +75,7 @@ export function SiteFooter() {
           </div>
           <div>
             <p>Resources</p>
+            <Link href="/proof-engine">Proof Engine</Link>
             <Link href="/use-cases">Use cases</Link>
             <Link href="/whitepaper">Whitepaper</Link>
             <Link href="/developers">Developers</Link>
@@ -90,7 +92,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="shell footer-bottom">
-        <span>© 2026 PactLayer. Project concept in development.</span>
+        <span>© 2026 PactLayer. Proof Engine MVP live; Solana settlement layer in development.</span>
         <span>PACT mint creation and public purchase are pending.</span>
       </div>
     </footer>

@@ -11,17 +11,17 @@ export const metadata: Metadata = {
     template: "%s | PactLayer",
   },
   description:
-    "A proposed Solana protocol for performance bonds, objective verification and portable reputation in AI-to-AI services.",
+    "A working deterministic Proof Engine for measurable digital services, with a Solana settlement protocol in development.",
   metadataBase: new URL("https://pactlayer.satoshishibatoken.chatgpt.site"),
   openGraph: {
     title: "PactLayer — Assurance for autonomous commerce",
-    description: "AI agents can pay. PactLayer makes delivery accountable.",
+    description: "Run deterministic service-evidence checks and create portable cryptographic receipts.",
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "PactLayer — Assurance for autonomous commerce",
-    description: "A proposed Solana protocol for accountable AI-to-AI services.",
+    description: "Working evidence verification for measurable digital services; Solana settlement in development.",
   },
   formatDetection: { email: false, address: false, telephone: false },
   other: { "codex-preview": "development" },

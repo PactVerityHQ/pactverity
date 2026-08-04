@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pactlayer.satoshishibatoken.chatgpt.site/specs/pactlayer-assurance-receipt-v1.schema.json",
+  "title": "PactLayer Assurance Receipt v1",
+  "description": "Public schema for receipts produced by PactLayer Proof Engine 1.0.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "engineVersion", "issuedAt", "agreement", "evidence", "checks", "outcome", "payloadHash"],
+  "properties": {
+    "schema": { "const": "pactlayer.assurance-receipt.v1" },
+    "engineVersion": { "const": "1.0.0" },
+    "issuedAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+    "agreement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agreementId", "serviceName", "providerReference", "buyerReference", "criteria"],
+      "properties": {
+        "agreementId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$" },
+        "serviceName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "providerReference": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "buyerReference": { "type": "string", "maxLength": 120 },
+        "criteria": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maxLatencyMs", "minUptimeBps", "maxFreshnessSeconds", "expectedOutputSha256"],
+          "properties": {
+            "maxLatencyMs": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+            "minUptimeBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "maxFreshnessSeconds": { "type": "integer", "minimum": 0, "maximum": 31536000 },
+            "expectedOutputSha256": { "type": "string", "pattern": "^$|^[0-9a-f]{64}$" }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measuredLatencyMs", "uptimeBps", "freshnessSeconds", "observedOutputSha256", "observedAt"],
+      "properties": {
+        "measuredLatencyMs": { "type": "integer", "minimum": 0, "maximum": 10000000 },
+        "uptimeBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "freshnessSeconds": { "type": "integer", "minimum": 0, "maximum": 31536000 },
+        "observedOutputSha256": { "type": "string", "pattern": "^$|^[0-9a-f]{64}$" },
+        "observedAt": { "type": "string", "format": "date-time", "maxLength": 64 }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "status", "operator", "expected", "actual"],
+        "properties": {
+          "key": { "enum": ["latency", "uptime", "freshness", "output_hash"] },
+          "status": { "enum": ["pass", "fail", "not_evaluated"] },
+          "operator": { "enum": ["lte", "gte", "eq"] },
+          "expected": { "type": ["integer", "string", "null"] },
+          "actual": { "type": ["integer", "string", "null"] }
+        }
+      }
+    },
+    "outcome": { "enum": ["pass", "fail"] },
+    "payloadHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "walletSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "chain", "address", "message", "signatureBase64"],
+      "properties": {
+        "algorithm": { "const": "Ed25519" },
+        "chain": { "const": "solana" },
+        "address": { "type": "string", "minLength": 32, "maxLength": 44 },
+        "message": { "type": "string", "pattern": "^PACTLAYER-RECEIPT-V1\\n[0-9a-f]{64}$" },
+        "signatureBase64": { "type": "string", "maxLength": 128 }
+      }
+    }
+  }
+}

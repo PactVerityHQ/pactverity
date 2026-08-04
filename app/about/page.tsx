@@ -13,12 +13,12 @@ export default function AboutPage() {
         index="09"
         label="About"
         title="Make machine commerce answerable."
-        intro="PactLayer is an early project exploring how autonomous software can buy measurable services without relying only on a provider's promise or a closed marketplace's reputation score."
+        intro="PactLayer is building an open evidence and settlement layer for measurable digital services. Its first working component is a public deterministic Proof Engine."
       />
-      <StatusBanner><strong>Transparency:</strong><span>This is a concept-stage project. No legal entity, public team roster, investors or partners are represented on this website.</span></StatusBanner>
+      <StatusBanner><strong>Current facts:</strong><span>Proof Engine v1 is operational as a browser MVP. No Solana escrow program, PACT mint, public sale, legal entity, public team roster, investor, customer or partner is represented as live or confirmed on this website.</span></StatusBanner>
       <section className="content-section shell">
-        <SectionTitle index="01 / Mission" title="Open rules for unfamiliar counterparties." text="The aim is to let a buyer understand the service terms, evidence, collateral, fees and possible outcomes before funds move." />
-        <div className="plain-language"><span>Project thesis</span><p>Autonomous payments need a neutral way to turn measurable promises into enforceable consequences.</p></div>
+        <SectionTitle index="01 / Mission" title="Open rules for unfamiliar counterparties." text="The working engine makes evidence rules and receipt calculations inspectable today. The next layer is on-chain enforcement after testing and audit." />
+        <div className="plain-language"><span>Working thesis</span><p>Autonomous payments need a neutral way to turn measurable promises into reproducible evidence before they can have enforceable consequences.</p></div>
       </section>
       <section className="content-section shell">
         <SectionTitle index="02 / Principles" title="The product must earn trust." />
@@ -38,7 +38,7 @@ export default function AboutPage() {
           <li>Evidence for any named investor, partner, customer or usage claim.</li>
         </ul>
       </section>
-      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Follow the evidence</p><h2>Progress is measured by launch gates.</h2></div><NextLink href="/roadmap">View roadmap</NextLink></div></section>
+      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Inspect the evidence</p><h2>Use the working component.</h2></div><NextLink href="/proof-engine">Open Proof Engine</NextLink></div></section>
     </PageFrame>
   );
 }

@@ -24,10 +24,10 @@ export default function TokenPage() {
         index="02"
         label="Token"
         title="Fixed supply. Working collateral."
-        intro="PACT is specified as the slashable network token for providers and verifiers. The owner-signed Solana mint is prepared, but it has not yet been created and no public sale is active."
+        intro="PactLayer's Proof Engine v1 is working and public. PACT is specified as future slashable network collateral for providers and verifiers, but the owner-signed Solana mint has not been created and no public sale is active."
         aside={<div className="page-hero-aside"><span>Status</span><strong>Creation pending</strong><i aria-hidden="true" /><span>Symbol</span><strong>PACT</strong><i aria-hidden="true" /><span>Official mint</span><strong>Not published</strong></div>}
       />
-      <StatusBanner><strong>Pre-launch:</strong><span>No official PACT mint or purchase contract is live. Do not send SOL or trust private sale links.</span></StatusBanner>
+      <StatusBanner><strong>Product live; token pending:</strong><span>Use the Proof Engine now. No official PACT mint or purchase contract is live, so do not send SOL or trust private sale links.</span><NextLink href="/proof-engine">Open Proof Engine</NextLink></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Utility" title="The token secures behaviour." text="The network token is designed as working collateral. It is not intended to replace the stablecoin used for ordinary service payments." />
         <div className="content-grid-3">

@@ -46,7 +46,7 @@ test("renders development preview metadata and security headers", async () => {
 test("renders every public content route", async () => {
   const routes = [
     "/", "/about", "/buy", "/developers", "/faq", "/privacy", "/protocol",
-    "/risks", "/roadmap", "/security", "/terms", "/token", "/use-cases",
+    "/proof-engine", "/risks", "/roadmap", "/security", "/terms", "/token", "/use-cases",
     "/whitepaper",
   ];
 
@@ -55,6 +55,27 @@ test("renders every public content route", async () => {
     assert.equal(response.status, 200, `${route} should render`);
     assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   }
+});
+
+test("publishes the working Proof Engine without overstating the protocol", async () => {
+  const [homeResponse, engineResponse, casesResponse, roadmapResponse] = await Promise.all([
+    fetchRoute("/"),
+    fetchRoute("/proof-engine"),
+    fetchRoute("/use-cases"),
+    fetchRoute("/roadmap"),
+  ]);
+  const [homeHtml, engineHtml, casesHtml, roadmapHtml] = await Promise.all([
+    homeResponse.text(), engineResponse.text(), casesResponse.text(), roadmapResponse.text(),
+  ]);
+
+  assert.match(homeHtml, /Working MVP live/i);
+  assert.match(homeHtml, /Proof Engine live/i);
+  assert.match(engineHtml, /Evidence in\. Verifiable receipt out\./i);
+  assert.match(engineHtml, /does not independently monitor a service/i);
+  assert.match(casesHtml, /Working technology:/i);
+  assert.match(casesHtml, /functional MVP, not evidence of customers, integrations or adoption/i);
+  assert.match(roadmapHtml, /Proof Engine v1 is complete and public/i);
+  assert.match(`${homeHtml}${engineHtml}`, /PACT mint, Solana settlement programs and public sale remain pending/i);
 });
 
 test("keeps token purchase disabled and disclosures visible", async () => {
@@ -115,7 +136,9 @@ test("serves discovery files and a custom 404", async () => {
 
   const sitemap = await fetchRoute("/sitemap.xml");
   assert.equal(sitemap.status, 200);
-  assert.match(await sitemap.text(), /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/whitepaper<\/loc>/i);
+  const sitemapText = await sitemap.text();
+  assert.match(sitemapText, /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/whitepaper<\/loc>/i);
+  assert.match(sitemapText, /<loc>https:\/\/pactlayer\.satoshishibatoken\.chatgpt\.site\/proof-engine<\/loc>/i);
 
   const missing = await fetchRoute("/this-route-does-not-exist");
   assert.equal(missing.status, 404);

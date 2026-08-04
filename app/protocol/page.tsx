@@ -3,7 +3,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "Protocol",
-  description: "How PactLayer proposes to protect payments between autonomous software agents on Solana.",
+  description: "PactLayer's working evidence-verification MVP and planned Solana settlement protocol.",
 };
 
 const roles = [
@@ -31,16 +31,17 @@ export default function ProtocolPage() {
         index="01"
         label="Protocol"
         title="A checkout with a referee."
-        intro="PactLayer is a proposed Solana protocol for conditional AI-service payments. It combines stablecoin escrow, provider collateral and independent evidence checks."
+        intro="PactLayer now has a working browser-based evidence layer. A separate Solana protocol for stablecoin escrow, provider collateral, challenges and settlement remains in development."
       />
+      <StatusBanner><strong>Operational today:</strong><span>The Proof Engine applies published rules to user-supplied latency, uptime, freshness and output-hash evidence, then creates a receipt that can be independently rechecked.</span><NextLink href="/proof-engine">Open engine</NextLink></StatusBanner>
       <div className="content-section shell">
         <div className="plain-language">
           <span>In plain English</span>
-          <p>The buyer&apos;s payment is intended to remain in stablecoin escrow while the seller does the work. A verifier checks the agreed proof, then settlement follows the recorded rules.</p>
+          <p>The working engine can define and verify measurable service evidence now. Future Solana programs are intended to connect that evidence to funds, bonds, challenges and settlement.</p>
         </div>
       </div>
       <section className="content-section shell">
-        <SectionTitle index="02 / Participants" title="Clear roles. Clear responsibilities." text="The protocol separates payment, delivery and verification to reduce reliance on any single participant." />
+        <SectionTitle index="02 / Planned participants" title="Clear roles. Clear responsibilities." text="These roles describe the broader Solana protocol design. They are not represented as a live network of participants." />
         <div className="content-grid-3">
           {roles.map(([index, title, text]) => (
             <article className="content-card" key={title}>
@@ -51,7 +52,7 @@ export default function ProtocolPage() {
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Lifecycle" title="Define → bond → verify → settle." text="Every job starts with explicit terms. The blockchain enforces the result supplied by the evidence process; it cannot understand arbitrary work by itself." />
+        <SectionTitle index="03 / Target lifecycle" title="Define → bond → verify → settle." text="Define and verify are partially implemented in the public Proof Engine. Bonding, funding, challenges and settlement require undeployed Solana programs." />
         <table className="data-table">
           <caption className="sr-only">The planned PactLayer service transaction lifecycle</caption>
           <tbody>
@@ -62,7 +63,7 @@ export default function ProtocolPage() {
         </table>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="04 / Boundaries" title="Start with what machines can prove." text="PactLayer is strongest when success can be tested consistently and independently." />
+        <SectionTitle index="04 / Boundaries" title="Start with what machines can recompute." text="The current engine proves receipt consistency, not the honesty or completeness of user-supplied measurements." />
         <div className="content-grid-2">
           <article className="content-card highlight">
             <div className="card-kicker"><span>Suitable first</span><span>✓</span></div>

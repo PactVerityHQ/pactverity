@@ -5,44 +5,44 @@ import { SiteFooter, SiteHeader } from "../components/site-shell";
 const protocolSteps = [
   {
     number: "01",
-    title: "Agree the job",
-    text: "A buyer agent requests a measurable digital service and funds the job in a supported stablecoin.",
+    title: "Define the agreement",
+    text: "Set an agreement ID, service reference and explicit thresholds for latency, uptime, freshness and optional output integrity.",
   },
   {
     number: "02",
-    title: "Bond the promise",
-    text: "The provider commits performance collateral and accepts an objective service-level agreement.",
+    title: "Supply the evidence",
+    text: "Enter the measured values and optional output text. The raw output remains in the browser; only its SHA-256 digest enters the receipt.",
   },
   {
     number: "03",
-    title: "Verify delivery",
-    text: "Independent verifiers check signed evidence such as uptime, response time and output integrity.",
+    title: "Run the engine",
+    text: "PactLayer applies versioned, deterministic rules and exposes every pass, failure and unevaluated check.",
   },
   {
     number: "04",
-    title: "Settle fairly",
-    text: "Successful work is paid. Failed work can trigger a defined refund, collateral loss and a challengeable reputation record.",
+    title: "Export and re-check",
+    text: "Download the receipt, optionally sign its digest with a Solana wallet, then import it anywhere the same engine is available.",
   },
 ];
 
 const layers = [
   {
     index: "A",
-    label: "Payments",
-    title: "Stablecoin settlement",
-    text: "Buyers pay in stablecoins so service pricing and defined compensation do not depend directly on the network token price.",
+    label: "Inputs",
+    title: "Explicit evidence",
+    text: "Every verdict begins with visible thresholds and user-supplied measurements, including optional commitments to output content.",
   },
   {
     index: "B",
-    label: "Assurance",
-    title: "Objective verification",
-    text: "Verifier rules focus on evidence machines can check: latency, availability, data freshness and deterministic output.",
+    label: "Engine",
+    title: "Deterministic checks",
+    text: "Integer-based rules test latency, uptime, data freshness and SHA-256 output integrity without hidden scoring or randomness.",
   },
   {
     index: "C",
-    label: "Trust",
-    title: "Challenge-aware reputation",
-    text: "Finalised outcomes can be referenced across applications, while challenges and corrections remain visible in the record.",
+    label: "Receipt",
+    title: "Portable verification",
+    text: "A domain-separated digest protects receipt integrity; an optional Solana-wallet signature can prove authorship of that exact digest.",
   },
 ];
 
@@ -52,9 +52,9 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content">
         <div className="home-status" role="note">
-          <span>Development status</span>
-          <p>50,000,000 PACT configuration ready. Owner-signed mint creation and public sale are not live.</p>
-          <Link href="/roadmap">See launch gates <span aria-hidden="true">→</span></Link>
+          <span>Working MVP live</span>
+          <p>Deterministic evidence checks and cryptographic receipt verification are operational. The PACT mint, Solana settlement programs and public sale remain pending.</p>
+          <Link href="/proof-engine">Open Proof Engine <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -67,21 +67,21 @@ export default function Home() {
               AI agents can pay. PactLayer makes delivery accountable.
             </h1>
             <p className="hero-lede">
-              A proposed Solana protocol for performance bonds, objective
-              verification and challenge-aware reputation in AI-to-AI services.
+              A working evidence-verification MVP for measurable digital services,
+              designed to connect to a future Solana escrow, collateral and settlement layer.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" href="/protocol">
-                Explore the protocol <span aria-hidden="true">↗</span>
+              <Link className="button button-primary" href="/proof-engine">
+                Open the Proof Engine <span aria-hidden="true">↗</span>
               </Link>
               <Link className="button button-secondary" href="/whitepaper">
                 Read whitepaper
               </Link>
             </div>
-            <div className="proof-chips" aria-label="Protocol attributes">
-              <span><i aria-hidden="true" />Planned for Solana</span>
-              <span><i aria-hidden="true" />x402 integration planned</span>
-              <span><i aria-hidden="true" />Objective assurance</span>
+            <div className="proof-chips" aria-label="Product status">
+              <span><i aria-hidden="true" />Proof Engine live</span>
+              <span><i aria-hidden="true" />Portable receipts</span>
+              <span><i aria-hidden="true" />Solana settlement planned</span>
             </div>
           </div>
           <AssuranceFlow />
@@ -90,10 +90,10 @@ export default function Home() {
         <section className="section shell" id="how-it-works" aria-labelledby="how-title">
           <div className="section-heading">
             <p className="section-index">02 / How it works</p>
-            <h2 id="how-title">A defined path for every supported job.</h2>
+            <h2 id="how-title">A working verification path today.</h2>
             <p>
-              PactLayer turns a promise between autonomous services into a
-              verifiable agreement with defined evidence and consequences.
+              The public engine turns explicit service terms and supplied evidence
+              into a portable receipt whose result and digest can be recomputed.
             </p>
           </div>
           <div className="process-grid">
@@ -110,11 +110,11 @@ export default function Home() {
         <section className="section section-blue" aria-labelledby="stack-title">
           <div className="shell">
             <div className="section-heading section-heading-inverse">
-              <p className="section-index">03 / Protocol stack</p>
-              <h2 id="stack-title">Payments move value. Assurance creates trust.</h2>
+              <p className="section-index">03 / Verification stack</p>
+              <h2 id="stack-title">Inspect the inputs. Recompute the outcome.</h2>
               <p>
-                The system separates customer funds from the network token, so
-                protection stays stable while participants remain accountable.
+                The live MVP does not move funds. It exposes a deterministic evidence
+                layer that future escrow and settlement programs can consume.
               </p>
             </div>
             <div className="layer-grid">
@@ -167,11 +167,11 @@ export default function Home() {
 
         <section className="closing-band">
           <div className="shell closing-inner">
-            <p className="section-index">Build with confidence</p>
-            <h2>Give autonomous commerce consequences.</h2>
+            <p className="section-index">Test the working technology</p>
+            <h2>Create a verifiable service receipt now.</h2>
             <div className="closing-actions">
-              <Link className="button button-lime" href="/developers">Developer overview</Link>
-              <Link className="button button-dark" href="/roadmap">View the roadmap</Link>
+              <Link className="button button-lime" href="/proof-engine">Open Proof Engine</Link>
+              <Link className="button button-dark" href="/developers">Developer overview</Link>
             </div>
           </div>
         </section>

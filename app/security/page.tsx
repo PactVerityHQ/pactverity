@@ -3,7 +3,7 @@ import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../component
 
 export const metadata: Metadata = {
   title: "Security",
-  description: "PactLayer planned security model, PACT authority disclosures and launch requirements.",
+  description: "PactLayer Proof Engine security boundary, planned protocol security model, PACT authority disclosures and launch requirements.",
 };
 
 export default function SecurityPage() {
@@ -13,10 +13,19 @@ export default function SecurityPage() {
         index="07"
         label="Security"
         title="Trust requires evidence here too."
-        intro="PactLayer will not call itself audited, decentralised or production-ready until those claims can be linked to public evidence."
+        intro="Proof Engine v1 is operational but unaudited. PactLayer will not call its Solana protocol audited, decentralised or production-ready until those claims can be linked to public evidence."
         aside={<div className="page-hero-aside"><span>Audit</span><strong>No completed audit</strong><i aria-hidden="true" /><span>Bug bounty</span><strong>Not open</strong><i aria-hidden="true" /><span>Mainnet protocol</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Current status:</strong><span>The PACT mint is selected but not created, and no production protocol or sale program exists. Do not send funds to any address claiming otherwise.</span></StatusBanner>
+      <StatusBanner tone="dark"><strong>Current status:</strong><span>The stateless browser engine moves no funds and stores no receipt database. It has not received an independent security audit. The PACT mint is not created, and no settlement or sale program exists.</span></StatusBanner>
+
+      <section className="content-section shell">
+        <SectionTitle index="00 / Live MVP boundary" title="Receipt integrity is not evidence truth." text="The engine strict-parses imported receipts, re-runs the checks, recomputes the digest and validates an optional wallet signature." />
+        <div className="content-grid-3">
+          <article className="content-card highlight"><div className="card-kicker"><span>Local</span><span>✓</span></div><h3>No funds or transaction</h3><p>Creating and verifying a receipt happens in the browser. Optional wallet signing is an off-chain message signature and costs no SOL.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>Integrity</span><span>SHA-256</span></div><h3>Recomputable receipt</h3><p>The digest protects the recorded payload from undetected change under the published engine version. Receipts contain user-supplied data.</p></article>
+          <article className="content-card blue"><div className="card-kicker"><span>Limit</span><span>!</span></div><h3>No trusted oracle yet</h3><p>The engine cannot prove honest collection, completeness, trusted time or real-world delivery. Independent evidence collection is a future layer.</p></article>
+        </div>
+      </section>
 
       <section className="content-section shell">
         <SectionTitle index="01 / Threat model" title="Assume every layer can fail." text="Security work must cover smart contracts, economic incentives, evidence systems, wallets, infrastructure and governance." />
