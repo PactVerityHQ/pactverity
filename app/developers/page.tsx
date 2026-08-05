@@ -80,7 +80,7 @@ export default function DevelopersPage() {
             <tr><th scope="row">Receipt API beta</th><td>Operational</td><td>Bounded, stateless receipt creation and verification plus a public known-answer health check.</td></tr>
             <tr><th scope="row">Scenario simulator</th><td>Operational</td><td>Runs reproducible synthetic workloads. Its nominal value is neither TVL nor customer or historical transaction volume.</td></tr>
             <tr><th scope="row">Solana programs</th><td>Not deployed</td><td>Planned job registry, escrow, provider bonds, verifier stake, challenges, settlement, refunds and fees.</td></tr>
-            <tr><th scope="row">PVTY mint</th><td>Live on mainnet</td><td>50,000,000 fixed supply; mint and freeze authorities removed; full supply held by the published treasury token account.</td></tr>
+            <tr><th scope="row">PVTY mint</th><td>Live on mainnet</td><td>50,000,000 fixed supply; mint and freeze authorities removed; current distribution is publicly visible on-chain.</td></tr>
             <tr><th scope="row">PVTY DEX gateway</th><td>Operational</td><td>Read-only Jupiter route detection plus official links to independent Jupiter and Raydium swap interfaces.</td></tr>
             <tr><th scope="row">SDK, workers and indexer</th><td>Planned</td><td>Future transaction helpers, independent observations, evidence adapters and searchable on-chain views.</td></tr>
           </tbody>

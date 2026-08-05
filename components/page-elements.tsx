@@ -28,8 +28,8 @@ export function PageHero({ index, label, title, intro, aside }: {
       </div>
       {aside ?? (
         <div className="page-hero-aside">
-          <span>Evidence stack</span><strong>Operational MVP</strong><i aria-hidden="true" />
-          <span>Solana settlement</span><strong>Not deployed</strong>
+          <span>Project status</span><strong>Live public MVP</strong><i aria-hidden="true" />
+          <span>PVTY token</span><strong>Live on Solana</strong>
         </div>
       )}
     </section>

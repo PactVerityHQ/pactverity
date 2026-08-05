@@ -19,7 +19,7 @@ export const TOKEN_CONFIG = {
     "https://pactverity.com/token/metadata.json",
   mint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
   purchase: {
-    state: "dex_route_gated",
+    state: "independent_dex_gateway_live",
     quoteAsset: "SOL",
     referenceUsdPrice: "market quote",
     mechanism: "Independent Jupiter or Raydium liquidity route",

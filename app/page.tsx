@@ -52,8 +52,8 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content">
         <div className="home-status" role="note">
-          <span>Operational technology</span>
-          <p>Proof Engine v1, the receipt API beta and simulator are live. The 50,000,000 fixed PVTY supply is finalized on Solana with mint and freeze authorities removed. DEX buying activates automatically when independent liquidity is detected.</p>
+          <span>Project live</span>
+          <p>PactVerity&apos;s public MVP, Proof Engine v1, receipt API beta and simulator are operational. The 50,000,000 fixed PVTY supply is finalized on Solana, and the official DEX gateway reports current route availability.</p>
           <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
@@ -67,7 +67,7 @@ export default function Home() {
               AI agents can pay. PactVerity makes delivery accountable.
             </h1>
             <p className="hero-lede">
-              A working evidence-verification MVP for measurable digital services,
+              A live evidence-verification MVP for measurable digital services,
               designed to connect to a future Solana escrow, collateral and settlement layer.
             </p>
             <div className="hero-actions">
@@ -144,12 +144,12 @@ export default function Home() {
         <section className="section shell token-preview" aria-labelledby="token-title">
           <div className="token-preview-copy">
             <p className="section-index">05 / Network token</p>
-            <h2 id="token-title">Utility before liquidity.</h2>
+            <h2 id="token-title">A live token with developing utility.</h2>
             <p>
               The PactVerity token is intended to become slashable working collateral
               for providers and verifiers—not as the payment customers are
               forced to use. PVTY now has a verified 50 million fixed supply on Solana;
-              buyers may use independent DEX liquidity when a live route is available.
+              buyers can access independent DEX liquidity through the official gateway whenever an executable route is available.
             </p>
             <p>SOL can be exchanged for PVTY through Raydium or Jupiter when liquidity is active. Supported stablecoins remain planned for paying for PactVerity-protected services. These are separate flows.</p>
             <Link className="text-link" href="/token">

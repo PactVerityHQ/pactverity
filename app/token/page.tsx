@@ -14,7 +14,7 @@ const allocations = [
   ["15% · 7.5M", "Core contributors", "Proposed 12-month cliff followed by 48 months linear vesting: 60 months total from grant date."],
   ["10% · 5M", "Protocol treasury", "Proposed time-locking with publicly disclosed wallets and multisignature controls."],
   ["5% · 2.5M", "Security and audits", "Proposed reserve for reviews, monitoring, research and responsible disclosure."],
-  ["5% · 2.5M", "Community and liquidity", "Only after live utility; no promise of a price floor, resale market or exchange listing."],
+  ["5% · 2.5M", "Community and liquidity", "Proposed support for transparent market liquidity and community participation; no promise of a price floor, listing or resale demand."],
 ];
 
 export default function TokenPage() {
@@ -67,7 +67,7 @@ export default function TokenPage() {
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="04 / Availability" title="The DEX buying gateway is ready." text="Buyers can exchange SOL for PVTY through independent Raydium or Jupiter liquidity. The official gateway activates its purchase links only when a current route is detected." />
+        <SectionTitle index="04 / Availability" title="PVTY is live. The DEX gateway is operational." text="Buyers access independent Raydium liquidity from the official gateway, while Jupiter access activates when its independent quote service detects an executable route." />
         <div className="content-grid-2">
           <div className="token-status-card"><div className="status-line"><span className="status-dot" aria-hidden="true" />Verified token facts</div><dl><div><dt>Network</dt><dd>Solana mainnet</dd></div><div><dt>Symbol / decimals</dt><dd>PVTY / 9</dd></div><div><dt>Finalized supply</dt><dd>50,000,000</dd></div><div><dt>Official mint</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div><div><dt>Mint authority</dt><dd>Permanently removed</dd></div><div><dt>Freeze authority</dt><dd>None</dd></div><div><dt>Owner wallet</dt><dd className="wallet-value">6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck</dd></div><div><dt>PVTY treasury token account</dt><dd className="wallet-value">B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD</dd></div><div><dt>Buying method</dt><dd>Independent DEX</dd></div><div><dt>Price</dt><dd>Live market quote</dd></div></dl><p className="status-note">Only the complete mint address identifies official PVTY. Route availability and price depend on current independent liquidity.</p></div>
           <div><h3 className="large-card-title">How to buy PVTY with SOL</h3><p className="large-copy">The official gateway checks for a current SOL-to-PVTY route. When liquidity is detected, a buyer opens Jupiter or Raydium, pastes the full canonical mint, reviews output, fees, slippage and price impact, then approves the swap in their own wallet. PactVerity never needs the buyer&apos;s recovery phrase or private key.</p><NextLink href="/buy">Open the official buying gateway</NextLink></div>

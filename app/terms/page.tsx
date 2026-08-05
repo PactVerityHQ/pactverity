@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { PageFrame, PageHero } from "../../components/page-elements";
 
-export const metadata: Metadata = { title: "Terms", description: "Terms for PactVerity's operational off-chain evidence tools, synthetic simulator and undeployed Solana and token concepts." };
+export const metadata: Metadata = { title: "Terms", description: "Terms for the live PactVerity website, operational evidence tools, finalized PVTY token and independent DEX access." };
 
 export default function TermsPage() {
   return (
     <PageFrame>
-      <PageHero index="11" label="Terms" title="Terms for an early product website." intro="This website includes Proof Engine v1, a public Receipt API beta, a deterministic simulator, the finalized fixed-supply PVTY mint and an independent-liquidity DEX gateway. The broader Solana settlement layer is not live." />
+      <PageHero index="11" label="Terms" title="Terms for the live PactVerity project." intro="This public website includes Proof Engine v1, a Receipt API beta, a deterministic simulator, the finalized fixed-supply PVTY mint and an independent-liquidity DEX gateway. Automated custody and settlement are separate developing capabilities." />
       <article className="content-section shell legal-copy">
         <p><strong>Last updated: 4 August 2026.</strong></p>
         <h2>Informational purpose</h2>

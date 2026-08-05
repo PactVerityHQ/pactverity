@@ -61,7 +61,7 @@ export async function GET() {
       checkedAt,
       source: "Jupiter quote API",
       testQuote: null,
-      note: "The independent route check is temporarily unavailable. Purchase links remain locked as a safety measure.",
+      note: "The independent Jupiter route check is temporarily unavailable. Jupiter access remains disabled, while buyers can still open Raydium and verify the official mint and pool directly.",
     }, 200, "no-store");
   }
 }

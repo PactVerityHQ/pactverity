@@ -12,8 +12,8 @@ export default function RisksPage() {
       <PageHero
         index="09"
         label="Risk disclosure"
-        title="Future participation could result in total loss."
-        intro="Proof Engine v1, the public Receipt API beta, simulator, fixed-supply PVTY mint and liquidity-gated DEX gateway are live. The broader Solana settlement layer remains undeployed."
+        title="Participation can result in total loss."
+        intro="The PactVerity public MVP, Proof Engine v1, Receipt API beta, simulator, fixed-supply PVTY mint and official DEX gateway are live. Automated service custody and settlement remain developing capabilities."
       />
       <article className="content-section shell legal-copy">
         <h2>Proof Engine and API limitation</h2>

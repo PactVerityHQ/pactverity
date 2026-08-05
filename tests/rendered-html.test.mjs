@@ -373,7 +373,7 @@ test("publishes the working Proof Engine without overstating the protocol", asyn
     homeResponse.text(), engineResponse.text(), casesResponse.text(), roadmapResponse.text(),
   ]);
 
-  assert.match(homeHtml, /Operational technology/i);
+  assert.match(homeHtml, /Project live/i);
   assert.match(homeHtml, /Proof Engine live/i);
   assert.match(engineHtml, /Evidence in\. Verifiable receipt out\./i);
   assert.match(engineHtml, /does not independently monitor a service/i);

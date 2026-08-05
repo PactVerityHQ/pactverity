@@ -61,7 +61,7 @@ export async function GET() {
         ownerMintSigning: "permanently_disabled",
         metadataMigrationSigning: "owner_only",
         primarySale: "not_offered",
-        dexMarketGateway: "liquidity_gated",
+        dexMarketGateway: "live_with_route_detection",
       },
       custody: "none",
       actualFundsMovedUsd: "0.00",

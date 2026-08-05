@@ -79,7 +79,7 @@ export function SiteFooter() {
       <div className="shell footer-main">
         <div>
           <Brand />
-          <p>Operational evidence verification, public receipt API beta and transparent activity ledger, with the Solana settlement layer not yet deployed.</p>
+          <p>A live public evidence-verification project with an operational Proof Engine, Receipt API beta, activity ledger and finalized PVTY token on Solana.</p>
         </div>
         <div className="footer-nav">
           <div>
@@ -110,8 +110,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="shell footer-bottom">
-        <span>© 2026 PactVerity. Proof Engine, API beta and simulator operational.</span>
-        <span>PVTY fixed supply is live on Solana. DEX routes depend on current independent liquidity.</span>
+        <span>© 2026 PactVerity. Live public MVP and operational evidence stack.</span>
+        <span>PVTY is live on Solana. Current DEX availability is verified on the official Buy page.</span>
       </div>
     </footer>
   );

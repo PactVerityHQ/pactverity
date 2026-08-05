@@ -34,8 +34,8 @@
       "prefundedAddressRecovery": "passed",
       "duplicateFinalization": "rejected without changing verified supply"
     },
-    "mainnetStatus": "Finalized at the canonical mint on 4 August 2026 with exactly 50,000,000 PVTY; mint and freeze authorities are removed and the full supply remains in the published treasury token account.",
-    "truthBoundary": "The mint is live on mainnet. The local-validator checks described here apply to the separate, undeployed sale and escrow candidates; they are not evidence of a live sale, customer funds or production settlement."
+    "mainnetStatus": "Finalized at the canonical mint on 4 August 2026 with exactly 50,000,000 PVTY; the initial supply was delivered to the published treasury token account and mint and freeze authorities are removed.",
+    "truthBoundary": "The mint is live on mainnet and current balances are independently visible on-chain. The local-validator checks described here apply to separate, undeployed direct-sale and escrow candidates; current market access uses independent DEX liquidity and is not evidence of customer funds or production settlement."
   },
   "programs": [
     {

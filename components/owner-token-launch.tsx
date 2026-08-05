@@ -178,11 +178,11 @@ function errorMessage(error: unknown) {
   return "The Solana action did not complete.";
 }
 
-function isCleanTreasuryAccount(data: Token, owner: string, mint: string, amount: bigint) {
+function isCleanTreasuryAccount(data: Token, owner: string, mint: string, amount: bigint | null) {
   return (
     String(data.owner) === owner &&
     String(data.mint) === mint &&
-    data.amount === amount &&
+    (amount === null || data.amount === amount) &&
     data.state === AccountState.Initialized &&
     !isSome(data.delegate) &&
     data.delegatedAmount === 0n &&
@@ -305,9 +305,9 @@ async function inspectMint(client: PactVerityClient, mintValue: string): Promise
   const tokenAccount = await fetchMaybeToken(client.rpc, treasuryAta, { commitment: "finalized" });
   if (
     !tokenAccount.exists ||
-    !isCleanTreasuryAccount(tokenAccount.data, TOKEN_CONFIG.ownerWallet, mintValue, TOTAL_SUPPLY_RAW)
+    !isCleanTreasuryAccount(tokenAccount.data, TOKEN_CONFIG.ownerWallet, mintValue, null)
   ) {
-    return { phase: "invalid", mint: mintValue, reason: "The clean, initialized treasury account does not hold the complete verified supply." };
+    return { phase: "invalid", mint: mintValue, reason: "The published treasury token account does not match the expected mint, owner or safety settings." };
   }
   const currentName = cleanMetadataText(metadata.name);
   const currentSymbol = cleanMetadataText(metadata.symbol);
@@ -565,7 +565,7 @@ export function OwnerTokenLaunch() {
         const verified = { ...record, stage: "verified" as const };
         saveRecord(verified);
         setRecord(verified);
-        setStatus("Verified from Solana: exactly 50,000,000 PVTY exist, both token authorities are removed and the treasury account holds the full supply.");
+        setStatus("Verified from Solana: exactly 50,000,000 PVTY exist, both token authorities are removed and the published treasury account remains valid. Current distribution is visible on-chain.");
       } else if (next.phase === "metadata-migration") {
         setStatus(`Supply and authorities are verified. Approve the metadata-only migration from ${next.currentName} / ${next.currentSymbol} to ${TOKEN_CONFIG.name} / ${TOKEN_CONFIG.symbol}.`);
       } else if (next.phase === "ready") {
@@ -1062,7 +1062,7 @@ export function OwnerTokenLaunch() {
       {chainState.phase === "metadata-migration" ? (
         <div className="launch-gate" role="status">
           <strong>Official-domain metadata update ready</strong>
-          <p>The fixed supply, treasury balance and removed token authorities are verified. This owner-signed action publishes {TOKEN_CONFIG.name} / {TOKEN_CONFIG.symbol} with the official PactVerity.com metadata URL. It cannot alter supply, balances or token authorities.</p>
+          <p>The fixed supply and removed token authorities are verified. This owner-signed action publishes {TOKEN_CONFIG.name} / {TOKEN_CONFIG.symbol} with the official PactVerity.com metadata URL. It cannot alter supply, holder balances or token authorities.</p>
           <button className="button button-primary launch-button" type="button" onClick={() => void migrateMetadata()} disabled={busy || !ownerConnected}>
             {busy ? "Updating metadata…" : "Publish official metadata URL"}
           </button>

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../../components/page-elements";
 
 export const metadata: Metadata = {
-  title: "Solana audit candidate",
-  description: "Inspect PactVerity's selected Solana sale and service-escrow source files, reserved program identities, SBF hashes and published summary of isolated local-validator checks.",
+  title: "Solana settlement development",
+  description: "Inspect PactVerity's historical direct-sale candidate and developing service-escrow source, reserved identities, SBF hashes and isolated local-validator checks.",
   openGraph: {
-    title: "PactVerity Solana audit candidate",
+    title: "PactVerity Solana settlement development",
     description: "Two compiled Solana programs with selected public source and a published summary of local-validator checks. Devnet, audit and mainnet deployment remain pending.",
   },
 };
@@ -34,15 +34,15 @@ export default function SolanaTechnologyPage() {
     <PageFrame>
       <PageHero
         index="01.4"
-        label="Solana build"
-        title="Two programs. Published for review."
-        intro="PactVerity has published selected Rust source files for an atomic fixed-inventory PVTY-for-SOL sale and a stablecoin service escrow. The prior-brand candidates compiled to Solana SBF and loaded on an isolated Agave validator. The renamed source must be rebuilt and independently audited before any public deployment."
+        label="Solana development"
+        title="Public source with exact boundaries."
+        intro="PactVerity has published selected Rust source for a historical fixed-inventory direct-sale candidate and a developing stablecoin service escrow. PVTY buying now uses independent DEX liquidity; the direct-sale candidate is not deployed or used for purchases."
         aside={<div className="page-hero-aside"><span>Branded rebuild</span><strong>Pending</strong><i aria-hidden="true" /><span>Prior local runtime</span><strong>Passed</strong><i aria-hidden="true" /><span>Independent audit</span><strong>Pending</strong></div>}
       />
       <StatusBanner tone="dark"><strong>Exact boundary:</strong><span>The fixed PVTY mint and independent-liquidity DEX gateway are live. The historical sale candidate and planned escrow program remain local-validator release candidates—not devnet or mainnet deployments. Service and escrow volume remains $0.</span><a href="/solana-source/v0.1/manifest.json">Open machine-readable manifest</a></StatusBanner>
 
       <section className="content-section shell">
-        <SectionTitle index="01 / Sale program" title="Atomic SOL in. PVTY out—or everything rolls back." text="The sale program never mints. It can release only fixed PVTY inventory deposited into its PDA vault after verifying the selected 50 million supply, 9 decimals and removed token authorities." />
+        <SectionTitle index="01 / Historical direct-sale candidate" title="Retained as technical evidence—not a buying route." text="This local candidate never minted PVTY and is not deployed. Current market access is through independent Raydium/Jupiter liquidity from the official buying gateway." />
         <div className="content-grid-3">
           <article className="content-card highlight"><div className="card-kicker"><span>Atomic path</span><span>✓</span></div><h3>One transaction</h3><p>A successful instruction transfers buyer SOL directly to the immutable treasury and PVTY from the program vault to the buyer. Any later failure reverses the complete transaction.</p></article>
           <article className="content-card blue"><div className="card-kicker"><span>Buyer limits</span><span>✓</span></div><h3>Minimum output and caps</h3><p>Checked integer arithmetic, buyer-selected minimum output, per-wallet limits, a total inventory ceiling and explicit start/end times constrain the release.</p></article>
@@ -66,7 +66,7 @@ export default function SolanaTechnologyPage() {
             <caption className="sr-only">Local Solana audit-candidate build record</caption>
             <thead><tr><th scope="col">Artifact</th><th scope="col">Reserved identity / SHA-256</th><th scope="col">Observed local result</th></tr></thead>
             <tbody>
-              <tr><th scope="row">PVTY mint ceremony</th><td><code className="technical-hash">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</code><br /><small>Immutable legacy seed</small><br /><code>pactlayer-pact-v1</code></td><td>Finalized on Solana mainnet on 4 August 2026: 50,000,000 PVTY, 9 decimals, full supply in the published treasury token account, and mint and freeze authorities removed.</td></tr>
+              <tr><th scope="row">PVTY mint ceremony</th><td><code className="technical-hash">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</code><br /><small>Immutable legacy seed</small><br /><code>pactlayer-pact-v1</code></td><td>Finalized on Solana mainnet on 4 August 2026: 50,000,000 PVTY, 9 decimals, initial delivery to the published treasury token account, and permanent removal of mint and freeze authorities.</td></tr>
               <tr><th scope="row">PVTY sale</th><td><code className="technical-hash">CeMivF2Rn4mNuXDVFu9FRFMLcT4st4QXZsigXFGoQs3V</code><br /><code>Renamed source rebuild pending</code></td><td>The prior-brand 378,976-byte SBF candidate passed 16/16 model checks and local-validator purchase and rollback tests. That binary is not represented as the current PactVerity build.</td></tr>
               <tr><th scope="row">Service escrow</th><td><code className="technical-hash">94w1hmUSaDyJYNb2EJyA5wGcccEvpF2nfqVqaBAKqiLU</code><br /><code>Renamed source rebuild pending</code></td><td>The prior-brand 559,248-byte SBF candidate passed 9/9 state-model checks and loaded locally. The bootstrap account metadata was simulated without a valid owner signature.</td></tr>
             </tbody>
