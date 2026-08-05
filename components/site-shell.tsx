@@ -6,6 +6,7 @@ const mobileNavItems = [
   ["Protocol", "/protocol"],
   ["Technology", "/technology"],
   ["Proof Engine", "/proof-engine"],
+  ["Public activity", "/activity"],
   ["Use cases", "/use-cases"],
   ["Token", "/token"],
   ["How to buy", "/buy"],
@@ -34,6 +35,7 @@ export function SiteHeader() {
             <Link href="/protocol">Protocol</Link>
             <Link href="/technology">Technology</Link>
             <Link href="/proof-engine">Proof Engine</Link>
+            <Link href="/activity">Public activity</Link>
             <div className="nav-group">
               <Link href="/token">Token</Link>
               <div className="nav-dropdown">
@@ -77,7 +79,7 @@ export function SiteFooter() {
       <div className="shell footer-main">
         <div>
           <Brand />
-          <p>Operational evidence verification and public receipt API beta, with the Solana settlement layer not yet deployed.</p>
+          <p>Operational evidence verification, public receipt API beta and transparent activity ledger, with the Solana settlement layer not yet deployed.</p>
         </div>
         <div className="footer-nav">
           <div>
@@ -91,6 +93,7 @@ export function SiteFooter() {
           <div>
             <p>Resources</p>
             <Link href="/proof-engine">Proof Engine</Link>
+            <Link href="/activity">Public activity</Link>
             <Link href="/use-cases">Use cases</Link>
             <Link href="/whitepaper">Whitepaper</Link>
             <Link href="/developers">Developers</Link>

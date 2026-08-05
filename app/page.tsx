@@ -81,6 +81,7 @@ export default function Home() {
             <div className="proof-chips" aria-label="Product status">
               <span><i aria-hidden="true" />Proof Engine live</span>
               <span><i aria-hidden="true" />Receipt API beta live</span>
+              <span><i aria-hidden="true" />Public receipt ledger live</span>
               <span><i aria-hidden="true" />Scale simulator live</span>
             </div>
           </div>
@@ -91,7 +92,7 @@ export default function Home() {
           <article className="metric-simulated"><span>Simulated nominal protected volume</span><strong>$25.0M</strong><small>250,000 synthetic agreements × $100</small></article>
           <article className="metric-actual"><span>Actual service / escrow volume</span><strong>$0</strong><small>No live custody, settlement or sale program</small></article>
           <article><span>Default deterministic checks</span><strong>1.0M</strong><small>Four rules per synthetic agreement</small></article>
-          <article><span>Public execution surfaces</span><strong>3</strong><small>Browser engine · API beta · simulator</small></article>
+          <article><span>Public execution surfaces</span><strong>4</strong><small>Browser engine · API beta · activity ledger · simulator</small></article>
           <p><strong>Simulation only.</strong> $25.0M is reproducible model input—not TVL, revenue, customer activity, adoption, funds secured or historical funds moved.</p>
         </section>
 
@@ -179,6 +180,7 @@ export default function Home() {
             <h2>Create a verifiable service receipt now.</h2>
             <div className="closing-actions">
               <Link className="button button-lime" href="/proof-engine">Open Proof Engine</Link>
+              <Link className="button button-dark" href="/activity">View public activity</Link>
               <Link className="button button-dark" href="/developers">Developer overview</Link>
             </div>
           </div>

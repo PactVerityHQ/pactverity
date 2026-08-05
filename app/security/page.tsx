@@ -13,10 +13,18 @@ export default function SecurityPage() {
         index="07"
         label="Security"
         title="Trust requires evidence here too."
-        intro="Proof Engine v1, a public stateless Receipt API beta and a deterministic scenario simulator are operational but unaudited. PactVerity will not call a Solana protocol audited, decentralised or production-ready until it is deployed and those claims can be linked to public evidence."
-        aside={<div className="page-hero-aside"><span>Audit</span><strong>No completed audit</strong><i aria-hidden="true" /><span>Bug bounty</span><strong>Not open</strong><i aria-hidden="true" /><span>Mainnet protocol</span><strong>Not deployed</strong></div>}
+        intro="Proof Engine v1, a public Receipt API beta and a deterministic scenario simulator are operational. An internal security review and external-audit package are published; independent assurance remains pending and will never be implied before an external report exists."
+        aside={<div className="page-hero-aside"><span>Internal review</span><strong>Published</strong><i aria-hidden="true" /><span>Independent audit</span><strong>Pending</strong><i aria-hidden="true" /><span>Mainnet protocol</span><strong>Not deployed</strong></div>}
       />
       <StatusBanner tone="dark"><strong>Current status:</strong><span>The fixed 50 million PVTY supply is finalized with mint and freeze authorities removed. The browser engine, API beta and simulator move no service funds. Unaudited sale and escrow candidates passed isolated local execution but are not deployed to devnet or mainnet.</span></StatusBanner>
+
+      <section className="content-section shell">
+        <SectionTitle index="00 / Review evidence" title="Review what was tested—and who tested it." text="The internal review documents the current controls and known limitations. The audit request defines the exact work an independent firm must complete." />
+        <div className="content-grid-2">
+          <article className="content-card highlight"><div className="card-kicker"><span>Published</span><span>✓</span></div><h3>Internal security review</h3><p>Review scope, automated verification, limitations and outstanding risks are published without presenting team work as independent assurance.</p><p><a className="text-link" href="/security/internal-review-v1.md">Read internal review <span aria-hidden="true">→</span></a></p></article>
+          <article className="content-card blue"><div className="card-kicker"><span>Audit-ready</span><span>RFP</span></div><h3>Independent audit package</h3><p>The requested scope covers the web verification stack, API, data minimisation and all value-bearing Solana candidates before deployment.</p><p><a className="text-link" href="/security/independent-audit-rfp.md">Read audit request <span aria-hidden="true">→</span></a></p></article>
+        </div>
+      </section>
 
       <section className="content-section shell">
         <SectionTitle index="00 / Live off-chain boundary" title="Receipt integrity is not evidence truth." text="The browser engine and Receipt API beta strict-parse receipt data, re-run the checks, recompute the digest and validate an optional wallet signature. The API processes submitted JSON through hosting infrastructure; it does not turn supplied evidence into an independent measurement." />

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const baseUrl = "https://pactverity.com";
-const routes = ["", "/protocol", "/technology", "/technology/solana", "/proof-engine", "/use-cases", "/token", "/buy", "/roadmap", "/whitepaper", "/developers", "/security", "/faq", "/about", "/risks", "/privacy", "/terms"];
+const routes = ["", "/protocol", "/technology", "/technology/solana", "/proof-engine", "/activity", "/use-cases", "/token", "/buy", "/roadmap", "/whitepaper", "/developers", "/security", "/faq", "/about", "/risks", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

@@ -1,0 +1,1 @@
+CREATE INDEX `public_receipt_events_submitted_at_idx` ON `public_receipt_events` (`submitted_at`);

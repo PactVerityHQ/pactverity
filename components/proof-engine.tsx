@@ -126,6 +126,8 @@ export function ProofEngine() {
   const [verifyText, setVerifyText] = useState("");
   const [verification, setVerification] = useState<ReceiptVerification | null>(null);
   const [verifyBusy, setVerifyBusy] = useState(false);
+  const [publishBusy, setPublishBusy] = useState(false);
+  const [publishStatus, setPublishStatus] = useState("");
 
   const connectedAddress = connected ? String(connected.account.address) : null;
 
@@ -162,6 +164,7 @@ export function ProofEngine() {
         },
       });
       setReceipt(nextReceipt);
+      setPublishStatus("");
     } catch (error) {
       setReceipt(null);
       setEngineError(errorText(error));
@@ -196,11 +199,32 @@ export function ProofEngine() {
       const checked = await verifyReceipt(signed);
       if (!checked.valid || checked.signatureStatus !== "valid") throw new Error("The returned wallet signature could not be verified.");
       setReceipt(signed);
+      setPublishStatus("");
       setCopyStatus("Solana wallet signature verified and added to the receipt.");
     } catch (error) {
       setEngineError(errorText(error));
     } finally {
       setEngineBusy(false);
+    }
+  }
+
+  async function publishReceiptSummary() {
+    if (!receipt) return;
+    setPublishBusy(true);
+    setPublishStatus("");
+    try {
+      const response = await fetch("/api/v1/public-receipts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(receipt),
+      });
+      const body = await response.json() as { ok?: boolean; publication?: { stored?: boolean }; error?: string };
+      if (!response.ok || !body.ok) throw new Error(body.error ?? "Publication failed.");
+      setPublishStatus(body.publication?.stored === false ? "This receipt is already in the public ledger." : "Anonymous receipt summary published to the public ledger.");
+    } catch (error) {
+      setPublishStatus(errorText(error));
+    } finally {
+      setPublishBusy(false);
     }
   }
 
@@ -314,6 +338,12 @@ export function ProofEngine() {
                 <button className="button button-dark" type="button" onClick={() => void copyReceipt()}>Copy JSON</button>
               </div>
               {copyStatus ? <p className="proof-copy-status" role="status">{copyStatus}</p> : null}
+              <div className="proof-publish-box">
+                <strong>Optional public usage proof</strong>
+                <p>Publish only the receipt hash, outcome, engine version, check counts, signature status and timestamps. Agreement, evidence and wallet details are omitted.</p>
+                <button className="button button-secondary" type="button" onClick={() => void publishReceiptSummary()} disabled={publishBusy}>{publishBusy ? "Publishing…" : "Publish anonymous summary"}</button>
+                {publishStatus ? <p className="proof-copy-status" role="status">{publishStatus}</p> : null}
+              </div>
               <div className="proof-wallet-box">
                 <div><span>Optional wallet proof</span><strong>{receipt.walletSignature ? "Signature verified" : "Unsigned receipt"}</strong></div>
                 {receipt.walletSignature ? (
