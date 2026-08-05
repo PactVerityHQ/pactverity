@@ -33,7 +33,7 @@ export default function TokenPage() {
         <div className="content-grid-3">
           <article className="content-card highlight"><div className="card-kicker"><span>Mint authority</span><span>✓</span></div><h3>Permanently removed</h3><p>No wallet can create additional PVTY. The finalized supply is exactly 50,000,000.</p></article>
           <article className="content-card highlight"><div className="card-kicker"><span>Freeze authority</span><span>✓</span></div><h3>Permanently removed</h3><p>No issuer authority can freeze a holder’s standard SPL token account.</p></article>
-          <article className="content-card"><div className="card-kicker"><span>Metadata</span><span>Temporary</span></div><h3>Branding remains updateable</h3><p>The metadata authority can update the name, description, image link and website; it cannot mint or freeze PVTY. It will not be made immutable until the logo and metadata are stored at a permanent content address.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>Metadata</span><span>Updated</span></div><h3>PactVerity / PVTY is official</h3><p>On-chain metadata now publishes PactVerity, PVTY, pactverity.com and the official token image. Third-party indexes may temporarily retain the former PactLayer / PACT label while their manual review completes. The mint address is unchanged.</p></article>
         </div>
       </section>
       <section className="content-section shell">

@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+const CANONICAL_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
+
 const mobileNavItems = [
   ["Protocol", "/protocol"],
   ["Technology", "/technology"],
@@ -54,6 +56,17 @@ export function SiteHeader() {
           </details>
         </div>
       </header>
+      <aside className="identity-notice" aria-label="Official PVTY token identity">
+        <div className="shell identity-notice-inner">
+          <strong>Official token identity</strong>
+          <p>
+            PactVerity / PVTY replaces the former PactLayer / PACT branding. No new token was created: this is the same Solana token and the canonical mint has not changed. On-chain metadata is updated; some third-party indexes may temporarily show the former name.
+          </p>
+          <a href={`https://explorer.solana.com/address/${CANONICAL_MINT}`} target="_blank" rel="noopener noreferrer">
+            Verify the unchanged mint <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
     </>
   );
 }
