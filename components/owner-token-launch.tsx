@@ -1103,7 +1103,7 @@ export function OwnerTokenLaunch() {
       <p className="launch-status" role="status" aria-live="polite">{displayedStatus}</p>
       <div className="launch-warning">
         <strong>This creates the token—not a sale.</strong>
-        <p>This one-time console reads and broadcasts through PactVerity&apos;s restricted same-site Solana relay. Every request is limited to the published owner, mint, metadata and treasury accounts, and each signed transaction must cryptographically match the exact published mint ceremony before broadcast. The relay never receives a wallet secret. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. The public SOL purchase function remains locked until a verified atomic sale program, funded PVTY vault, independent audit and complete operator and participation terms are published. After minting, the verified mint must be republished across every public token page before any purchase can open.</p>
+        <p>This one-time console reads and broadcasts through PactVerity&apos;s restricted same-site Solana relay. Every request is limited to the published owner, mint, metadata and treasury accounts, and each signed transaction must cryptographically match the exact published mint ceremony before broadcast. The relay never receives a wallet secret. If final verification is unavailable or ambiguous, stop and use the recovery address to reconcile finalized state—never start a second mint. PVTY market buying uses independent DEX liquidity and the full verified mint must appear across every public purchase surface.</p>
       </div>
     </div>
   );

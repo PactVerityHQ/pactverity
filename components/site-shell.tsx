@@ -111,7 +111,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>© 2026 PactVerity. Proof Engine, API beta and simulator operational.</span>
-        <span>PVTY fixed supply is live on Solana. Public purchase remains disabled.</span>
+        <span>PVTY fixed supply is live on Solana. DEX routes depend on current independent liquidity.</span>
       </div>
     </footer>
   );

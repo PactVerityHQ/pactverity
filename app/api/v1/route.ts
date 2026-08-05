@@ -12,6 +12,8 @@ export function GET() {
       health: "/api/v1/health",
       createReceipt: "/api/v1/receipts",
       verifyReceipt: "/api/v1/receipts/verify",
+      marketStatus: "/api/v1/market-status",
+      publicReceiptActivity: "/api/v1/public-receipts",
       openApi: "/specs/pactverity-openapi-v1.json",
     },
     custody: "none",

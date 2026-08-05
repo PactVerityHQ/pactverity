@@ -43,7 +43,7 @@ export default function DevelopersPage() {
         intro="Proof Engine v1, the public stateless Receipt API beta and the deterministic scenario simulator are operational. The API evaluates caller-supplied evidence; it does not monitor services, store customer records or move funds."
         aside={<div className="page-hero-aside"><span>Receipt engine</span><strong>v1.0.0 operational</strong><i aria-hidden="true" /><span>Public API</span><strong>Beta operational</strong><i aria-hidden="true" /><span>Solana program</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="blue"><strong>Developer truth:</strong><span><code>/api/v1</code> creates and verifies receipts now. No PactVerity SDK package, Solana program ID, token mint or sale contract is represented as live.</span></StatusBanner>
+      <StatusBanner tone="blue"><strong>Developer truth:</strong><span><code>/api/v1</code> creates and verifies receipts, reports public activity and checks PVTY DEX route availability. The fixed-supply mint is live; no PactVerity settlement program or SDK package is represented as production-ready.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="01 / Operating stack" title="Three inspectable execution surfaces." text="The browser engine and API use the same published receipt rules. The simulator is a separate deterministic synthetic workload and never submits a transaction." />
@@ -55,6 +55,7 @@ export default function DevelopersPage() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
           <a className="text-link" href="/api/v1">API descriptor <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1/health">Live health response <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="/api/v1/market-status">Live PVTY market status <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/specs/pactverity-openapi-v1.json">OpenAPI 3.1 JSON <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/technology">Run the simulator <span aria-hidden="true">→</span></a>
         </div>
@@ -80,7 +81,7 @@ export default function DevelopersPage() {
             <tr><th scope="row">Scenario simulator</th><td>Operational</td><td>Runs reproducible synthetic workloads. Its nominal value is neither TVL nor customer or historical transaction volume.</td></tr>
             <tr><th scope="row">Solana programs</th><td>Not deployed</td><td>Planned job registry, escrow, provider bonds, verifier stake, challenges, settlement, refunds and fees.</td></tr>
             <tr><th scope="row">PVTY mint</th><td>Live on mainnet</td><td>50,000,000 fixed supply; mint and freeze authorities removed; full supply held by the published treasury token account.</td></tr>
-            <tr><th scope="row">PVTY sale</th><td>Not deployed</td><td>No funded sale inventory, purchase program or live purchase route exists.</td></tr>
+            <tr><th scope="row">PVTY DEX gateway</th><td>Operational</td><td>Read-only Jupiter route detection plus official links to independent Jupiter and Raydium swap interfaces.</td></tr>
             <tr><th scope="row">SDK, workers and indexer</th><td>Planned</td><td>Future transaction helpers, independent observations, evidence adapters and searchable on-chain views.</td></tr>
           </tbody>
         </table>

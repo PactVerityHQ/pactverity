@@ -380,8 +380,8 @@ test("publishes the working Proof Engine without overstating the protocol", asyn
   assert.match(casesHtml, /Working technology:/i);
   assert.match(casesHtml, /not evidence of customers, integrations, revenue or adoption/i);
   assert.match(roadmapHtml, /Proof Engine v1/i);
-  assert.match(`${homeHtml}${engineHtml}`, /PVTY mint/i);
-  assert.match(`${homeHtml}${engineHtml}`, /not deployed|remain pending/i);
+  assert.match(`${homeHtml}${engineHtml}`, /PVTY (?:mint|supply)/i);
+  assert.match(`${homeHtml}${engineHtml}`, /No live custody or settlement program|future Solana escrow/i);
 });
 
 test("runs the public receipt API and its known-answer health check", async () => {
@@ -453,12 +453,15 @@ test("labels the multi-million figure as synthetic beside zero actual funds", as
   assert.doesNotMatch(combined, /(?:actual|historical|customer) funds moved[^<]{0,80}\$25/i);
 });
 
-test("keeps token purchase disabled and disclosures visible", async () => {
+test("publishes the liquidity-gated DEX buying gateway and disclosures", async () => {
   const buyResponse = await fetchRoute("/buy");
   const buyHtml = await buyResponse.text();
-  assert.match(buyHtml, /Buy PVTY with SOL — unavailable/i);
+  assert.match(buyHtml, /Verify\. Quote\. Swap\./i);
+  assert.match(buyHtml, /Jupiter activates after route detection/i);
+  assert.match(buyHtml, /Open Raydium/i);
   assert.match(buyHtml, /official 50,000,000 PVTY supply is finalized/i);
-  assert.match(buyHtml, /future SOL purchase could result in total loss/i);
+  assert.match(buyHtml, /Buying PVTY can result in total loss/i);
+  assert.match(buyHtml, /Jupiter|Raydium/i);
 
   const tokenResponse = await fetchRoute("/token");
   const tokenHtml = await tokenResponse.text();
@@ -468,7 +471,8 @@ test("keeps token purchase disabled and disclosures visible", async () => {
 
   const whitepaperResponse = await fetchRoute("/whitepaper");
   const whitepaperHtml = await whitepaperResponse.text();
-  assert.doesNotMatch(`${buyHtml}${tokenHtml}${whitepaperHtml}`, /Jupiter|100 million/i);
+  assert.match(`${buyHtml}${tokenHtml}${whitepaperHtml}`, /Jupiter/i);
+  assert.doesNotMatch(`${buyHtml}${tokenHtml}${whitepaperHtml}`, /100 million/i);
 });
 
 test("renders the no-index owner console without exposing wallet secrets", async () => {

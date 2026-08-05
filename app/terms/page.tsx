@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Terms", description: "Terms for Pact
 export default function TermsPage() {
   return (
     <PageFrame>
-      <PageHero index="11" label="Terms" title="Terms for an early product website." intro="This website includes Proof Engine v1, a public Receipt API beta, a deterministic simulator and the finalized fixed-supply PVTY mint. The broader Solana settlement layer and token sale are not live." />
+      <PageHero index="11" label="Terms" title="Terms for an early product website." intro="This website includes Proof Engine v1, a public Receipt API beta, a deterministic simulator, the finalized fixed-supply PVTY mint and an independent-liquidity DEX gateway. The broader Solana settlement layer is not live." />
       <article className="content-section shell legal-copy">
         <p><strong>Last updated: 4 August 2026.</strong></p>
         <h2>Informational purpose</h2>
@@ -17,14 +17,14 @@ export default function TermsPage() {
         <p>The Technology page&apos;s default $25,000,000 is synthetic nominal volume calculated from 250,000 model agreements at $100 each with 1,000,000 deterministic checks. It is not historical transaction volume, total value locked, revenue, customer funds, adoption, audited capacity or assets secured. The simulator moves no assets, and service and escrow volume is $0.</p>
         <h2>No financial service or offer</h2>
         <p>Nothing on this website is financial, investment, legal or tax advice, an offer, a solicitation or a guarantee of availability, performance, value, liquidity or return.</p>
-        <h2>No live sale</h2>
-        <p>PVTY has a finalized 50 million fixed supply at the official mainnet mint published on this website. PactVerity has not activated a sale or purchase route. The owner verification console does not ask buyers for funds. The site will not ask for private keys, recovery phrases or payment through private messages.</p>
+        <h2>Independent DEX buying</h2>
+        <p>PVTY has a finalized 50 million fixed supply at the official mainnet mint. PactVerity does not offer private or manual token sales. The Buy PVTY page checks independent route availability and links to third-party DEX interfaces; PactVerity does not control their quotes, execution, eligibility or availability. The site will never ask for private keys, recovery phrases or payment through private messages.</p>
         <h2>Permitted use</h2>
         <p>You may use the website for lawful informational purposes. You must not impersonate PactVerity, create misleading token listings, interfere with the service, attempt unauthorised access or use content to deceive others.</p>
         <h2>External services</h2>
         <p>External links are provided for context. PactVerity does not control third-party wallets, blockchain networks, RPC providers, exchanges, aggregators or documentation sites.</p>
         <h2>Availability and changes</h2>
-        <p>The website may change or become unavailable without notice. Any future production product or sale will require separate operator details, eligibility rules, product terms and jurisdiction-specific review.</p>
+        <p>The website, route checker and external DEX access may change or become unavailable without notice. Any future production settlement product will require separate operator details, eligibility rules, product terms and jurisdiction-specific review.</p>
         <h2>Limitation</h2>
         <p>To the extent permitted by applicable law, the site is provided without warranties. You are responsible for independent research and professional advice before acting on digital-asset information.</p>
       </article>

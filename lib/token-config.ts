@@ -14,15 +14,15 @@ export const TOKEN_CONFIG = {
   computeUnitPriceMicroLamports: "10000",
   mainnetMintEnabled: false,
   mainnetMintBlocker:
-    "PVTY is already finalized at its canonical mint. No further minting is permitted, and the separate token sale remains disabled.",
+    "PVTY is already finalized at its canonical mint. No further minting is permitted; market swaps use independent DEX liquidity.",
   metadataUri:
     "https://pactverity.com/token/metadata.json",
   mint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
   purchase: {
-    state: "blocked",
+    state: "dex_route_gated",
     quoteAsset: "SOL",
-    referenceUsdPrice: "$0.01",
-    mechanism: "Atomic fixed-rate PVTY-for-SOL offer",
+    referenceUsdPrice: "market quote",
+    mechanism: "Independent Jupiter or Raydium liquidity route",
   },
 } as const;
 

@@ -43,7 +43,8 @@ export async function GET() {
         deterministicScaleSimulation: true,
         movesFunds: false,
         onChainSettlement: false,
-        tokenPurchase: false,
+        onSiteCustodialPurchase: false,
+        independentDexRouteGateway: true,
       },
       deployment: {
         solanaAuditCandidate: {
@@ -59,7 +60,8 @@ export async function GET() {
         mintAndFreezeAuthorities: "removed",
         ownerMintSigning: "permanently_disabled",
         metadataMigrationSigning: "owner_only",
-        publicSale: "disabled",
+        primarySale: "not_offered",
+        dexMarketGateway: "liquidity_gated",
       },
       custody: "none",
       actualFundsMovedUsd: "0.00",

@@ -10,7 +10,7 @@ export default function PrivacyPage() {
         index="10"
         label="Privacy"
         title="Minimal data by design."
-        intro="This website provides a local browser Proof Engine, a public stateless Receipt API beta and a local deterministic simulator. It does not offer user accounts, analytics tracking, token purchases or a mailing-list form."
+        intro="This website provides a local Proof Engine, a public Receipt API beta, a simulator, a public activity ledger and a read-only DEX route checker. It does not custody buyer funds or request transaction signatures."
       />
       <article className="content-section shell legal-copy">
         <p><strong>Last updated: 4 August 2026.</strong></p>
@@ -21,6 +21,7 @@ export default function PrivacyPage() {
         <p>The deterministic scenario simulator runs in the browser and uses model counts, nominal amounts and a seed. It moves no funds. Its default $25,000,000 result is synthetic nominal volume, not customer activity; service and escrow volume is $0.</p>
         <p>If a user chooses an optional wallet signature, the page requests the connected public Solana address and asks the wallet to sign the receipt digest as an off-chain message. The signature, public address and signed message are included in the receipt. This proves key control only, not identity, role or evidence truth. The action does not require SOL or submit a blockchain transaction. The engine disables automatic wallet persistence.</p>
         <p>When the owner launch console is used, it requests the connected public wallet address, reads its SOL balance through PublicNode and asks that wallet to sign mainnet transactions. Before broadcast, the signed transaction bytes and public signature are sent to PactVerity&apos;s same-origin validator, which accepts only the exact published mint ceremony; the browser then broadcasts an accepted transaction through PublicNode. Neither service receives a seed phrase or private key. Owner authorization remains inside the wallet. The mint address is deterministically derived from the published owner address, original SPL Token Program and a fixed public seed, so no separate mint-account secret is generated or stored.</p>
+        <p>The Buy PVTY page requests a read-only test quote from Jupiter through PactVerity&apos;s market-status endpoint. The route checker sends token mint addresses and a fixed test amount; it does not send a visitor&apos;s wallet address, balance or intended purchase amount. Opening Jupiter or Raydium leaves this website and is governed by the selected provider.</p>
         <h2>Responsible operator and contact</h2>
         <p>No production protocol operator or privacy contact is represented as active today. The responsible entity, contact method, processing purposes, retention periods and relevant service providers must be published before PactVerity introduces buyer accounts, forms, a sale or production settlement features.</p>
         <h2>Blockchain information</h2>
@@ -30,7 +31,7 @@ export default function PrivacyPage() {
         <h2>Third-party services and links</h2>
         <p>The Receipt API and owner transaction validator use this site&apos;s hosting provider. The owner console interacts with the connected Wallet Standard provider, PactVerity&apos;s same-origin validator and PublicNode&apos;s Solana mainnet RPC. Links to Solana, PublicNode, x402 or future exchange services are governed by those providers&apos; own policies. Sending an API request or opening an external link may reveal ordinary request information to the relevant provider.</p>
         <h2>Changes</h2>
-        <p>This notice will be updated when processing materially changes and before any account, form, analytics feature, token purchase or production settlement service is introduced.</p>
+        <p>This notice will be updated when processing materially changes and before any account, form, analytics feature, on-site transaction signing or production settlement service is introduced.</p>
       </article>
     </PageFrame>
   );

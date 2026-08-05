@@ -53,7 +53,7 @@ export default function Home() {
       <main id="main-content">
         <div className="home-status" role="note">
           <span>Operational technology</span>
-          <p>Proof Engine v1, the receipt API beta and simulator are live. The 50,000,000 fixed PVTY supply is finalized on Solana with mint and freeze authorities removed. Mainnet settlement programs and public sale are not deployed.</p>
+          <p>Proof Engine v1, the receipt API beta and simulator are live. The 50,000,000 fixed PVTY supply is finalized on Solana with mint and freeze authorities removed. DEX buying activates automatically when independent liquidity is detected.</p>
           <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
@@ -90,7 +90,7 @@ export default function Home() {
 
         <section className="operational-metrics shell" aria-label="PactVerity operating and simulation metrics">
           <article className="metric-simulated"><span>Simulated nominal protected volume</span><strong>$25.0M</strong><small>250,000 synthetic agreements × $100</small></article>
-          <article className="metric-actual"><span>Actual service / escrow volume</span><strong>$0</strong><small>No live custody, settlement or sale program</small></article>
+          <article className="metric-actual"><span>Actual service / escrow volume</span><strong>$0</strong><small>No live custody or settlement program</small></article>
           <article><span>Default deterministic checks</span><strong>1.0M</strong><small>Four rules per synthetic agreement</small></article>
           <article><span>Public execution surfaces</span><strong>4</strong><small>Browser engine · API beta · activity ledger · simulator</small></article>
           <p><strong>Simulation only.</strong> $25.0M is reproducible model input—not TVL, revenue, customer activity, adoption, funds secured or historical funds moved.</p>
@@ -149,9 +149,9 @@ export default function Home() {
               The PactVerity token is intended to become slashable working collateral
               for providers and verifiers—not as the payment customers are
               forced to use. PVTY now has a verified 50 million fixed supply on Solana;
-              the purchase function is not active.
+              buyers may use independent DEX liquidity when a live route is available.
             </p>
-            <p>SOL is planned for buying PVTY; supported stablecoins are planned for paying for PactVerity-protected services. These are separate flows.</p>
+            <p>SOL can be exchanged for PVTY through Raydium or Jupiter when liquidity is active. Supported stablecoins remain planned for paying for PactVerity-protected services. These are separate flows.</p>
             <Link className="text-link" href="/token">
               View token utility and launch status <span aria-hidden="true">→</span>
             </Link>
@@ -159,14 +159,14 @@ export default function Home() {
           <div className="token-status-card">
             <div className="status-line">
               <span className="status-dot" aria-hidden="true" />
-              <span>Mint live · sale closed</span>
+              <span>Mint live · DEX gateway ready</span>
             </div>
             <dl>
               <div><dt>Network</dt><dd>Solana mainnet</dd></div>
               <div><dt>Symbol / supply</dt><dd>PVTY / 50M</dd></div>
               <div><dt>Mint address</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div>
-              <div><dt>Public sale</dt><dd>Not open</dd></div>
-              <div><dt>Purchase asset</dt><dd>SOL planned</dd></div>
+              <div><dt>Buying method</dt><dd>Independent DEX</dd></div>
+              <div><dt>Purchase asset</dt><dd>SOL</dd></div>
             </dl>
             <p className="status-note">
               PactVerity will never ask you to send funds to an unpublished wallet.

@@ -3,7 +3,7 @@ import { PageFrame, PageHero } from "../../components/page-elements";
 
 export const metadata: Metadata = {
   title: "Risk disclosure",
-  description: "Risk disclosure for PactVerity's operational off-chain evidence stack, live fixed-supply PVTY mint and undeployed Solana protocol and sale.",
+  description: "Risk disclosure for PactVerity's evidence stack, fixed-supply PVTY mint, independent DEX liquidity and undeployed Solana settlement layer.",
 };
 
 export default function RisksPage() {
@@ -13,7 +13,7 @@ export default function RisksPage() {
         index="09"
         label="Risk disclosure"
         title="Future participation could result in total loss."
-        intro="Proof Engine v1, the public Receipt API beta, the deterministic simulator and the fixed-supply PVTY mint are live. No Solana settlement or sale program is deployed, and those plans may change or never launch."
+        intro="Proof Engine v1, the public Receipt API beta, simulator, fixed-supply PVTY mint and liquidity-gated DEX gateway are live. The broader Solana settlement layer remains undeployed."
       />
       <article className="content-section shell legal-copy">
         <h2>Proof Engine and API limitation</h2>
@@ -31,9 +31,9 @@ export default function RisksPage() {
         <h2>Solana and third-party risk</h2>
         <p>No PactVerity settlement program is deployed. If Solana functionality later launches, network congestion, interruption, program changes, RPC failures, wallet vulnerabilities, exchanges, aggregators and other third parties may affect access or settlement. PactVerity does not control those systems.</p>
         <h2>Token, SOL and market risk</h2>
-        <p>The PVTY mint is live, but no sale or market is active today. PVTY may have no value, buyer demand, liquidity or resale market. A future fixed PVTY-per-SOL primary-sale rate would not keep PVTY at a fixed dollar value because SOL/USD changes. There is no guarantee of adoption, listing, price appreciation, revenue, yield, redemption or continued market access.</p>
-        <h2>Primary-sale risk</h2>
-        <p>No primary sale exists. Any future sale contract could fail, be exploited or route assets incorrectly, and a buyer could approve the wrong mint, price or recipient. No purchase should activate until the exact program, inventory, fees, treasury and transaction effects are independently reviewed and displayed before signing.</p>
+        <p>PVTY may have no value, sustainable buyer demand or lasting resale market. Independent liquidity can be shallow, volatile, manipulated, paused or removed. There is no guarantee of adoption, listing, price appreciation, revenue, yield, redemption or continued market access.</p>
+        <h2>DEX trading risk</h2>
+        <p>Jupiter and Raydium are independent third parties. Quotes can change before execution; price impact, slippage, pool fees, network fees, routing errors, malicious copied tokens or liquidity removal can cause loss. A route-detection result is not a guarantee that a later transaction will execute at the same price.</p>
         <h2>Governance and control risk</h2>
         <p>Early systems may rely on a development team, multisignature permissions or upgrade authorities. Token ownership and voting can become concentrated. Emergency actions may be delayed, ineffective or misused.</p>
         <h2>Legal and tax uncertainty</h2>

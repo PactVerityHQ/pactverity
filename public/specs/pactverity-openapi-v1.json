@@ -25,6 +25,15 @@
         }
       }
     },
+    "/api/v1/market-status": {
+      "get": {
+        "summary": "Check independent SOL-to-PVTY route availability",
+        "description": "Requests a fixed read-only Jupiter test quote. It does not connect a wallet, execute a swap or guarantee a later price.",
+        "responses": {
+          "200": { "description": "Route status returned; routeAvailable is false when no route is detected or the check is unavailable" }
+        }
+      }
+    },
     "/api/v1/receipts": {
       "post": {
         "summary": "Create a deterministic assurance receipt",

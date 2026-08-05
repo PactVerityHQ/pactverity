@@ -11,17 +11,17 @@ export const metadata: Metadata = {
     template: "%s | PactVerity",
   },
   description:
-    "Operational Proof Engine v1, public stateless Receipt API beta and deterministic scenario simulator. The fixed 50 million PVTY supply is live on Solana; settlement programs and token sale are not deployed.",
+    "Operational Proof Engine v1, public Receipt API beta and deterministic simulator. The fixed 50 million PVTY supply is live on Solana with a liquidity-gated DEX buying gateway.",
   metadataBase: new URL("https://pactverity.com"),
   openGraph: {
     title: "PactVerity — Assurance for autonomous commerce",
-    description: "Run off-chain evidence checks, create and verify receipts, and inspect the verified fixed-supply PVTY mint. No Solana settlement program or token sale is deployed.",
+    description: "Run evidence checks, create and verify receipts, inspect the fixed-supply PVTY mint and use the official liquidity-gated DEX buying gateway.",
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "PactVerity — Assurance for autonomous commerce",
-    description: "Operational off-chain evidence tools and a verified fixed-supply PVTY mint; Solana settlement and the PVTY token sale are not deployed.",
+    description: "Operational evidence tools, a verified fixed-supply PVTY mint and a liquidity-gated DEX buying gateway.",
   },
   formatDetection: { email: false, address: false, telephone: false },
   other: { "codex-preview": "development" },

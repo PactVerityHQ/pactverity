@@ -16,7 +16,7 @@ export default function SecurityPage() {
         intro="Proof Engine v1, a public Receipt API beta and a deterministic scenario simulator are operational. An internal security review and external-audit package are published; independent assurance remains pending and will never be implied before an external report exists."
         aside={<div className="page-hero-aside"><span>Internal review</span><strong>Published</strong><i aria-hidden="true" /><span>Independent audit</span><strong>Pending</strong><i aria-hidden="true" /><span>Mainnet protocol</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Current status:</strong><span>The fixed 50 million PVTY supply is finalized with mint and freeze authorities removed. The browser engine, API beta and simulator move no service funds. Unaudited sale and escrow candidates passed isolated local execution but are not deployed to devnet or mainnet.</span></StatusBanner>
+      <StatusBanner tone="dark"><strong>Current status:</strong><span>The fixed 50 million PVTY supply and liquidity-gated DEX gateway are live. The browser engine, API beta and simulator move no service funds. Unaudited settlement candidates passed isolated local execution but are not deployed to devnet or mainnet.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="00 / Review evidence" title="Review what was tested—and who tested it." text="The internal review documents the current controls and known limitations. The audit request defines the exact work an independent firm must complete." />
@@ -74,7 +74,7 @@ export default function SecurityPage() {
             <tr><th scope="row">Upgrade authority</th><td>Any future PactVerity protocol or sale-program upgrade authority must be disclosed, protected by appropriate controls and constrained by published delays.</td></tr>
           </tbody>
         </table>
-        <div className="callout" style={{ marginTop: 28 }}><h3>Public candidate source; reporting channel pending.</h3><p>The sale and escrow audit-candidate source and local validation manifest are public for review. An authenticated vulnerability-reporting channel, response target and disclosure policy must still be published before any buyer funds or protocol value go live. Never include private keys or seed phrases in a report.</p></div>
+        <div className="callout" style={{ marginTop: 28 }}><h3>Public candidate source; reporting channel pending.</h3><p>The historical sale candidate, escrow candidate and local validation manifest are public for review. An authenticated vulnerability-reporting channel, response target and disclosure policy must still be published before PactVerity settlement custody or protocol value goes live. DEX swaps occur through independent third-party pools. Never include private keys or seed phrases in a report.</p></div>
       </section>
 
       <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Security principle</p><h2>Audits reduce risk. They never create certainty.</h2></div><span className="tag tag-planned">Pre-audit</span></div></section>
