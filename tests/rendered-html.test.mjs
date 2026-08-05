@@ -362,6 +362,15 @@ test("renders every public content route", async () => {
   }
 });
 
+test("keeps navigation, notices and long identifiers inside narrow viewports", async () => {
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(css, /@media \(max-width: 1240px\)/);
+  assert.match(css, /\.desktop-nav, \.header-cta \{ display: none; \}/);
+  assert.match(css, /\.identity-notice-inner \{ grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /\.mobile-menu nav \{[^}]*max-height: calc\(100vh - 110px\)[^}]*overflow-y: auto/s);
+  assert.match(css, /\.wallet-value, \.technical-hash, code, pre, dd, td, th \{[^}]*overflow-wrap: anywhere/s);
+});
+
 test("publishes the working Proof Engine without overstating the protocol", async () => {
   const [homeResponse, engineResponse, casesResponse, roadmapResponse] = await Promise.all([
     fetchRoute("/"),
