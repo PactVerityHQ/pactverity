@@ -11,20 +11,21 @@ export const metadata: Metadata = {
     template: "%s | PactVerity",
   },
   description:
-    "PactVerity is a live public MVP with an operational Proof Engine, Receipt API beta, deterministic simulator, finalized 50 million PVTY supply and official DEX gateway.",
+    "PactVerity is a public evidence-verification MVP with an operational Proof Engine, Receipt API beta, deterministic simulator and a finalized 50 million PVTY supply.",
   metadataBase: new URL("https://pactverity.com"),
   openGraph: {
     title: "PactVerity — Assurance for autonomous commerce",
-    description: "Use the live evidence stack, inspect the finalized PVTY mint and access independent Raydium/Jupiter markets through the official DEX gateway.",
+    description: "Use the evidence stack, inspect the finalized PVTY mint and review PactVerity's current technical and organisational status.",
     type: "website",
+    images: [{ url: "/og.png", width: 1733, height: 909, alt: "PactVerity evidence verification system" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "PactVerity — Assurance for autonomous commerce",
-    description: "Live PactVerity evidence tools, a verified fixed-supply PVTY mint and an official independent-market DEX gateway.",
+    description: "PactVerity evidence tools, a verified fixed-supply PVTY mint and transparent project status.",
+    images: ["/og.png"],
   },
   formatDetection: { email: false, address: false, telephone: false },
-  other: { "codex-preview": "development" },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 

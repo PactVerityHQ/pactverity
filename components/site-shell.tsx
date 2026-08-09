@@ -13,6 +13,8 @@ const mobileNavItems = [
   ["Roadmap", "/roadmap"],
   ["Whitepaper", "/whitepaper"],
   ["Developers", "/developers"],
+  ["Community", "/community"],
+  ["About", "/about"],
 ];
 
 export function Brand() {
@@ -46,6 +48,7 @@ export function SiteHeader() {
             </div>
             <Link href="/roadmap">Roadmap</Link>
             <Link href="/whitepaper">Whitepaper</Link>
+            <Link href="/community">Community</Link>
           </nav>
           <Link className="header-cta" href="/technology">System status <span aria-hidden="true">↗</span></Link>
           <details className="mobile-menu">
@@ -100,6 +103,7 @@ export function SiteFooter() {
             <Link href="/security">Security</Link>
             <Link href="/faq">FAQ</Link>
             <Link href="/about">About</Link>
+            <Link href="/community">Community</Link>
           </div>
           <div>
             <p>Legal</p>
@@ -111,7 +115,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>© 2026 PactVerity. Live public MVP and operational evidence stack.</span>
-        <span>PVTY is live on Solana. Current DEX availability is verified on the official Buy page.</span>
+        <span>PVTY is live on Solana. The market-status page reports whether an independent route is currently detected.</span>
       </div>
     </footer>
   );

@@ -36,13 +36,13 @@ export default function SolanaTechnologyPage() {
         index="01.4"
         label="Solana development"
         title="Public source with exact boundaries."
-        intro="PactVerity has published selected Rust source for a historical fixed-inventory direct-sale candidate and a developing stablecoin service escrow. PVTY buying now uses independent DEX liquidity; the direct-sale candidate is not deployed or used for purchases."
+        intro="PactVerity has published selected Rust source for a historical fixed-inventory direct-sale candidate and a developing stablecoin service escrow. The direct-sale candidate is not deployed or used for purchases, and public PVTY liquidity is not assumed."
         aside={<div className="page-hero-aside"><span>Branded rebuild</span><strong>Pending</strong><i aria-hidden="true" /><span>Prior local runtime</span><strong>Passed</strong><i aria-hidden="true" /><span>Independent audit</span><strong>Pending</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Exact boundary:</strong><span>The fixed PVTY mint and independent-liquidity DEX gateway are live. The historical sale candidate and planned escrow program remain local-validator release candidates—not devnet or mainnet deployments. Service and escrow volume remains $0.</span><a href="/solana-source/v0.1/manifest.json">Open machine-readable manifest</a></StatusBanner>
+      <StatusBanner tone="dark"><strong>Exact boundary:</strong><span>The fixed PVTY mint and read-only route checker are live. Public liquidity is not assumed. The historical sale candidate and planned escrow program remain local-validator release candidates—not devnet or mainnet deployments. Service and escrow volume remains $0.</span><a href="/solana-source/v0.1/manifest.json">Open machine-readable manifest</a></StatusBanner>
 
       <section className="content-section shell">
-        <SectionTitle index="01 / Historical direct-sale candidate" title="Retained as technical evidence—not a buying route." text="This local candidate never minted PVTY and is not deployed. Current market access is through independent Raydium/Jupiter liquidity from the official buying gateway." />
+        <SectionTitle index="01 / Historical direct-sale candidate" title="Retained as technical evidence—not a buying route." text="This local candidate never minted PVTY and is not deployed. PactVerity does not operate a public sale; any future market access would depend on independently verifiable third-party liquidity." />
         <div className="content-grid-3">
           <article className="content-card highlight"><div className="card-kicker"><span>Atomic path</span><span>✓</span></div><h3>One transaction</h3><p>A successful instruction transfers buyer SOL directly to the immutable treasury and PVTY from the program vault to the buyer. Any later failure reverses the complete transaction.</p></article>
           <article className="content-card blue"><div className="card-kicker"><span>Buyer limits</span><span>✓</span></div><h3>Minimum output and caps</h3><p>Checked integer arithmetic, buyer-selected minimum output, per-wallet limits, a total inventory ceiling and explicit start/end times constrain the release.</p></article>

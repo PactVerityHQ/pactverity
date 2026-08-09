@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 
 const PVTY_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
 const JUPITER_SWAP = "https://jup.ag/swap";
-const RAYDIUM_SWAP = "https://raydium.io/swap";
 
 type MarketStatus = {
   status: "route_available" | "no_route" | "status_unavailable";
@@ -32,7 +31,7 @@ export function DexPurchaseGateway() {
         checkedAt: new Date().toISOString(),
         source: "Jupiter quote API",
         testQuote: null,
-        note: "The independent Jupiter route check is temporarily unavailable. Raydium remains accessible so buyers can verify the official pool directly.",
+        note: "The independent Jupiter route check is temporarily unavailable. No public market route should be assumed while status cannot be verified.",
       });
     }
   }, []);
@@ -52,7 +51,7 @@ export function DexPurchaseGateway() {
   }
 
   const stateClass = market?.routeAvailable ? "gateway-live" : market ? "gateway-locked" : "gateway-checking";
-  const stateLabel = market?.routeAvailable ? "Jupiter route detected" : market ? "Jupiter route pending" : "Checking Jupiter route";
+  const stateLabel = market?.routeAvailable ? "Jupiter route detected" : market ? "No Jupiter route detected" : "Checking Jupiter route";
 
   return (
     <div className={`dex-gateway ${stateClass}`}>
@@ -63,8 +62,8 @@ export function DexPurchaseGateway() {
       <div className="gateway-body">
         <div className="gateway-copy">
           <p className="section-index">Official PVTY identity</p>
-          <h2>Buy the correct token—not a copied ticker.</h2>
-          <p>The full mint below is the only canonical PVTY token. The website never takes custody of buyer funds; any swap is quoted and signed through the selected independent DEX.</p>
+          <h2>Check the correct token—not a copied ticker.</h2>
+          <p>The full mint below is the only canonical PVTY token. PactVerity does not operate a public sale. If a third-party route is detected, any proposed swap remains independent of this website.</p>
           <div className="gateway-mint"><span>Solana mint</span><code>{PVTY_MINT}</code><button type="button" onClick={() => void copyMint()}>{copyState}</button></div>
         </div>
         <div className="gateway-market">
@@ -79,12 +78,11 @@ export function DexPurchaseGateway() {
         </div>
       </div>
       <div className="gateway-actions">
-        <a className="button button-lime" href={RAYDIUM_SWAP} target="_blank" rel="noopener noreferrer">Open Raydium <span aria-hidden="true">↗</span></a>
         {market?.routeAvailable
-          ? <a className="button button-primary" href={JUPITER_SWAP} target="_blank" rel="noopener noreferrer">Buy on Jupiter <span aria-hidden="true">↗</span></a>
-          : <button className="button purchase-disabled" disabled type="button">Jupiter activates after route detection</button>}
+          ? <a className="button button-primary" href={JUPITER_SWAP} target="_blank" rel="noopener noreferrer">Open detected Jupiter route <span aria-hidden="true">↗</span></a>
+          : <button className="button purchase-disabled" disabled type="button">No verified public route</button>}
       </div>
-      <p className="gateway-instruction">On Jupiter or Raydium, choose SOL as the input, paste the complete mint above as the output token, obtain a fresh quote, review minimum received and price impact, then approve only if the wallet simulation matches.</p>
+      <p className="gateway-instruction">A detected route is not an endorsement or guaranteed quote. If you choose to use an independent DEX, paste the complete mint, review minimum received and price impact, and approve only if the wallet simulation matches.</p>
     </div>
   );
 }

@@ -4,24 +4,24 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 import { TokenReadiness } from "../../components/token-readiness";
 
 export const metadata: Metadata = {
-  title: "Buy PVTY",
-  description: "Verify the canonical PVTY mint, check live SOL-to-PVTY liquidity and open an independent Jupiter or Raydium swap safely.",
+  title: "PVTY market status",
+  description: "Verify the canonical PVTY mint and check whether Jupiter currently detects an independent SOL-to-PVTY route.",
   openGraph: {
-    title: "Buy PVTY safely — official PactVerity gateway",
-    description: "Live route detection, canonical mint verification and independent Jupiter or Raydium swap access.",
+    title: "PVTY market status — PactVerity",
+    description: "Canonical mint verification and read-only Jupiter route detection.",
   },
   twitter: {
     card: "summary",
-    title: "Buy PVTY — official PactVerity gateway",
-    description: "Verify the full mint and check live DEX route availability before swapping.",
+    title: "PVTY market status — PactVerity",
+    description: "Verify the full mint and check whether a DEX route is currently detected.",
   },
 };
 
 const buyingSteps = [
   ["01", "Prepare a Solana wallet", "Use Phantom or another compatible wallet installed from its official source. Keep enough SOL for the intended swap and network fees. Never reveal a recovery phrase."],
-  ["02", "Confirm pool and route availability", "Open Raydium to verify the official SOL-to-PVTY pool. The gateway also checks whether Jupiter currently returns a route; Jupiter access activates after its independent route detection."],
+  ["02", "Confirm route availability", "Use the read-only status check to see whether Jupiter currently returns a route. A negative or unavailable result means no public route should be assumed."],
   ["03", "Copy the full PVTY mint", "Token names and tickers can be copied. Paste the complete canonical mint into the DEX and compare every character before continuing."],
-  ["04", "Open Jupiter or Raydium", "The transaction takes place through an independent decentralised exchange. PactVerity does not receive your wallet credentials or construct a hidden transfer."],
+  ["04", "Open only a detected route", "Any transaction would take place through an independent decentralised exchange. PactVerity does not receive your wallet credentials or construct a hidden transfer."],
   ["05", "Review the fresh quote", "Check PVTY received, minimum received, price impact, trading fees and network fees. Small liquidity can cause large price movement and poor execution."],
   ["06", "Approve and verify", "Approve only if the wallet simulation shows the expected SOL decrease and PVTY increase. After confirmation, verify the transaction in a Solana explorer."],
 ];
@@ -31,19 +31,19 @@ export default function BuyPage() {
     <PageFrame>
       <PageHero
         index="03"
-        label="Buy PVTY"
-        title="Verify. Quote. Swap."
-        intro="The official 50,000,000 PVTY supply is finalized on Solana. This gateway checks independent SOL-to-PVTY route availability and sends buyers only to established DEX interfaces."
-        aside={<div className="page-hero-aside"><span>Network</span><strong>Solana mainnet</strong><i aria-hidden="true" /><span>Buying method</span><strong>Independent DEX swap</strong><i aria-hidden="true" /><span>Website custody</span><strong>None</strong></div>}
+        label="PVTY market status"
+        title="Verify the mint. Check the route."
+        intro="The official 50,000,000 PVTY supply is finalized on Solana. PactVerity does not operate a public sale. This page only checks whether Jupiter currently detects an independent SOL-to-PVTY route."
+        aside={<div className="page-hero-aside"><span>Network</span><strong>Solana mainnet</strong><i aria-hidden="true" /><span>Public sale</span><strong>None</strong><i aria-hidden="true" /><span>Website custody</span><strong>None</strong></div>}
       />
-      <StatusBanner tone="blue"><strong>Official buying gateway:</strong><span>Raydium access is ready for pool verification. Jupiter activates after an independent route is detected. Always verify the full mint and review the DEX quote before signing.</span></StatusBanner>
+      <StatusBanner tone="blue"><strong>Read-only market check:</strong><span>No public liquidity route is assumed. If Jupiter detects a route, verify the full mint and review the independent quote before considering any signature.</span></StatusBanner>
 
       <section className="content-section shell buy-gateway-section">
         <DexPurchaseGateway />
       </section>
 
       <section className="content-section shell">
-        <SectionTitle index="01 / Buying process" title="Six checks before one signature." text="PactVerity does not operate a direct primary sale on this page. Buyers exchange through an independent liquidity pool using their own wallet." />
+        <SectionTitle index="01 / Market process" title="Six checks before one signature." text="PactVerity does not operate a direct primary sale on this page. Proceed only if an independent route is actually detected and you understand the risks." />
         <div className="buy-steps">
           {buyingSteps.map(([number, title, text]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}
         </div>
@@ -79,7 +79,7 @@ export default function BuyPage() {
         </ul>
       </section>
 
-      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Official route</p><h2>Buy through verifiable liquidity—not private promises.</h2></div><NextLink href="/token">Verify PVTY token details</NextLink></div></section>
+      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Official status</p><h2>No route should be assumed without evidence.</h2></div><NextLink href="/token">Verify PVTY token details</NextLink></div></section>
     </PageFrame>
   );
 }

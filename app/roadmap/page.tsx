@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Roadmap", description: "PactVerity d
 const phases = [
   {
     year: "2026", phase: "Phase 01", title: "Off-chain MVP and specifications", status: "Current",
-    items: ["Completed: launch deterministic Proof Engine v1 with export and independent re-verification", "Completed: launch the bounded Receipt API beta, health self-tests, public activity ledger and deterministic simulator", "Completed: publish selected Solana escrow and historical sale-candidate Rust source, threat model, reserved identities and SBF artifact hashes", "Completed: create and independently verify the fixed 50,000,000 PVTY mainnet mint, initial treasury account and authority removal", "Completed: launch the official DEX gateway with Raydium access and read-only Jupiter route detection", "Current: publish independently verifiable market and distribution references as liquidity becomes detectable", "Pending: deploy the frozen settlement programs to devnet and execute full multi-wallet lifecycle tests", "Pending: commission an independent audit and resolve material findings"],
+    items: ["Completed: launch deterministic Proof Engine v1 with export and independent re-verification", "Completed: launch the bounded Receipt API beta, health self-tests, public activity ledger and deterministic simulator", "Completed: publish selected Solana escrow and historical sale-candidate Rust source, threat model, reserved identities and SBF artifact hashes", "Completed: create and independently verify the fixed 50,000,000 PVTY mainnet mint, initial treasury account and authority removal", "Completed: launch read-only Jupiter route detection without claiming public liquidity", "Current: prepare transparent community access and independently verifiable market references", "Pending: deploy the frozen settlement programs to devnet and execute full multi-wallet lifecycle tests", "Pending: commission an independent audit and resolve material findings"],
   },
   {
     year: "2027", phase: "Phase 02", title: "Devnet and controlled testing", status: "Planned",
@@ -22,7 +22,7 @@ export default function RoadmapPage() {
   return (
     <PageFrame>
       <PageHero index="04" label="Roadmap" title="Live foundations. Measured expansion." intro="PactVerity&apos;s roadmap grows a live public MVP around technical evidence, security and product use—not token-price targets, countdowns or promised exchange listings." />
-      <StatusBanner><strong>Current phase:</strong><span>The public project, evidence stack, fixed 50 million PVTY supply and DEX buying gateway are operational. Current tradability is shown by live route detection; settlement custody and independent audit remain separate milestones.</span></StatusBanner>
+      <StatusBanner><strong>Current phase:</strong><span>The public project, evidence stack, fixed 50 million PVTY supply and read-only route checker are operational. Public liquidity is not assumed; legal readiness, settlement custody and independent audit remain separate milestones.</span></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Sequence" title="Build. Test. Prove. Then expand." text="Dates are targets, not guarantees. A later phase cannot begin simply because a calendar date arrives; its launch gates must be satisfied." />
         <div className="roadmap-list">
@@ -45,7 +45,7 @@ export default function RoadmapPage() {
         <SectionTitle index="03 / Mainnet gate" title="No mainnet by announcement alone." text="Before meaningful value is accepted, the following work must be complete and publicly evidenced." />
         <ul className="check-list"><li>Core program tests cover normal, adversarial and failure cases.</li><li>Independent audit reports are published and material findings resolved.</li><li>Sensitive authorities are disclosed and protected by appropriate multisignature controls.</li><li>Transaction and collateral limits are defined for the initial release.</li><li>Verifier monitoring, challenge windows and incident response are operational.</li><li>User-facing fees, refund rules and remaining risks are clearly documented.</li></ul>
       </section>
-      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Market rule</p><h2>Raydium access is live. Jupiter follows a verified route.</h2></div><span className="tag tag-current">Verify first</span></div></section>
+      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Release rule</p><h2>Evidence must exist before a status claim.</h2></div><span className="tag tag-current">Verify first</span></div></section>
     </PageFrame>
   );
 }

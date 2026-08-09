@@ -53,7 +53,7 @@ export default function Home() {
       <main id="main-content">
         <div className="home-status" role="note">
           <span>Project live</span>
-          <p>PactVerity&apos;s public MVP, Proof Engine v1, receipt API beta and simulator are operational. The 50,000,000 fixed PVTY supply is finalized on Solana, and the official DEX gateway reports current route availability.</p>
+          <p>PactVerity&apos;s public MVP, Proof Engine v1, receipt API beta and simulator are operational. The 50,000,000 fixed PVTY supply is finalized on Solana. Public liquidity is not assumed; the market-status tool reports whether an independent route is currently detected.</p>
           <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
@@ -149,9 +149,9 @@ export default function Home() {
               The PactVerity token is intended to become slashable working collateral
               for providers and verifiers—not as the payment customers are
               forced to use. PVTY now has a verified 50 million fixed supply on Solana;
-              buyers can access independent DEX liquidity through the official gateway whenever an executable route is available.
+              the public market-status tool can report whether an independent DEX route is currently detectable.
             </p>
-            <p>SOL can be exchanged for PVTY through Raydium or Jupiter when liquidity is active. Supported stablecoins remain planned for paying for PactVerity-protected services. These are separate flows.</p>
+            <p>No public sale is operated by PactVerity. If independent liquidity becomes available, any exchange would take place through a third-party DEX. Supported stablecoins remain planned for paying for PactVerity-protected services. These are separate flows.</p>
             <Link className="text-link" href="/token">
               View token utility and launch status <span aria-hidden="true">→</span>
             </Link>
@@ -159,14 +159,14 @@ export default function Home() {
           <div className="token-status-card">
             <div className="status-line">
               <span className="status-dot" aria-hidden="true" />
-              <span>Mint live · DEX gateway ready</span>
+              <span>Mint live · market route not assumed</span>
             </div>
             <dl>
               <div><dt>Network</dt><dd>Solana mainnet</dd></div>
               <div><dt>Symbol / supply</dt><dd>PVTY / 50M</dd></div>
               <div><dt>Mint address</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div>
-              <div><dt>Buying method</dt><dd>Independent DEX</dd></div>
-              <div><dt>Purchase asset</dt><dd>SOL</dd></div>
+              <div><dt>Public sale</dt><dd>None operated by PactVerity</dd></div>
+              <div><dt>Market status</dt><dd>Read-only route check</dd></div>
             </dl>
             <p className="status-note">
               PactVerity will never ask you to send funds to an unpublished wallet.

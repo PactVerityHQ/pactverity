@@ -3,7 +3,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 
 export const metadata: Metadata = {
   title: "About",
-  description: "PactVerity is a live public evidence-verification project with an operational product stack and finalized PVTY token on Solana.",
+  description: "PactVerity's mission, operational product status and current organisational boundaries.",
 };
 
 export default function AboutPage() {
@@ -15,7 +15,7 @@ export default function AboutPage() {
         title="Make machine commerce answerable."
         intro="PactVerity is a live public project building open evidence and settlement infrastructure for measurable digital services. Proof Engine v1, a public Receipt API beta, an activity ledger and a deterministic simulator are operational today."
       />
-      <StatusBanner><strong>Live project status:</strong><span>The website, Proof Engine, Receipt API beta, activity ledger, scenario simulator and PVTY buying gateway are operational. The fixed 50,000,000 PVTY supply is finalized on Solana. Settlement custody and independent security assurance remain separate development milestones and are never implied by the token or DEX gateway.</span></StatusBanner>
+      <StatusBanner><strong>Live project status:</strong><span>The website, Proof Engine, Receipt API beta, activity ledger and scenario simulator are operational. The fixed 50,000,000 PVTY supply is finalized on Solana. No public liquidity route, settlement custody, customer deployment or independent security assurance is implied by the token.</span></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Mission" title="Open rules for unfamiliar counterparties." text="The working engine, API and simulator make evidence rules, receipt calculations and synthetic scenario results inspectable today. On-chain enforcement remains a future layer requiring implementation, testing and independent review." />
         <div className="plain-language"><span>Working thesis</span><p>Autonomous payments need a neutral way to turn measurable promises into reproducible evidence before they can have enforceable consequences.</p></div>
@@ -29,7 +29,11 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Public proof" title="What participants can verify now—and what remains open." text="A live project should distinguish completed public evidence from outstanding organisational, security and settlement milestones." />
+        <SectionTitle index="03 / Organisation" title="Legal structure still to be confirmed." text="No PactVerity legal operating entity has yet been supplied for public disclosure. The project must not imply incorporation, registered status or investor protections that have not been documented." />
+        <div className="callout"><h3>Current legal boundary</h3><p>PactVerity is presented as a founder-led project. Before accepting investment or entering commercial contracts, the project expects to document an appropriate legal entity, ownership, intellectual-property assignment, treasury controls and counsel-reviewed financing terms.</p></div>
+      </section>
+      <section className="content-section shell">
+        <SectionTitle index="04 / Public proof" title="What participants can verify now—and what remains open." text="A live project should distinguish completed public evidence from outstanding organisational, security and settlement milestones." />
         <ul className="check-list">
           <li>Official domain, canonical PVTY mint, fixed supply and removed token authorities.</li>
           <li>Operational Proof Engine, Receipt API beta, public activity and reproducible simulator.</li>
@@ -38,7 +42,7 @@ export default function AboutPage() {
           <li>Evidence for any named investor, partner, customer or usage claim.</li>
         </ul>
       </section>
-      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Inspect the evidence</p><h2>Check the operational stack and its limits.</h2></div><NextLink href="/technology">Open technology status</NextLink></div></section>
+      <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Community access</p><h2>Review how public participation can develop.</h2></div><NextLink href="/community">Open community overview</NextLink></div></section>
     </PageFrame>
   );
 }

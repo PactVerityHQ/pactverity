@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Terms", description: "Terms for the 
 export default function TermsPage() {
   return (
     <PageFrame>
-      <PageHero index="11" label="Terms" title="Terms for the live PactVerity project." intro="This public website includes Proof Engine v1, a Receipt API beta, a deterministic simulator, the finalized fixed-supply PVTY mint and an independent-liquidity DEX gateway. Automated custody and settlement are separate developing capabilities." />
+      <PageHero index="11" label="Terms" title="Terms for the PactVerity project." intro="This public website includes Proof Engine v1, a Receipt API beta, a deterministic simulator, the finalized fixed-supply PVTY mint and a read-only market-status tool. Public liquidity, automated custody and settlement are not represented as live." />
       <article className="content-section shell legal-copy">
         <p><strong>Last updated: 4 August 2026.</strong></p>
         <h2>Informational purpose</h2>
