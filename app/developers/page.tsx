@@ -54,6 +54,8 @@ export default function DevelopersPage() {
           <article className="content-card blue"><div className="card-kicker"><span>Scenario simulator</span><span>Live</span></div><h3>Deterministic stress model</h3><p>The default run models 250,000 synthetic agreements at $100 each and executes 1,000,000 checks: $25,000,000 simulated nominal, while service and escrow volume remains $0.</p></article>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
+          <a className="text-link" href="/build">Integration Challenge <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="/integrations">Integration evidence register <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1">API descriptor <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1/health">Live health response <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1/market-status">Live PVTY market status <span aria-hidden="true">→</span></a>

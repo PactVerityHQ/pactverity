@@ -346,7 +346,7 @@ test("renders production SEO metadata and security headers", async () => {
   assert.doesNotMatch(html, /name=["']codex-preview["']/i);
   assert.match(html, /<title>PactVerity - AI Service Verification for Autonomous Commerce<\/title>/i);
   assert.match(html, /<link rel=["']canonical["'] href=["']https:\/\/pactverity\.com\/["']/i);
-  assert.match(html, /property=["']og:image["'] content=["']https:\/\/pactverity\.com\/og-seo-2026\.png["']/i);
+  assert.match(html, /property=["']og:image["'] content=["']https:\/\/pactverity\.com\/proof-not-promises\.png["']/i);
   assert.match(html, /"@type":"WebSite"/i);
   assert.doesNotMatch(html, /\/workspace\/sites\/.*\.woff2/i);
 });
@@ -363,7 +363,7 @@ test("redirects the www hostname to the canonical origin", async () => {
 
 test("renders every public content route", async () => {
   const routes = [
-    "/", "/about", "/buy", "/developers", "/faq", "/privacy", "/protocol",
+    "/", "/about", "/build", "/buy", "/developers", "/faq", "/integrations", "/privacy", "/protocol",
     "/proof-engine", "/project-brief", "/risks", "/roadmap", "/security", "/technology", "/terms", "/token", "/use-cases",
     "/whitepaper", "/insights", "/insights/verifiable-ai-service-receipts",
     "/insights/ai-agent-audit-trail", "/insights/api-sla-verification",

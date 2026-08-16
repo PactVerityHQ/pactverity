@@ -12,7 +12,7 @@ export default function TermsPage() {
     <PageFrame>
       <PageHero index="11" label="Terms" title="Terms for the PactVerity project." intro="This public website includes Proof Engine v1, a Receipt API beta, a deterministic simulator, the finalized fixed-supply PVTY mint and a read-only market-status tool. Public liquidity, automated custody and settlement are not represented as live." />
       <article className="content-section shell legal-copy">
-        <p><strong>Last updated: 4 August 2026.</strong></p>
+        <p><strong>Last updated: 16 August 2026.</strong></p>
         <h2>Informational purpose</h2>
         <p>The website includes an operational browser Proof Engine, public stateless Receipt API beta and deterministic scenario simulator. It also describes broader concepts, selected technical parameters and non-final plans. It does not create an obligation to build, launch, sell or support any future feature or token.</p>
         <h2>Proof Engine and Receipt API boundary</h2>
@@ -25,6 +25,8 @@ export default function TermsPage() {
         <p>PVTY has a finalized 50 million fixed supply at the official mainnet mint. PactVerity does not offer private or manual token sales. The Buy PVTY page checks independent route availability and links to third-party DEX interfaces; PactVerity does not control their quotes, execution, eligibility or availability. The site will never ask for private keys, recovery phrases or payment through private messages.</p>
         <h2>Permitted use</h2>
         <p>You may use the website for lawful informational purposes. You must not impersonate PactVerity, create misleading token listings, interfere with the service, attempt unauthorised access or use content to deceive others.</p>
+        <h2>Integration Challenge</h2>
+        <p>Submitting an application does not create employment, partnership, endorsement, confidentiality, exclusivity or an automatic right to compensation. The challenge advertises up to three 1,000 USDC awards from a maximum 3,000 USDC project commitment, but the pool is not represented as publicly escrowed. A reward becomes payable only when a selected applicant has written award terms and its accepted deliverables pass the published rubric. Applicants must own or have permission to submit their work, disclose material relationships and avoid secrets or third-party personal data.</p>
         <h2>External services</h2>
         <p>External links are provided for context. PactVerity does not control third-party wallets, blockchain networks, RPC providers, exchanges, aggregators or documentation sites.</p>
         <h2>Availability and changes</h2>

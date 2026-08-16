@@ -8,6 +8,7 @@ export const metadata = metadataFor({
 });
 
 const updates = [
+  ["16 August 2026", "Integration Challenge opened", "Opened public applications for three independent Receipt API reference integrations with a 100-point judging rubric and a project-committed maximum pool of 3,000 USDC. The pool is not represented as publicly escrowed."],
   ["16 August 2026", "Product Hunt scheduled", "Scheduled the PactVerity Proof Engine launch on Product Hunt for 17 August with public product facts, source links, technical categories and a first-comment evidence boundary."],
   ["16 August 2026", "Developer resources", "Opened the official public GitHub repository with quick-start examples, OpenAPI specification, assurance-receipt schema and evidence boundaries."],
   ["16 August 2026", "Official channels", "Opened and connected the official verified X account, Instagram Business profile and Facebook Page; added all three profiles to the website and organisation metadata."],

@@ -8,6 +8,8 @@ const routes = [
   { path: "/technology", changeFrequency: "weekly", priority: 0.9 },
   { path: "/use-cases", changeFrequency: "monthly", priority: 0.85 },
   { path: "/developers", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/build", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/integrations", changeFrequency: "weekly", priority: 0.88 },
   { path: "/whitepaper", changeFrequency: "monthly", priority: 0.85 },
   { path: "/activity", changeFrequency: "daily", priority: 0.8 },
   { path: "/technology/solana", changeFrequency: "monthly", priority: 0.8 },
@@ -38,7 +40,7 @@ const routes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: route.path ? `${baseUrl}${route.path}` : `${baseUrl}/`,
-    lastModified: new Date("2026-08-16"),
+    lastModified: new Date("2026-08-16T18:00:00.000Z"),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

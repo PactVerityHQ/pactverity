@@ -10,3 +10,28 @@ export const publicReceiptEvents = sqliteTable("public_receipt_events", {
   receiptIssuedAt: text("receipt_issued_at").notNull(),
   submittedAt: text("submitted_at").notNull(),
 }, (table) => [index("public_receipt_events_submitted_at_idx").on(table.submittedAt)]);
+
+export const developerApplications = sqliteTable("developer_applications", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  projectName: text("project_name").notNull(),
+  publicUrl: text("public_url").notNull(),
+  track: text("track").notNull(),
+  proposal: text("proposal").notNull(),
+  evidencePlan: text("evidence_plan").notNull(),
+  status: text("status").notNull(),
+  consentVersion: text("consent_version").notNull(),
+  submittedAt: text("submitted_at").notNull(),
+}, (table) => [
+  index("developer_applications_submitted_at_idx").on(table.submittedAt),
+  index("developer_applications_status_idx").on(table.status),
+]);
+
+export const newsletterSubscribers = sqliteTable("newsletter_subscribers", {
+  email: text("email").primaryKey(),
+  status: text("status").notNull(),
+  source: text("source").notNull(),
+  consentVersion: text("consent_version").notNull(),
+  subscribedAt: text("subscribed_at").notNull(),
+});
