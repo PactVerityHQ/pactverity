@@ -8,6 +8,7 @@ export const metadata = metadataFor({
 });
 
 const updates = [
+  ["17 August 2026", "Public builder work board", "Published three GitHub work specifications for the AI-agent receipt, API or SLA verification and evidence-tooling tracks, plus a separate independent security and evidence-model review request. Applications still require the official form and written selection before paid work begins."],
   ["17 August 2026", "Official Telegram community", "Opened the public PactVerity Community group with pinned safety rules, Shieldy verification and evidence-first moderation; connected the group to the official website and channel metadata."],
   ["16 August 2026", "Integration Challenge opened", "Opened public applications for three independent Receipt API reference integrations with a 100-point judging rubric and a project-committed maximum pool of 3,000 USDC. The pool is not represented as publicly escrowed."],
   ["16 August 2026", "Product Hunt scheduled", "Scheduled the PactVerity Proof Engine launch on Product Hunt for 17 August with public product facts, source links, technical categories and a first-comment evidence boundary."],
