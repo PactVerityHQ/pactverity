@@ -8,6 +8,7 @@ export const metadata = metadataFor({
 });
 
 const updates = [
+  ["16 August 2026", "Developer resources", "Opened the official public GitHub repository with quick-start examples, OpenAPI specification, assurance-receipt schema and evidence boundaries."],
   ["16 August 2026", "Official channels", "Opened and connected the official verified X account, Instagram Business profile and Facebook Page; added all three profiles to the website and organisation metadata."],
   ["16 August 2026", "Discovery", "Published a media kit, partnership contact route and public changelog; registered a Google Search Console verification method for the canonical website."],
   ["9 August 2026", "Public participation", "Replaced investor-style participation language with a public community route and kept purchase access gated by independent Jupiter route detection."],

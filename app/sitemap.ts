@@ -17,6 +17,8 @@ const routes = [
   { path: "/faq", changeFrequency: "monthly", priority: 0.75 },
   { path: "/roadmap", changeFrequency: "monthly", priority: 0.7 },
   { path: "/community", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/insights", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/insights/verifiable-ai-service-receipts", changeFrequency: "monthly", priority: 0.85 },
   { path: "/updates", changeFrequency: "weekly", priority: 0.7 },
   { path: "/media", changeFrequency: "monthly", priority: 0.65 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.65 },

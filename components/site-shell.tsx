@@ -4,6 +4,7 @@ const CANONICAL_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
 const OFFICIAL_X_PROFILE = "https://x.com/PactVerityHQ";
 const OFFICIAL_INSTAGRAM_PROFILE = "https://www.instagram.com/pactverityhq/";
 const OFFICIAL_FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61593334054073";
+const OFFICIAL_GITHUB_PROFILE = "https://github.com/PactVerityHQ";
 
 const mobileNavItems = [
   ["Protocol", "/protocol"],
@@ -17,6 +18,7 @@ const mobileNavItems = [
   ["Whitepaper", "/whitepaper"],
   ["Developers", "/developers"],
   ["Community", "/community"],
+  ["Insights", "/insights"],
   ["Updates", "/updates"],
   ["Media", "/media"],
   ["Contact", "/contact"],
@@ -55,6 +57,7 @@ export function SiteHeader() {
             <Link href="/roadmap">Roadmap</Link>
             <Link href="/whitepaper">Whitepaper</Link>
             <Link href="/community">Community</Link>
+            <Link href="/insights">Insights</Link>
           </nav>
           <Link className="header-cta" href="/technology">System status <span aria-hidden="true">↗</span></Link>
           <details className="mobile-menu">
@@ -130,6 +133,9 @@ export function SiteFooter() {
             </a>
             <a href={OFFICIAL_FACEBOOK_PAGE} target="_blank" rel="me noopener noreferrer">
               Facebook · PactVerity <span aria-hidden="true">↗</span>
+            </a>
+            <a href={OFFICIAL_GITHUB_PROFILE} target="_blank" rel="me noopener noreferrer">
+              GitHub · PactVerityHQ <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
