@@ -16,6 +16,7 @@ const mobileNavItems = [
   ["Token", "/token"],
   ["How to buy", "/buy"],
   ["Roadmap", "/roadmap"],
+  ["Project brief", "/project-brief"],
   ["Whitepaper", "/whitepaper"],
   ["Developers", "/developers"],
   ["Community", "/community"],
@@ -56,6 +57,7 @@ export function SiteHeader() {
               </div>
             </div>
             <Link href="/roadmap">Roadmap</Link>
+            <Link href="/project-brief">Project brief</Link>
             <Link href="/whitepaper">Whitepaper</Link>
             <Link href="/community">Community</Link>
             <Link href="/insights">Insights</Link>
@@ -102,6 +104,7 @@ export function SiteFooter() {
             <Link href="/token">Token</Link>
             <Link href="/buy">How to buy</Link>
             <Link href="/roadmap">Roadmap</Link>
+            <Link href="/project-brief">Project brief</Link>
           </div>
           <div>
             <p>Resources</p>

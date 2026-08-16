@@ -364,7 +364,7 @@ test("redirects the www hostname to the canonical origin", async () => {
 test("renders every public content route", async () => {
   const routes = [
     "/", "/about", "/buy", "/developers", "/faq", "/privacy", "/protocol",
-    "/proof-engine", "/risks", "/roadmap", "/security", "/technology", "/terms", "/token", "/use-cases",
+    "/proof-engine", "/project-brief", "/risks", "/roadmap", "/security", "/technology", "/terms", "/token", "/use-cases",
     "/whitepaper", "/insights", "/insights/verifiable-ai-service-receipts",
     "/insights/ai-agent-audit-trail", "/insights/api-sla-verification",
     "/insights/deterministic-vs-ai-evaluation", "/insights/cryptographic-receipt-anatomy",
