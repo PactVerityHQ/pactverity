@@ -43,6 +43,7 @@ export const organizationStructuredData = {
     "https://www.instagram.com/pactverityhq/",
     "https://www.facebook.com/profile.php?id=61593334054073",
     "https://www.youtube.com/@PactVerityHQ",
+    "https://t.me/PactVerityCommunity",
     "https://github.com/PactVerityHQ",
     "https://www.producthunt.com/products/pactverity",
   ],

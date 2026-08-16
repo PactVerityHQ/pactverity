@@ -6,6 +6,7 @@ const OFFICIAL_X_PROFILE = "https://x.com/PactVerityHQ";
 const OFFICIAL_INSTAGRAM_PROFILE = "https://www.instagram.com/pactverityhq/";
 const OFFICIAL_FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61593334054073";
 const OFFICIAL_YOUTUBE_CHANNEL = "https://www.youtube.com/@PactVerityHQ";
+const OFFICIAL_TELEGRAM_COMMUNITY = "https://t.me/PactVerityCommunity";
 const OFFICIAL_GITHUB_PROFILE = "https://github.com/PactVerityHQ";
 const OFFICIAL_PRODUCT_HUNT = "https://www.producthunt.com/products/pactverity";
 
@@ -152,6 +153,9 @@ export function SiteFooter() {
             </a>
             <a className="social-link" href={OFFICIAL_YOUTUBE_CHANNEL} target="_blank" rel="me noopener noreferrer">
               <SocialIcon platform="youtube" /> YouTube &middot; @PactVerityHQ <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a className="social-link" href={OFFICIAL_TELEGRAM_COMMUNITY} target="_blank" rel="me noopener noreferrer">
+              <SocialIcon platform="telegram" /> Telegram &middot; PactVerity Community <span aria-hidden="true">&#8599;</span>
             </a>
             <a className="social-link" href={OFFICIAL_GITHUB_PROFILE} target="_blank" rel="me noopener noreferrer">
               <SocialIcon platform="github" /> GitHub · PactVerityHQ <span aria-hidden="true">↗</span>

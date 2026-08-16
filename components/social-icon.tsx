@@ -1,10 +1,11 @@
-type SocialPlatform = "x" | "instagram" | "facebook" | "youtube" | "github" | "product-hunt";
+type SocialPlatform = "x" | "instagram" | "facebook" | "youtube" | "telegram" | "github" | "product-hunt";
 
 const marks: Record<SocialPlatform, string> = {
   x: "X",
   instagram: "◎",
   facebook: "f",
   youtube: "▶",
+  telegram: "TG",
   github: "GH",
   "product-hunt": "P",
 };
