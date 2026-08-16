@@ -17,6 +17,9 @@ const mobileNavItems = [
   ["Whitepaper", "/whitepaper"],
   ["Developers", "/developers"],
   ["Community", "/community"],
+  ["Updates", "/updates"],
+  ["Media", "/media"],
+  ["Contact", "/contact"],
   ["About", "/about"],
 ];
 
@@ -107,6 +110,9 @@ export function SiteFooter() {
             <Link href="/faq">FAQ</Link>
             <Link href="/about">About</Link>
             <Link href="/community">Community</Link>
+            <Link href="/updates">Updates</Link>
+            <Link href="/media">Media kit</Link>
+            <Link href="/contact">Contact</Link>
           </div>
           <div>
             <p>Legal</p>

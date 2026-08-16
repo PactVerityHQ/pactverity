@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   referrer: "origin-when-cross-origin",
   formatDetection: { email: false, address: false, telephone: false },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  verification: {
+    google: "bIF9q-lWwBKkvkFOJxJqgypz444Q_p21iUG_C8JBNMM",
+  },
   other: {
     "geo.region": "GB",
     "content-language": "en-GB",
