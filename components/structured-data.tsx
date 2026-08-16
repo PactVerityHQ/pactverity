@@ -25,7 +25,11 @@ export const organizationStructuredData = {
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   logo: absoluteUrl("/token/pactverity-token.png"),
-  sameAs: ["https://x.com/PactVerityHQ"],
+  sameAs: [
+    "https://x.com/PactVerityHQ",
+    "https://www.instagram.com/pactverityhq/",
+    "https://www.facebook.com/profile.php?id=61593334054073",
+  ],
 };
 
 export const proofEngineStructuredData = {

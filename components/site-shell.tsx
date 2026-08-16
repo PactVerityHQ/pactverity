@@ -2,6 +2,8 @@ import Link from "next/link";
 
 const CANONICAL_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
 const OFFICIAL_X_PROFILE = "https://x.com/PactVerityHQ";
+const OFFICIAL_INSTAGRAM_PROFILE = "https://www.instagram.com/pactverityhq/";
+const OFFICIAL_FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61593334054073";
 
 const mobileNavItems = [
   ["Protocol", "/protocol"],
@@ -116,6 +118,12 @@ export function SiteFooter() {
             <p>Official channels</p>
             <a href={OFFICIAL_X_PROFILE} target="_blank" rel="me noopener noreferrer">
               X · @PactVerityHQ <span aria-hidden="true">↗</span>
+            </a>
+            <a href={OFFICIAL_INSTAGRAM_PROFILE} target="_blank" rel="me noopener noreferrer">
+              Instagram · @pactverityhq <span aria-hidden="true">↗</span>
+            </a>
+            <a href={OFFICIAL_FACEBOOK_PAGE} target="_blank" rel="me noopener noreferrer">
+              Facebook · PactVerity <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
