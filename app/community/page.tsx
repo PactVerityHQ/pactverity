@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Community",
-  description: "PactVerity community participation, public token facts, current market status and transparent launch gates.",
-};
+export const metadata = metadataFor({
+  title: "PactVerity Community and Public Participation",
+  description: "Test PactVerity's live evidence tools, verify public PVTY token facts and follow transparent product and protocol launch gates.",
+  path: "/community",
+});
 
 const participation = [
   ["Use", "Test the Proof Engine, export receipts and independently recheck how supplied evidence is evaluated."],

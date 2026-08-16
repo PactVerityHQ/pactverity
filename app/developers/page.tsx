@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Developers",
-  description: "Use PactVerity's operational Receipt API beta, Proof Engine v1 and deterministic scenario simulator.",
-};
+export const metadata = metadataFor({
+  title: "AI Service Evidence Verification API for Developers",
+  description: "Build with PactVerity's Receipt API beta, Proof Engine v1, JSON receipt schema and deterministic verification tools for APIs and AI agents.",
+  path: "/developers",
+});
 
 const createReceiptExample = `curl -sS -X POST https://pactverity.com/api/v1/receipts \\
   -H 'Content-Type: application/json' \\

@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { ProtocolSimulator } from "../../components/protocol-simulator";
 import { TechnologyStatus } from "../../components/technology-status";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Technology and system status",
-  description: "Inspect PactVerity's operational Proof Engine, public receipt API beta, deterministic scale simulator and exact deployment boundaries.",
-  openGraph: {
-    title: "PactVerity technology — operational evidence stack",
-    description: "Live receipt creation, verification and deterministic synthetic scale testing with explicit $0 service and escrow volume.",
-  },
-};
+export const metadata = metadataFor({
+  title: "AI Verification Technology and System Status",
+  description: "Inspect PactVerity's live Proof Engine, Receipt API beta, deterministic simulator, public activity and exact deployment boundaries.",
+  path: "/technology",
+});
 
 export default function TechnologyPage() {
   return (

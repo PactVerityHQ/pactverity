@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
 import { DexPurchaseGateway } from "../../components/dex-purchase-gateway";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { TokenReadiness } from "../../components/token-readiness";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "PVTY market status",
-  description: "Verify the canonical PVTY mint and check whether Jupiter currently detects an independent SOL-to-PVTY route.",
-  openGraph: {
-    title: "PVTY market status — PactVerity",
-    description: "Canonical mint verification and read-only Jupiter route detection.",
-  },
-  twitter: {
-    card: "summary",
-    title: "PVTY market status — PactVerity",
-    description: "Verify the full mint and check whether a DEX route is currently detected.",
-  },
-};
+export const metadata = metadataFor({
+  title: "PVTY Token Market Status and Mint Verification",
+  description: "Verify the official PVTY Solana mint and check whether Jupiter currently detects an independent SOL-to-PVTY swap route.",
+  path: "/buy",
+});
 
 const buyingSteps = [
   ["01", "Prepare a Solana wallet", "Use Phantom or another compatible wallet installed from its official source. Keep enough SOL for the intended swap and network fees. Never reveal a recovery phrase."],

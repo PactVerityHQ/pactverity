@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "PactVerity's mission, operational product status and current organisational boundaries.",
-};
+export const metadata = metadataFor({
+  title: "About PactVerity",
+  description: "Learn about PactVerity's mission, live AI-service evidence tools, project status and clearly stated organisational boundaries.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

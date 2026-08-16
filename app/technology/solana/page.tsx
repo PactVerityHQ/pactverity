@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../../components/page-elements";
+import { metadataFor } from "../../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Solana settlement development",
-  description: "Inspect PactVerity's historical direct-sale candidate and developing service-escrow source, reserved identities, SBF hashes and isolated local-validator checks.",
-  openGraph: {
-    title: "PactVerity Solana settlement development",
-    description: "Two compiled Solana programs with selected public source and a published summary of local-validator checks. Devnet, audit and mainnet deployment remain pending.",
-  },
-};
+export const metadata = metadataFor({
+  title: "Solana Escrow and Settlement Development",
+  description: "Inspect PactVerity's developing Solana service-escrow source, reserved program identities, SBF hashes, threat model and deployment status.",
+  path: "/technology/solana",
+});
 
 const saleSource = [
   ["Build manifest", "/solana-source/v0.1/pactverity-sale/Cargo.toml"],

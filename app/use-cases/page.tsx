@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Use cases",
-  description: "Operational PactVerity Proof Engine and Receipt API checks, a deterministic synthetic simulator and future machine-verifiable service categories.",
-};
+export const metadata = metadataFor({
+  title: "AI Agent and API Verification Use Cases",
+  description: "See how PactVerity verifies supplied API latency, uptime, freshness and output integrity for AI agents and measurable digital services.",
+  path: "/use-cases",
+});
 
 const cases = [
   ["01", "Latency threshold", "Working now: compare supplied service latency against an explicit maximum measured in whole milliseconds."],

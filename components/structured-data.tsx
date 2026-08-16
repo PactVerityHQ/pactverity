@@ -1,0 +1,78 @@
+import { absoluteUrl, DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/seo";
+
+type JsonLdValue = Record<string, unknown> | Array<Record<string, unknown>>;
+
+export function StructuredData({ data }: { data: JsonLdValue }) {
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}
+
+export const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: SITE_NAME,
+  alternateName: ["Pact Verity", "PVTY"],
+  description: DEFAULT_DESCRIPTION,
+  inLanguage: "en-GB",
+};
+
+export const proofEngineStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${SITE_URL}/proof-engine#software`,
+  name: "PactVerity Proof Engine",
+  url: absoluteUrl("/proof-engine"),
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "AI service evidence verification",
+  operatingSystem: "Web",
+  browserRequirements: "Requires a modern browser with JavaScript enabled",
+  description:
+    "A free browser-based engine that checks supplied API and digital-service evidence against explicit rules and creates portable SHA-256 receipts.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "GBP",
+  },
+  featureList: [
+    "Latency threshold checks",
+    "Uptime threshold checks",
+    "Data freshness checks",
+    "SHA-256 output commitments",
+    "Portable receipt export and verification",
+    "Optional Solana wallet signature verification",
+  ],
+};
+
+export function breadcrumbStructuredData(
+  name: string,
+  path: string,
+  parent?: { name: string; path: string },
+) {
+  const items = [
+    { "@type": "ListItem", position: 1, name: "PactVerity", item: `${SITE_URL}/` },
+  ];
+
+  if (parent) {
+    items.push({
+      "@type": "ListItem",
+      position: 2,
+      name: parent.name,
+      item: absoluteUrl(parent.path),
+    });
+  }
+
+  items.push({
+    "@type": "ListItem",
+    position: items.length + 1,
+    name,
+    item: absoluteUrl(path),
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items,
+  };
+}

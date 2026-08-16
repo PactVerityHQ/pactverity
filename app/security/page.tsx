@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Security",
-  description: "Security boundaries for PactVerity's operational off-chain engine, stateless Receipt API beta and simulator, plus requirements for any future Solana launch.",
-};
+export const metadata = metadataFor({
+  title: "PactVerity Security and Verification Boundaries",
+  description: "Review the security model for PactVerity's Proof Engine, Receipt API and simulator, plus the audit gates for any future Solana deployment.",
+  path: "/security",
+});
 
 export default function SecurityPage() {
   return (

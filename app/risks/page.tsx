@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Risk disclosure",
-  description: "Risk disclosure for PactVerity's evidence stack, fixed-supply PVTY mint, independent DEX liquidity and undeployed Solana settlement layer.",
-};
+export const metadata = metadataFor({
+  title: "PactVerity and PVTY Risk Disclosure",
+  description: "Read the risks and limitations of PactVerity's evidence tools, fixed-supply PVTY token, independent DEX liquidity and planned Solana protocol.",
+  path: "/risks",
+});
 
 export default function RisksPage() {
   return (

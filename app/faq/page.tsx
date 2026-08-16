@@ -1,7 +1,12 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero, SectionTitle } from "../../components/page-elements";
+import { StructuredData, breadcrumbStructuredData } from "../../components/structured-data";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "FAQ", description: "Plain-language answers about the live PactVerity project, operational evidence stack, finalized PVTY token and planned settlement layer." };
+export const metadata = metadataFor({
+  title: "PactVerity FAQ - AI Verification, PVTY and Solana",
+  description: "Get clear answers about PactVerity's live Proof Engine, evidence receipts, PVTY token, market status and planned Solana settlement layer.",
+  path: "/faq",
+});
 
 const questions = [
   ["01", "What is PactVerity in simple terms?", "PactVerity is a live public evidence-verification project for AI software and digital services. Proof Engine v1 tests supplied service evidence against explicit rules, the public Receipt API beta creates and verifies the same receipts, and the deterministic simulator runs reproducible scenarios. Automated custody and settlement are later protocol layers."],
@@ -18,6 +23,33 @@ const questions = [
   ["12", "How is the PVTY price determined?", "PVTY has no guaranteed or fixed price. Once liquidity is active, the live pool balance and buyer or seller activity determine the DEX quote. Shallow liquidity can cause high price impact and rapid price changes."],
 ];
 
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: questions.map(([, question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
 export default function FAQPage() {
-  return <PageFrame><PageHero index="08" label="FAQ" title="Straight answers. Verifiable status." intro="These answers distinguish the live PactVerity project, finalized PVTY token and operational evidence stack from the developing Solana settlement layer." /><section className="content-section shell"><SectionTitle index="01 / Questions" title="What you should know before using the project." /><div className="faq-list">{questions.map(([number, question, answer]) => <details key={number}><summary><span>{number}</span><span>{question}</span><span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section></PageFrame>;
+  return (
+    <PageFrame>
+      <StructuredData data={faqStructuredData} />
+      <StructuredData data={breadcrumbStructuredData("FAQ", "/faq")} />
+      <PageHero index="08" label="FAQ" title="Straight answers. Verifiable status." intro="These answers distinguish the live PactVerity project, finalized PVTY token and operational evidence stack from the developing Solana settlement layer." />
+      <section className="content-section shell">
+        <SectionTitle index="01 / Questions" title="What you should know before using the project." />
+        <div className="faq-list">
+          {questions.map(([number, question, answer]) => (
+            <details key={number}>
+              <summary><span>{number}</span><span>{question}</span><span aria-hidden="true">+</span></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </PageFrame>
+  );
 }

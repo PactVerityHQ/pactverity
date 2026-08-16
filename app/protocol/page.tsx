@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Protocol",
-  description: "PactVerity's operational evidence stack and planned Solana settlement protocol.",
-};
+export const metadata = metadataFor({
+  title: "AI Agent Service Verification Protocol",
+  description: "Explore PactVerity's working evidence-verification stack and the planned Solana escrow, collateral, challenge and settlement protocol.",
+  path: "/protocol",
+});
 
 const roles = [
   ["01", "Buyer agent", "Would define or accept the job terms and fund stablecoin escrow after the Solana programs are deployed."],

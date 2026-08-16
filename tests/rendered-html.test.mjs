@@ -46,9 +46,6 @@ import {
 } from "../lib/solana-rpc-relay.ts";
 import { TOKEN_CONFIG } from "../lib/token-config.ts";
 
-const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
-
 const workerUrl = new URL("../dist/server/index.js", import.meta.url);
 workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
 const { default: worker } = await import(workerUrl.href);
@@ -335,7 +332,7 @@ async function makeSignedCeremony(options = {}) {
   };
 }
 
-test("renders development preview metadata and security headers", async () => {
+test("renders production SEO metadata and security headers", async () => {
   const response = await fetchRoute("/");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
@@ -345,7 +342,12 @@ test("renders development preview metadata and security headers", async () => {
   assert.match(response.headers.get("content-security-policy") ?? "", /connect-src 'self'/);
   assert.doesNotMatch(response.headers.get("content-security-policy") ?? "", /solana-rpc\.publicnode\.com/);
   assert.doesNotMatch(response.headers.get("content-security-policy") ?? "", /api\.mainnet-beta\.solana\.com/);
-  assert.match(await response.text(), developmentPreviewMeta);
+  const html = await response.text();
+  assert.doesNotMatch(html, /name=["']codex-preview["']/i);
+  assert.match(html, /<title>PactVerity - AI Service Verification for Autonomous Commerce<\/title>/i);
+  assert.match(html, /<link rel=["']canonical["'] href=["']https:\/\/pactverity\.com\/["']/i);
+  assert.match(html, /property=["']og:image["'] content=["']https:\/\/pactverity\.com\/og-seo-2026\.png["']/i);
+  assert.match(html, /"@type":"WebSite"/i);
 });
 
 test("renders every public content route", async () => {
@@ -465,9 +467,9 @@ test("labels the multi-million figure as synthetic beside zero actual funds", as
 test("publishes the liquidity-gated DEX buying gateway and disclosures", async () => {
   const buyResponse = await fetchRoute("/buy");
   const buyHtml = await buyResponse.text();
-  assert.match(buyHtml, /Verify\. Quote\. Swap\./i);
-  assert.match(buyHtml, /Jupiter activates after route detection/i);
-  assert.match(buyHtml, /Open Raydium/i);
+  assert.match(buyHtml, /Verify the mint\. Check the route\./i);
+  assert.match(buyHtml, /Read-only market check/i);
+  assert.match(buyHtml, /No verified public route/i);
   assert.match(buyHtml, /official 50,000,000 PVTY supply is finalized/i);
   assert.match(buyHtml, /Buying PVTY can result in total loss/i);
   assert.match(buyHtml, /Jupiter|Raydium/i);

@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero, StatusBanner } from "../../components/page-elements";
 import { PrintButton } from "../../components/print-button";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Whitepaper",
-  description: "PactVerity whitepaper v0.7 — live public MVP, operational evidence tools, finalized PVTY, DEX market access and planned Solana settlement.",
-  openGraph: { title: "PactVerity whitepaper v0.7", description: "PactVerity project, Proof Engine, Receipt API, public activity, finalized PVTY, market-status tooling, settlement design and risks." },
-  twitter: { card: "summary", title: "PactVerity whitepaper v0.7", description: "Live public evidence project, verified PVTY, independent DEX access and transparent settlement-development boundaries." },
-};
+export const metadata = metadataFor({
+  title: "PactVerity Whitepaper - AI Service Assurance Protocol",
+  description: "Read the PactVerity whitepaper covering the live evidence-verification MVP, Receipt API, PVTY token design and planned Solana settlement protocol.",
+  path: "/whitepaper",
+});
 
 const toc = [
   ["01", "Executive summary", "summary"], ["02", "Operating stack and metrics", "working-implementation"], ["03", "Problem", "problem"], ["04", "Protocol", "protocol-model"], ["05", "Architecture", "architecture"], ["06", "Token and fees", "token-design"], ["07", "Governance", "governance"], ["08", "Security", "security-model"], ["09", "Risks", "limitations"], ["10", "Roadmap", "paper-roadmap"], ["11", "Version history", "version-history"],

@@ -82,7 +82,7 @@ export function SiteFooter() {
       <div className="shell footer-main">
         <div>
           <Brand />
-          <p>A live public evidence-verification project with an operational Proof Engine, Receipt API beta, activity ledger and finalized PVTY token on Solana.</p>
+          <p>A live AI-service evidence-verification project with an operational Proof Engine, Receipt API beta, public activity ledger and finalized PVTY token on Solana.</p>
         </div>
         <div className="footer-nav">
           <div>

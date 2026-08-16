@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Terms", description: "Terms for the live PactVerity website, operational evidence tools, finalized PVTY token and independent DEX access." };
+export const metadata = metadataFor({
+  title: "Terms",
+  description: "Terms for the PactVerity website, Proof Engine, Receipt API beta, deterministic simulator, PVTY token information and independent DEX access.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

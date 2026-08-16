@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { OwnerTokenLaunchLoader } from "../../../components/owner-token-launch-loader";
 import { PageFrame } from "../../../components/page-elements";
+import { metadataFor } from "../../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Owner token administration",
-  description: "Finalized PVTY mint verification and restricted owner-signed metadata migration.",
-  robots: { index: false, follow: false, nocache: true },
-};
+export const metadata = metadataFor({
+  title: "Owner Token Administration",
+  description: "Restricted owner console for finalized PVTY mint verification and metadata maintenance.",
+  path: "/owner/launch",
+  noIndex: true,
+});
 
 export default function OwnerLaunchPage() {
   return (

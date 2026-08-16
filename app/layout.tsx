@@ -1,32 +1,38 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { StructuredData, websiteStructuredData } from "../components/structured-data";
+import { metadataFor, SITE_URL } from "../lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  ...metadataFor({
+    title: "PactVerity - AI Service Verification for Autonomous Commerce",
+    description:
+      "Verify measurable AI-agent, API and digital-service delivery with deterministic checks and portable cryptographic receipts from PactVerity's live Proof Engine.",
+    path: "/",
+    absoluteTitle: true,
+  }),
   title: {
-    default: "PactVerity — Assurance for autonomous commerce",
+    default: "PactVerity - AI Service Verification for Autonomous Commerce",
     template: "%s | PactVerity",
   },
-  description:
-    "PactVerity is a public evidence-verification MVP with an operational Proof Engine, Receipt API beta, deterministic simulator and a finalized 50 million PVTY supply.",
   metadataBase: new URL("https://pactverity.com"),
-  openGraph: {
-    title: "PactVerity — Assurance for autonomous commerce",
-    description: "Use the evidence stack, inspect the finalized PVTY mint and review PactVerity's current technical and organisational status.",
-    type: "website",
-    images: [{ url: "/og.png", width: 1733, height: 909, alt: "PactVerity evidence verification system" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "PactVerity — Assurance for autonomous commerce",
-    description: "PactVerity evidence tools, a verified fixed-supply PVTY mint and transparent project status.",
-    images: ["/og.png"],
-  },
+  applicationName: "PactVerity",
+  category: "technology",
+  creator: "PactVerity",
+  publisher: "PactVerity",
+  manifest: "/manifest.webmanifest",
+  referrer: "origin-when-cross-origin",
   formatDetection: { email: false, address: false, telephone: false },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  other: {
+    "geo.region": "GB",
+    "content-language": "en-GB",
+    "og:see_also": `${SITE_URL}/whitepaper`,
+  },
 };
 
 export const viewport: Viewport = {
@@ -37,8 +43,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>{children}</body>
+    <html lang="en-GB">
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <StructuredData data={websiteStructuredData} />
+        {children}
+      </body>
     </html>
   );
 }

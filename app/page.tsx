@@ -67,7 +67,7 @@ export default function Home() {
               AI agents can pay. PactVerity makes delivery accountable.
             </h1>
             <p className="hero-lede">
-              A live evidence-verification MVP for measurable digital services,
+              Live AI-service evidence verification for APIs, software agents and measurable digital services,
               designed to connect to a future Solana escrow, collateral and settlement layer.
             </p>
             <div className="hero-actions">

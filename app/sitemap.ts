@@ -1,13 +1,33 @@
 import type { MetadataRoute } from "next";
 
 const baseUrl = "https://pactverity.com";
-const routes = ["", "/protocol", "/technology", "/technology/solana", "/proof-engine", "/activity", "/use-cases", "/token", "/buy", "/roadmap", "/whitepaper", "/developers", "/community", "/security", "/faq", "/about", "/risks", "/privacy", "/terms"];
+const routes = [
+  { path: "", changeFrequency: "weekly", priority: 1 },
+  { path: "/proof-engine", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/protocol", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/technology", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/use-cases", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/developers", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/whitepaper", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/activity", changeFrequency: "daily", priority: 0.8 },
+  { path: "/technology/solana", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/token", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/buy", changeFrequency: "daily", priority: 0.75 },
+  { path: "/security", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/roadmap", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/community", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.65 },
+  { path: "/risks", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.4 },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.4 },
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date("2026-08-08"),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.7,
+    url: `${baseUrl}${route.path}`,
+    lastModified: new Date("2026-08-16"),
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 }

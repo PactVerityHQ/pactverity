@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Privacy", description: "Privacy boundaries for PactVerity's local Proof Engine, public stateless Receipt API beta, deterministic simulator and website." };
+export const metadata = metadataFor({
+  title: "Privacy",
+  description: "Review data handling and privacy boundaries for PactVerity's local Proof Engine, stateless Receipt API beta, simulator and website.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

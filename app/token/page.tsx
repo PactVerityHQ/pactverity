@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Token",
-  description: "PVTY's verified 50 million fixed supply on Solana, official mint address, authority status and planned collateral utility.",
-  openGraph: { title: "PVTY token — fixed supply live", description: "The verified PVTY mint, fixed supply and on-chain authority status." },
-  twitter: { card: "summary", title: "PVTY token — fixed supply live", description: "50 million PVTY finalized on Solana with mint and freeze authorities removed." },
-};
+export const metadata = metadataFor({
+  title: "PVTY Token on Solana - Supply, Mint and Utility",
+  description: "Verify PVTY's fixed 50 million Solana supply, official mint address, removed authorities, treasury concentration and planned collateral utility.",
+  path: "/token",
+});
 
 const allocations = [
   ["45% · 22.5M", "Network work rewards", "Proposed release over 10 years after utility activation, within annual caps and for verified work—not passive holding."],

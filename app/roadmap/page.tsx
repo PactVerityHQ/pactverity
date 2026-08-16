@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Roadmap", description: "PactVerity development roadmap and evidence-based launch gates." };
+export const metadata = metadataFor({
+  title: "PactVerity Development Roadmap",
+  description: "Track PactVerity's evidence-based roadmap for the live Proof Engine, developer tools, security review and future Solana settlement protocol.",
+  path: "/roadmap",
+});
 
 const phases = [
   {

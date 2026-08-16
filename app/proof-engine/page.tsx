@@ -1,19 +1,19 @@
-import type { Metadata } from "next";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { ProofEngineLoader } from "../../components/proof-engine-loader";
+import { StructuredData, breadcrumbStructuredData, proofEngineStructuredData } from "../../components/structured-data";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Proof Engine",
-  description: "Run PactVerity's working deterministic SLA evidence verifier and create a portable cryptographic receipt.",
-  openGraph: {
-    title: "PactVerity Proof Engine — working public MVP",
-    description: "Evaluate user-supplied service evidence, create a SHA-256 receipt and verify an optional Solana-wallet signature.",
-  },
-};
+export const metadata = metadataFor({
+  title: "SLA Proof Engine for APIs and AI Agents",
+  description: "Run PactVerity's free deterministic SLA evidence verifier for APIs and AI agents, then export or recheck a portable SHA-256 receipt.",
+  path: "/proof-engine",
+});
 
 export default function ProofEnginePage() {
   return (
     <PageFrame>
+      <StructuredData data={proofEngineStructuredData} />
+      <StructuredData data={breadcrumbStructuredData("Proof Engine", "/proof-engine")} />
       <PageHero
         index="01"
         label="Working technology"

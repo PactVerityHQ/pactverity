@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { PublicActivity } from "../../components/public-activity";
+import { metadataFor } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Public Receipt Activity",
-  description: "Inspect genuine, voluntarily published PactVerity receipt summaries without exposing agreement or evidence data.",
-};
+export const metadata = metadataFor({
+  title: "Public AI Service Verification Receipts",
+  description: "Inspect voluntarily published PactVerity receipt summaries and cryptographic verification results without exposing private agreement or evidence data.",
+  path: "/activity",
+});
 
 export default function ActivityPage() {
   return (
