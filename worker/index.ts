@@ -46,6 +46,18 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    if (url.hostname === "www.pactverity.com") {
+      url.hostname = "pactverity.com";
+      url.protocol = "https:";
+      return new Response(null, {
+        status: 308,
+        headers: {
+          Location: url.toString(),
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    }
+
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       const imageResponse = await handleImageOptimization(request, {

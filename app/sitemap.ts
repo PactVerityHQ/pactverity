@@ -19,6 +19,10 @@ const routes = [
   { path: "/community", changeFrequency: "monthly", priority: 0.7 },
   { path: "/insights", changeFrequency: "weekly", priority: 0.8 },
   { path: "/insights/verifiable-ai-service-receipts", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/insights/ai-agent-audit-trail", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/insights/api-sla-verification", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/insights/deterministic-vs-ai-evaluation", changeFrequency: "monthly", priority: 0.82 },
+  { path: "/insights/cryptographic-receipt-anatomy", changeFrequency: "monthly", priority: 0.82 },
   { path: "/updates", changeFrequency: "weekly", priority: 0.7 },
   { path: "/media", changeFrequency: "monthly", priority: 0.65 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.65 },
@@ -30,7 +34,7 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
-    url: `${baseUrl}${route.path}`,
+    url: route.path ? `${baseUrl}${route.path}` : `${baseUrl}/`,
     lastModified: new Date("2026-08-16"),
     changeFrequency: route.changeFrequency,
     priority: route.priority,

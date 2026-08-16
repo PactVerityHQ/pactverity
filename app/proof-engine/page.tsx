@@ -33,6 +33,26 @@ export default function ProofEnginePage() {
           <article className="content-card"><div className="card-kicker"><span>Does not prove</span><span>×</span></div><h3>Evidence truth</h3><p>The MVP does not independently collect evidence, establish trusted time, confirm service delivery, move funds or execute a refund.</p></article>
         </div>
       </section>
+      <section className="content-section shell">
+        <SectionTitle index="05 / How verification works" title="A four-stage, replayable evidence path." text="The engine keeps agreement terms, observations and decisions separate so another verifier can inspect each stage." />
+        <div className="content-grid-2">
+          <article className="content-card highlight"><div className="card-kicker"><span>01</span><span>Terms</span></div><h3>Define measurable conditions</h3><p>The receipt identifies the service and records explicit criteria: maximum latency, minimum uptime, maximum evidence age and an optional expected output commitment. Values use fixed units rather than ambiguous prose.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>02</span><span>Evidence</span></div><h3>Supply bounded observations</h3><p>The current MVP accepts caller-supplied measurements and an observation time. It validates field shape and limits, but it does not claim that PactVerity independently collected the measurements.</p></article>
+          <article className="content-card blue"><div className="card-kicker"><span>03</span><span>Checks</span></div><h3>Evaluate every rule</h3><p>Engine v1 applies the published comparisons and preserves each individual result. A final outcome therefore remains explainable instead of hiding behind a single score.</p></article>
+          <article className="content-card highlight"><div className="card-kicker"><span>04</span><span>Receipt</span></div><h3>Canonicalise and commit</h3><p>The engine normalises the record, applies domain separation and calculates a SHA-256 digest. Importing the receipt repeats the checks and commitment so later alteration becomes detectable.</p></article>
+        </div>
+      </section>
+      <section className="content-section shell">
+        <SectionTitle index="06 / Where it fits" title="Verification for agents, APIs and measurable digital work." text="The model is most useful when service terms can be represented as objective conditions and the evidence source is disclosed." />
+        <div className="article-copy">
+          <p>An AI agent can retain a receipt after calling a paid API, requesting a data product or completing an automated workflow. A platform operator can attach the same structure to an incident review. A buyer and provider can compare the individual checks without relying on screenshots from either party.</p>
+          <p>The receipt does not replace monitoring, identity, authorisation, contracts or dispute procedures. Those systems can strengthen the evidence boundary, but they remain separate responsibilities. PactVerity deliberately reports this distinction so a deterministic result is not mistaken for independent certification.</p>
+        </div>
+        <div className="content-grid-2">
+          <article className="content-card"><h3>For API builders</h3><p>Expose measurable delivery evidence and let integrators retain a versioned, machine-readable result.</p><NextLink href="/insights/api-sla-verification">Read the API SLA guide</NextLink></article>
+          <article className="content-card blue"><h3>For agent operators</h3><p>Preserve the policy, evidence and decision path surrounding consequential automated work.</p><NextLink href="/insights/ai-agent-audit-trail">Read the audit-trail guide</NextLink></article>
+        </div>
+      </section>
       <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Implementation boundary</p><h2>See what is working and what comes next.</h2></div><NextLink href="/protocol">Protocol status</NextLink></div></section>
     </PageFrame>
   );

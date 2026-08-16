@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { organizationStructuredData, StructuredData, websiteStructuredData } from "../components/structured-data";
 import { metadataFor, SITE_URL } from "../lib/seo";
 import "./globals.css";
-
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   ...metadataFor({
@@ -47,7 +43,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
         <StructuredData data={[websiteStructuredData, organizationStructuredData]} />
         {children}
       </body>

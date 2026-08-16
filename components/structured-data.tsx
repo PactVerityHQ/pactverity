@@ -25,6 +25,19 @@ export const organizationStructuredData = {
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   logo: absoluteUrl("/token/pactverity-token.png"),
+  email: "contact@pactverity.com",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "technical enquiries",
+    email: "contact@pactverity.com",
+    availableLanguage: "English",
+  },
+  knowsAbout: [
+    "AI agent verification",
+    "API service-level verification",
+    "deterministic evidence checks",
+    "cryptographic assurance receipts",
+  ],
   sameAs: [
     "https://x.com/PactVerityHQ",
     "https://www.instagram.com/pactverityhq/",
@@ -33,6 +46,46 @@ export const organizationStructuredData = {
     "https://www.producthunt.com/products/pactverity",
   ],
 };
+
+export const publicReceiptDatasetStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": `${SITE_URL}/activity#dataset`,
+  name: "PactVerity Public Receipt Activity",
+  description:
+    "A privacy-minimised public dataset of voluntarily published PactVerity receipt summaries, including receipt digests, outcomes, engine versions, check counts and timestamps.",
+  url: absoluteUrl("/activity"),
+  creator: { "@id": `${SITE_URL}/#organization` },
+  isAccessibleForFree: true,
+  license: absoluteUrl("/terms"),
+  distribution: {
+    "@type": "DataDownload",
+    encodingFormat: "application/json",
+    contentUrl: absoluteUrl("/api/v1/public-receipts"),
+  },
+};
+
+export function techArticleStructuredData(options: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: options.headline,
+    description: options.description,
+    datePublished: options.datePublished,
+    dateModified: options.dateModified ?? options.datePublished,
+    author: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    mainEntityOfPage: absoluteUrl(options.path),
+    image: absoluteUrl("/og-seo-2026.png"),
+    inLanguage: "en-GB",
+  };
+}
 
 export const proofEngineStructuredData = {
   "@context": "https://schema.org",

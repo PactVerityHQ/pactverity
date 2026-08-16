@@ -348,13 +348,26 @@ test("renders production SEO metadata and security headers", async () => {
   assert.match(html, /<link rel=["']canonical["'] href=["']https:\/\/pactverity\.com\/["']/i);
   assert.match(html, /property=["']og:image["'] content=["']https:\/\/pactverity\.com\/og-seo-2026\.png["']/i);
   assert.match(html, /"@type":"WebSite"/i);
+  assert.doesNotMatch(html, /\/workspace\/sites\/.*\.woff2/i);
+});
+
+test("redirects the www hostname to the canonical origin", async () => {
+  const response = await worker.fetch(
+    new Request("https://www.pactverity.com/proof-engine?source=search"),
+    env,
+    ctx,
+  );
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("location"), "https://pactverity.com/proof-engine?source=search");
 });
 
 test("renders every public content route", async () => {
   const routes = [
     "/", "/about", "/buy", "/developers", "/faq", "/privacy", "/protocol",
     "/proof-engine", "/risks", "/roadmap", "/security", "/technology", "/terms", "/token", "/use-cases",
-    "/whitepaper",
+    "/whitepaper", "/insights", "/insights/verifiable-ai-service-receipts",
+    "/insights/ai-agent-audit-trail", "/insights/api-sla-verification",
+    "/insights/deterministic-vs-ai-evaluation", "/insights/cryptographic-receipt-anatomy",
   ];
 
   for (const route of routes) {
@@ -794,6 +807,7 @@ test("serves discovery files and a custom 404", async () => {
   assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/whitepaper<\/loc>/i);
   assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/proof-engine<\/loc>/i);
   assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/technology<\/loc>/i);
+  assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/insights\/ai-agent-audit-trail<\/loc>/i);
 
   const missing = await fetchRoute("/this-route-does-not-exist");
   assert.equal(missing.status, 404);
