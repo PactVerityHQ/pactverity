@@ -274,6 +274,13 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .footer-nav p { margin: 0 0 8px; font-family: var(--font-geist-mono); text-transform: uppercase; color: var(--lime); font-size: 11px; letter-spacing: .08em; }
 .footer-nav a { color: rgba(255,255,255,.75); font-size: 14px; }
 .footer-nav a:hover { color: white; }
+.social-link { display: inline-flex; align-items: center; gap: 8px; }
+.social-icon { display: inline-grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; border: 1px solid currentColor; border-radius: 6px; font-family: var(--font-geist-mono); font-size: 10px; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.social-icon-instagram { border-radius: 7px; font-size: 16px; }
+.social-icon-facebook { background: #1877f2; border-color: #1877f2; color: #fff; font-family: Arial, sans-serif; font-size: 17px; }
+.social-icon-youtube { width: 26px; flex-basis: 26px; border-color: #ff0033; background: #ff0033; color: #fff; font-size: 9px; }
+.social-icon-github { border-radius: 50%; font-size: 8px; }
+.social-icon-product-hunt { border-radius: 50%; background: #da552f; border-color: #da552f; color: #fff; font-size: 13px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 24px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.5); font-family: var(--font-geist-mono); font-size: 10px; text-transform: uppercase; }
 
 /* Shared inner-page system */

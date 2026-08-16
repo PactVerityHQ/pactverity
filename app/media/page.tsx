@@ -1,4 +1,5 @@
 import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { SocialIcon } from "../../components/social-icon";
 import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
@@ -50,11 +51,12 @@ export default function MediaPage() {
       <section className="content-section shell">
         <SectionTitle index="04 / Official channels" title="Confirm announcements at the source." />
         <ul className="check-list">
-          <li><a className="text-link" href="https://x.com/PactVerityHQ" target="_blank" rel="me noopener noreferrer">X · @PactVerityHQ <span aria-hidden="true">↗</span></a></li>
-          <li><a className="text-link" href="https://www.instagram.com/pactverityhq/" target="_blank" rel="me noopener noreferrer">Instagram · @pactverityhq <span aria-hidden="true">↗</span></a></li>
-          <li><a className="text-link" href="https://www.facebook.com/profile.php?id=61593334054073" target="_blank" rel="me noopener noreferrer">Facebook · PactVerity <span aria-hidden="true">↗</span></a></li>
-          <li><a className="text-link" href="https://github.com/PactVerityHQ/pactverity" target="_blank" rel="me noopener noreferrer">GitHub · developer repository <span aria-hidden="true">↗</span></a></li>
-          <li><a className="text-link" href="https://www.producthunt.com/products/pactverity" target="_blank" rel="me noopener noreferrer">Product Hunt · PactVerity <span aria-hidden="true">↗</span></a></li>
+          <li><a className="text-link social-link" href="https://www.youtube.com/@PactVerityHQ" target="_blank" rel="me noopener noreferrer"><SocialIcon platform="youtube" /> YouTube &middot; @PactVerityHQ <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a className="text-link social-link" href="https://x.com/PactVerityHQ" target="_blank" rel="me noopener noreferrer"><SocialIcon platform="x" /> X · @PactVerityHQ <span aria-hidden="true">↗</span></a></li>
+          <li><a className="text-link social-link" href="https://www.instagram.com/pactverityhq/" target="_blank" rel="me noopener noreferrer"><SocialIcon platform="instagram" /> Instagram · @pactverityhq <span aria-hidden="true">↗</span></a></li>
+          <li><a className="text-link social-link" href="https://www.facebook.com/profile.php?id=61593334054073" target="_blank" rel="me noopener noreferrer"><SocialIcon platform="facebook" /> Facebook · PactVerity <span aria-hidden="true">↗</span></a></li>
+          <li><a className="text-link social-link" href="https://github.com/PactVerityHQ/pactverity" target="_blank" rel="me noopener noreferrer"><SocialIcon platform="github" /> GitHub · developer repository <span aria-hidden="true">↗</span></a></li>
+          <li><a className="text-link social-link" href="https://www.producthunt.com/products/pactverity" target="_blank" rel="me noopener noreferrer"><SocialIcon platform="product-hunt" /> Product Hunt · PactVerity <span aria-hidden="true">↗</span></a></li>
           <li><a className="text-link" href="mailto:contact@pactverity.com?subject=PactVerity%20media%20enquiry">Media enquiries · contact@pactverity.com <span aria-hidden="true">→</span></a></li>
         </ul>
       </section>
