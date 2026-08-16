@@ -96,6 +96,18 @@ export default function Home() {
           <p><strong>Simulation only.</strong> $25.0M is reproducible model input—not TVL, revenue, customer activity, adoption, funds secured or historical funds moved.</p>
         </section>
 
+        <section className="section shell campaign-home" aria-labelledby="campaign-video-title">
+          <div className="section-heading">
+            <p className="section-index">02 / #ProofNotPromises</p>
+            <h2 id="campaign-video-title">Watch PactVerity explained without the hype.</h2>
+            <p>Ten narrated episodes cover the live Proof Engine, Receipt API beta, AI-agent verification model, PVTY token facts, concentration risk, market boundaries and roadmap gates.</p>
+          </div>
+          <div className="campaign-home-grid">
+            <div className="campaign-feature-video"><iframe src="https://www.youtube-nocookie.com/embed/vY4mjRUiwP0" title="What Is PactVerity?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>
+            <div className="campaign-home-copy"><span>10 episodes · 50 minutes</span><h3>Start with evidence.</h3><p>Each video distinguishes operational software, proposed protocol functions and token-market facts. No episode promises price, liquidity or returns.</p><Link className="button button-primary" href="/watch">Watch the full series</Link><Link className="text-link" href="/transparency">Open transparency dashboard <span aria-hidden="true">&#8594;</span></Link></div>
+          </div>
+        </section>
+
         <section className="section shell" id="how-it-works" aria-labelledby="how-title">
           <div className="section-heading">
             <p className="section-index">03 / How it works</p>

@@ -6,10 +6,10 @@ export const DEFAULT_DESCRIPTION =
   "PactVerity is a live AI-service evidence verification project with a working Proof Engine, Receipt API beta and portable cryptographic receipts.";
 
 const SOCIAL_IMAGE = {
-  url: "/og-seo-2026.png",
-  width: 1731,
-  height: 909,
-  alt: "PactVerity AI service verification for autonomous commerce",
+  url: "/proof-not-promises.png",
+  width: 1672,
+  height: 941,
+  alt: "PactVerity Proof Not Promises campaign - verify the claim and inspect the evidence",
 };
 
 type MetadataOptions = {

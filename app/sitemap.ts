@@ -18,6 +18,8 @@ const routes = [
   { path: "/roadmap", changeFrequency: "monthly", priority: 0.7 },
   { path: "/project-brief", changeFrequency: "weekly", priority: 0.85 },
   { path: "/community", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/watch", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/transparency", changeFrequency: "daily", priority: 0.9 },
   { path: "/insights", changeFrequency: "weekly", priority: 0.8 },
   { path: "/insights/verifiable-ai-service-receipts", changeFrequency: "monthly", priority: 0.85 },
   { path: "/insights/ai-agent-audit-trail", changeFrequency: "monthly", priority: 0.85 },

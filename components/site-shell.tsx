@@ -22,6 +22,8 @@ const mobileNavItems = [
   ["Whitepaper", "/whitepaper"],
   ["Developers", "/developers"],
   ["Community", "/community"],
+  ["Watch", "/watch"],
+  ["Transparency", "/transparency"],
   ["Insights", "/insights"],
   ["Updates", "/updates"],
   ["Media", "/media"],
@@ -62,6 +64,8 @@ export function SiteHeader() {
             <Link href="/project-brief">Project brief</Link>
             <Link href="/whitepaper">Whitepaper</Link>
             <Link href="/community">Community</Link>
+            <Link href="/watch">Watch</Link>
+            <Link href="/transparency">Transparency</Link>
             <Link href="/insights">Insights</Link>
           </nav>
           <Link className="header-cta" href="/technology">System status <span aria-hidden="true">↗</span></Link>
@@ -119,6 +123,8 @@ export function SiteFooter() {
             <Link href="/faq">FAQ</Link>
             <Link href="/about">About</Link>
             <Link href="/community">Community</Link>
+            <Link href="/watch">Watch</Link>
+            <Link href="/transparency">Transparency</Link>
             <Link href="/updates">Updates</Link>
             <Link href="/media">Media kit</Link>
             <Link href="/contact">Contact</Link>
