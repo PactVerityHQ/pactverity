@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const CANONICAL_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
+const OFFICIAL_X_PROFILE = "https://x.com/PactVerityHQ";
 
 const mobileNavItems = [
   ["Protocol", "/protocol"],
@@ -110,6 +111,12 @@ export function SiteFooter() {
             <Link href="/risks">Risk disclosure</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
+          </div>
+          <div>
+            <p>Official channels</p>
+            <a href={OFFICIAL_X_PROFILE} target="_blank" rel="me noopener noreferrer">
+              X · @PactVerityHQ <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </div>

@@ -45,6 +45,8 @@ export function metadataFor({
     },
     twitter: {
       card: "summary_large_image",
+      site: "@PactVerityHQ",
+      creator: "@PactVerityHQ",
       title: socialTitle,
       description,
       images: [SOCIAL_IMAGE.url],

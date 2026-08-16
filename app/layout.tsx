@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { StructuredData, websiteStructuredData } from "../components/structured-data";
+import { organizationStructuredData, StructuredData, websiteStructuredData } from "../components/structured-data";
 import { metadataFor, SITE_URL } from "../lib/seo";
 import "./globals.css";
 
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-GB">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <StructuredData data={websiteStructuredData} />
+        <StructuredData data={[websiteStructuredData, organizationStructuredData]} />
         {children}
       </body>
     </html>

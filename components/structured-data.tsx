@@ -18,6 +18,16 @@ export const websiteStructuredData = {
   inLanguage: "en-GB",
 };
 
+export const organizationStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: absoluteUrl("/token/pactverity-token.png"),
+  sameAs: ["https://x.com/PactVerityHQ"],
+};
+
 export const proofEngineStructuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
