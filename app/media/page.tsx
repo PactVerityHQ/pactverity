@@ -54,6 +54,7 @@ export default function MediaPage() {
           <li><a className="text-link" href="https://www.instagram.com/pactverityhq/" target="_blank" rel="me noopener noreferrer">Instagram · @pactverityhq <span aria-hidden="true">↗</span></a></li>
           <li><a className="text-link" href="https://www.facebook.com/profile.php?id=61593334054073" target="_blank" rel="me noopener noreferrer">Facebook · PactVerity <span aria-hidden="true">↗</span></a></li>
           <li><a className="text-link" href="https://github.com/PactVerityHQ/pactverity" target="_blank" rel="me noopener noreferrer">GitHub · developer repository <span aria-hidden="true">↗</span></a></li>
+          <li><a className="text-link" href="https://www.producthunt.com/products/pactverity" target="_blank" rel="me noopener noreferrer">Product Hunt · PactVerity <span aria-hidden="true">↗</span></a></li>
           <li><a className="text-link" href="mailto:contact@pactverity.com?subject=PactVerity%20media%20enquiry">Media enquiries · contact@pactverity.com <span aria-hidden="true">→</span></a></li>
         </ul>
       </section>

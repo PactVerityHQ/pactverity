@@ -5,6 +5,7 @@ const OFFICIAL_X_PROFILE = "https://x.com/PactVerityHQ";
 const OFFICIAL_INSTAGRAM_PROFILE = "https://www.instagram.com/pactverityhq/";
 const OFFICIAL_FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61593334054073";
 const OFFICIAL_GITHUB_PROFILE = "https://github.com/PactVerityHQ";
+const OFFICIAL_PRODUCT_HUNT = "https://www.producthunt.com/products/pactverity";
 
 const mobileNavItems = [
   ["Protocol", "/protocol"],
@@ -136,6 +137,9 @@ export function SiteFooter() {
             </a>
             <a href={OFFICIAL_GITHUB_PROFILE} target="_blank" rel="me noopener noreferrer">
               GitHub · PactVerityHQ <span aria-hidden="true">↗</span>
+            </a>
+            <a href={OFFICIAL_PRODUCT_HUNT} target="_blank" rel="me noopener noreferrer">
+              Product Hunt · PactVerity <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
