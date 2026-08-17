@@ -1,0 +1,11 @@
+{
+  "name": "@pactverity/reference-sdk",
+  "version": "0.1.0-preview.1",
+  "description": "Zero-dependency reference client for the PactVerity Receipt API beta",
+  "type": "module",
+  "exports": "./index.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true
+}

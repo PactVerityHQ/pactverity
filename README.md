@@ -1,4 +1,23 @@
-# vinext-starter
+# PactVerity
+
+Public source for the PactVerity website, operational Proof Engine v1, Receipt API beta, reference SDK previews and reproducible AI agent evidence benchmark.
+
+## Developer kit preview
+
+- [JavaScript reference SDK](sdk/javascript/README.md)
+- [Python reference SDK](sdk/python/README.md)
+- [Runnable examples](examples)
+- [Public benchmark](benchmark/README.md)
+- [Integration case-study template](docs/case-study-template.md)
+- [Evidence-led launch copy](docs/launch-copy.md)
+
+Run a non-networked benchmark inventory with `npm run benchmark`. Use `node benchmark/run.mjs --execute` only when you intend to submit three clearly labelled test receipts to the configured Receipt API.
+
+These reference clients are public source previews, not packages published to npm or PyPI. PactVerity evaluates caller-supplied evidence deterministically; this does not establish that the supplied measurements are independently observed or true.
+
+---
+
+# vinext starter notes
 
 A clean full-stack starter running on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and

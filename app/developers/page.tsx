@@ -44,7 +44,7 @@ export default function DevelopersPage() {
         intro="Proof Engine v1, the public stateless Receipt API beta and the deterministic scenario simulator are operational. The API evaluates caller-supplied evidence; it does not monitor services, store customer records or move funds."
         aside={<div className="page-hero-aside"><span>Receipt engine</span><strong>v1.0.0 operational</strong><i aria-hidden="true" /><span>Public API</span><strong>Beta operational</strong><i aria-hidden="true" /><span>Solana program</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="blue"><strong>Developer truth:</strong><span><code>/api/v1</code> creates and verifies receipts, reports public activity and checks PVTY DEX route availability. The fixed-supply mint is live; no PactVerity settlement program or SDK package is represented as production-ready.</span></StatusBanner>
+      <StatusBanner tone="blue"><strong>Developer truth:</strong><span><code>/api/v1</code> creates and verifies receipts, reports public activity and checks PVTY DEX route availability. JavaScript and Python reference SDK previews are public source, but no PactVerity settlement program or production SDK package is claimed.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="01 / Operating stack" title="Three inspectable execution surfaces." text="The browser engine and API use the same published receipt rules. The simulator is a separate deterministic synthetic workload and never submits a transaction." />
@@ -55,6 +55,8 @@ export default function DevelopersPage() {
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
           <a className="text-link" href="/build">Integration Challenge <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="/benchmark">Public evidence benchmark <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/main/sdk" target="_blank" rel="noopener noreferrer">JavaScript and Python SDK previews <span aria-hidden="true">↗</span></a>
           <a className="text-link" href="/integrations">Integration evidence register <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1">API descriptor <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1/health">Live health response <span aria-hidden="true">→</span></a>
@@ -85,7 +87,8 @@ export default function DevelopersPage() {
             <tr><th scope="row">Solana programs</th><td>Not deployed</td><td>Planned job registry, escrow, provider bonds, verifier stake, challenges, settlement, refunds and fees.</td></tr>
             <tr><th scope="row">PVTY mint</th><td>Live on mainnet</td><td>50,000,000 fixed supply; mint and freeze authorities removed; current distribution is publicly visible on-chain.</td></tr>
             <tr><th scope="row">PVTY market-status tool</th><td>Operational</td><td>Read-only Jupiter route detection. It does not establish that a Raydium pool, executable route or public market currently exists.</td></tr>
-            <tr><th scope="row">SDK, workers and indexer</th><td>Planned</td><td>Future transaction helpers, independent observations, evidence adapters and searchable on-chain views.</td></tr>
+            <tr><th scope="row">Reference SDK previews</th><td>Public source</td><td>Zero-dependency JavaScript and Python clients for Receipt API evaluation. They are not registry-published or represented as production-hardened packages.</td></tr>
+            <tr><th scope="row">Workers and indexer</th><td>Planned</td><td>Future independent observations, evidence adapters and searchable on-chain views.</td></tr>
           </tbody>
         </table>
       </section>

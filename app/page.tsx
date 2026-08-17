@@ -194,6 +194,7 @@ export default function Home() {
               <Link className="button button-lime" href="/proof-engine">Open Proof Engine</Link>
               <Link className="button button-dark" href="/activity">View public activity</Link>
               <Link className="button button-dark" href="/developers">Developer overview</Link>
+              <Link className="button button-dark" href="/benchmark">Run public benchmark</Link>
             </div>
           </div>
         </section>
