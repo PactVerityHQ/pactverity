@@ -280,6 +280,7 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .social-icon-facebook { background: #1877f2; border-color: #1877f2; color: #fff; font-family: Arial, sans-serif; font-size: 17px; }
 .social-icon-youtube { width: 26px; flex-basis: 26px; border-color: #ff0033; background: #ff0033; color: #fff; font-size: 9px; }
 .social-icon-telegram { border-radius: 50%; border-color: #229ed9; background: #229ed9; color: #fff; font-size: 8px; }
+.social-icon-reddit { border-radius: 50%; border-color: #ff4500; background: #ff4500; color: #fff; font-size: 8px; }
 .social-icon-github { border-radius: 50%; font-size: 8px; }
 .social-icon-product-hunt { border-radius: 50%; background: #da552f; border-color: #da552f; color: #fff; font-size: 13px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 24px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.5); font-family: var(--font-geist-mono); font-size: 10px; text-transform: uppercase; }
