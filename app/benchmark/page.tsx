@@ -27,7 +27,7 @@ export default function BenchmarkPage() {
       <StatusBanner tone="blue"><strong>Evidence boundary:</strong><span>A passing benchmark shows that the published inputs produce the documented receipt checks and that the exported receipt verifies. It does not prove independent monitoring, production adoption, revenue, settlement or audit assurance.</span></StatusBanner>
 
       <section className="content-section shell">
-        <SectionTitle index="01 / Known answers" title="Inspect the expected result before running the code." text="Scenario data, expected outcomes and the runner are committed in the public repository so changes remain reviewable." />
+        <SectionTitle index="01 / Known answers" title="Inspect the expected result before running the code." text="Scenario data, expected outcomes and the runner are packaged in the first-party developer kit so every input remains inspectable." />
         <table className="data-table">
           <caption className="sr-only">PactVerity benchmark scenarios and expected results</caption>
           <thead><tr><th scope="col">Scenario</th><th scope="col">Expected</th><th scope="col">What it tests</th></tr></thead>
@@ -37,10 +37,9 @@ export default function BenchmarkPage() {
 
       <section className="content-section shell">
         <SectionTitle index="02 / Run it" title="Dry-run first. Submit labelled test receipts only when ready." text="The default command lists the scenarios without calling the API. The explicit execute flag runs them against the configured Receipt API endpoint." />
-        <pre className="code-block" aria-label="Commands for the PactVerity public benchmark"><code>{`git clone https://github.com/PactVerityHQ/pactverity.git\ncd pactverity\nnode benchmark/run.mjs\nnode benchmark/run.mjs --execute`}</code></pre>
+        <pre className="code-block" aria-label="Commands for the PactVerity public benchmark"><code>{`# After extracting pactverity-developer-kit-v0.1.zip\nnode benchmark/run.mjs\nnode benchmark/run.mjs --execute`}</code></pre>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
           <a className="text-link" href="/media/pactverity-developer-kit-v0.1.zip" download>Download the complete developer kit <span aria-hidden="true">&#8595;</span></a>
-          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity" target="_blank" rel="noopener noreferrer">Open the public repository <span aria-hidden="true">&#8599;</span></a>
           <Link className="text-link" href="/developers">Read developer guide <span aria-hidden="true">&#8594;</span></Link>
         </div>
       </section>
