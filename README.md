@@ -7,6 +7,10 @@ PactVerity turns caller-supplied service evidence into deterministic, portable a
 - Website: https://pactverity.com
 - Proof Engine: https://pactverity.com/proof-engine
 - Developer documentation: https://pactverity.com/developers
+- Public benchmark: https://pactverity.com/benchmark
+- Benchmark methodology: https://pactverity.com/insights/ai-agent-evidence-benchmark-2026
+- Integration challenge: https://pactverity.com/build
+- Design-partner programme: https://pactverity.com/partners
 - OpenAPI 3.1 specification: https://pactverity.com/specs/pactverity-openapi-v1.json
 - Receipt schema: https://pactverity.com/specs/pactverity-assurance-receipt-v1.schema.json
 - System status: https://pactverity.com/technology
@@ -25,6 +29,15 @@ Inspect the API descriptor:
 ```bash
 curl https://pactverity.com/api/v1
 ```
+
+## Public evaluation paths
+
+The public benchmark contains three first-party known-answer scenarios. The verified external-run register starts at zero. Design-partner enquiries, builder applications and selected pilots are not presented as completed integrations, customers or endorsements.
+
+- Reproduce the benchmark: https://pactverity.com/benchmark
+- Propose a reference integration: https://pactverity.com/build
+- Propose a bounded 30-day pilot: https://pactverity.com/partners
+- Review the verification gates: https://pactverity.com/integrations
 
 ## Evidence boundary
 
@@ -47,5 +60,8 @@ Review the public security materials at https://pactverity.com/security. Send re
 - X: https://x.com/PactVerityHQ
 - Instagram: https://www.instagram.com/pactverityhq/
 - Facebook: https://www.facebook.com/profile.php?id=61593334054073
+- YouTube: https://www.youtube.com/@PactVerityHQ
+- Telegram: https://t.me/PactVerityCommunity
+- Reddit: https://www.reddit.com/user/PactVerityHQ/
 
 This repository is the official public developer reference for PactVerity. Additional examples and versioned specifications will be published here as they are released.
