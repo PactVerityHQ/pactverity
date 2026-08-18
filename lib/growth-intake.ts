@@ -27,6 +27,23 @@ const CREATE_SUBSCRIBERS_TABLE = `CREATE TABLE IF NOT EXISTS newsletter_subscrib
   subscribed_at TEXT NOT NULL
 )`;
 
+const CREATE_PARTNERSHIP_INQUIRIES_TABLE = `CREATE TABLE IF NOT EXISTS partnership_inquiries (
+  id TEXT PRIMARY KEY NOT NULL,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  organisation TEXT NOT NULL,
+  public_url TEXT NOT NULL,
+  use_case TEXT NOT NULL,
+  evidence_signals TEXT NOT NULL,
+  pilot_goal TEXT NOT NULL,
+  status TEXT NOT NULL,
+  consent_version TEXT NOT NULL,
+  submitted_at TEXT NOT NULL
+)`;
+
+const CREATE_PARTNERSHIP_TIME_INDEX = "CREATE INDEX IF NOT EXISTS partnership_inquiries_submitted_at_idx ON partnership_inquiries (submitted_at DESC)";
+const CREATE_PARTNERSHIP_STATUS_INDEX = "CREATE INDEX IF NOT EXISTS partnership_inquiries_status_idx ON partnership_inquiries (status)";
+
 async function ensureGrowthSchema() {
   const { env } = await import("cloudflare:workers");
   if (!env.DB) throw new Error("Growth intake database is unavailable.");
@@ -35,6 +52,9 @@ async function ensureGrowthSchema() {
     env.DB.prepare(CREATE_APPLICATIONS_TIME_INDEX),
     env.DB.prepare(CREATE_APPLICATIONS_STATUS_INDEX),
     env.DB.prepare(CREATE_SUBSCRIBERS_TABLE),
+    env.DB.prepare(CREATE_PARTNERSHIP_INQUIRIES_TABLE),
+    env.DB.prepare(CREATE_PARTNERSHIP_TIME_INDEX),
+    env.DB.prepare(CREATE_PARTNERSHIP_STATUS_INDEX),
   ]);
   return env.DB;
 }
@@ -111,4 +131,32 @@ export async function subscribeToUpdates(input: unknown) {
     .bind(email, source, CONSENT_VERSION, subscribedAt)
     .run();
   return { subscribed: true, subscribedAt };
+}
+
+export async function createPartnershipInquiry(input: unknown) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new ApiInputError(422, "Partnership details are required.");
+  const data = input as Record<string, unknown>;
+  if (data.website) return { accepted: true, reference: "received" };
+  if (data.consent !== true) throw new ApiInputError(422, "Consent is required to submit an enquiry.");
+
+  const inquiry = {
+    id: crypto.randomUUID(),
+    name: cleanString(data.name, "Name", 120),
+    email: cleanEmail(data.email),
+    organisation: cleanString(data.organisation, "Organisation", 160),
+    publicUrl: cleanUrl(data.publicUrl),
+    useCase: cleanString(data.useCase, "Use case", 2_500, 80),
+    evidenceSignals: cleanString(data.evidenceSignals, "Evidence signals", 2_500, 40),
+    pilotGoal: cleanString(data.pilotGoal, "Pilot goal", 2_500, 60),
+    submittedAt: new Date().toISOString(),
+  };
+
+  const db = await ensureGrowthSchema();
+  await db.prepare(`INSERT INTO partnership_inquiries (
+    id, name, email, organisation, public_url, use_case, evidence_signals,
+    pilot_goal, status, consent_version, submitted_at
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'submitted', ?, ?)`)
+    .bind(inquiry.id, inquiry.name, inquiry.email, inquiry.organisation, inquiry.publicUrl, inquiry.useCase, inquiry.evidenceSignals, inquiry.pilotGoal, CONSENT_VERSION, inquiry.submittedAt)
+    .run();
+  return { accepted: true, reference: inquiry.id, submittedAt: inquiry.submittedAt };
 }

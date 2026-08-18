@@ -26,6 +26,7 @@ const mobileNavItems = [
   ["Benchmark", "/benchmark"],
   ["Build", "/build"],
   ["Integrations", "/integrations"],
+  ["Design partners", "/partners"],
   ["Community", "/community"],
   ["Watch", "/watch"],
   ["Transparency", "/transparency"],
@@ -127,6 +128,7 @@ export function SiteFooter() {
             <Link href="/benchmark">Public benchmark</Link>
             <Link href="/build">Builder challenge</Link>
             <Link href="/integrations">Integrations</Link>
+            <Link href="/partners">Design partners</Link>
             <Link href="/security">Security</Link>
             <Link href="/faq">FAQ</Link>
             <Link href="/about">About</Link>

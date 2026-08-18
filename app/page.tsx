@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AssuranceFlow } from "../components/assurance-flow";
+import { NewsletterForm } from "../components/growth-forms";
 import { SiteFooter, SiteHeader } from "../components/site-shell";
 
 const protocolSteps = [
@@ -184,6 +185,16 @@ export default function Home() {
               PactVerity will never ask you to send funds to an unpublished wallet.
             </p>
           </div>
+        </section>
+
+        <section className="content-section shell newsletter-panel" aria-labelledby="evidence-update-title">
+          <div>
+            <p className="section-index">06 / Evidence update</p>
+            <h2 id="evidence-update-title">Follow what can be verified.</h2>
+            <p>Receive one concise weekly record of product releases, benchmark results, selected integration scopes, verified pilots, audit state and current route status. Applications and proposals are never presented as completed integrations.</p>
+            <p><Link className="text-link" href="/partners">Propose a 30-day design-partner pilot <span aria-hidden="true">&#8594;</span></Link></p>
+          </div>
+          <NewsletterForm source="home-evidence-update" />
         </section>
 
         <section className="closing-band">

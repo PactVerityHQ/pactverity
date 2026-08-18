@@ -363,11 +363,12 @@ test("redirects the www hostname to the canonical origin", async () => {
 
 test("renders every public content route", async () => {
   const routes = [
-    "/", "/about", "/build", "/buy", "/developers", "/faq", "/integrations", "/privacy", "/protocol",
+    "/", "/about", "/build", "/buy", "/developers", "/faq", "/integrations", "/partners", "/privacy", "/protocol",
     "/proof-engine", "/project-brief", "/risks", "/roadmap", "/security", "/technology", "/terms", "/token", "/use-cases",
     "/whitepaper", "/insights", "/insights/verifiable-ai-service-receipts",
     "/insights/ai-agent-audit-trail", "/insights/api-sla-verification",
     "/insights/deterministic-vs-ai-evaluation", "/insights/cryptographic-receipt-anatomy",
+    "/insights/ai-agent-evidence-benchmark-2026",
   ];
 
   for (const route of routes) {
@@ -808,6 +809,8 @@ test("serves discovery files and a custom 404", async () => {
   assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/proof-engine<\/loc>/i);
   assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/technology<\/loc>/i);
   assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/insights\/ai-agent-audit-trail<\/loc>/i);
+  assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/partners<\/loc>/i);
+  assert.match(sitemapText, /<loc>https:\/\/pactverity\.com\/insights\/ai-agent-evidence-benchmark-2026<\/loc>/i);
 
   const missing = await fetchRoute("/this-route-does-not-exist");
   assert.equal(missing.status, 404);

@@ -75,3 +75,42 @@ export function NewsletterForm({ source = "website" }: { source?: string }) {
     <p className={`growth-form-status growth-form-status-${state.tone}`} role="status" aria-live="polite">{state.message}</p>
   </form>;
 }
+
+export function PartnershipInquiryForm() {
+  const [state, setState] = useState<FormState>(idle);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    setState({ tone: "working", message: "Submitting enquiry..." });
+    try {
+      const result = await submitJson("/api/v1/partnership-inquiries", {
+        name: values.get("name"), email: values.get("email"), organisation: values.get("organisation"),
+        publicUrl: values.get("publicUrl"), useCase: values.get("useCase"),
+        evidenceSignals: values.get("evidenceSignals"), pilotGoal: values.get("pilotGoal"),
+        website: values.get("website"), consent: values.get("consent") === "on",
+      });
+      form.reset();
+      setState({ tone: "success", message: `Enquiry received. Reference: ${result.application?.reference ?? "recorded"}.` });
+    } catch (error) {
+      setState({ tone: "error", message: error instanceof Error ? error.message : "The enquiry could not be submitted." });
+    }
+  }
+
+  return <form className="growth-form" onSubmit={submit}>
+    <div className="growth-form-grid">
+      <label>Name<input name="name" autoComplete="name" maxLength={120} required /></label>
+      <label>Work email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+      <label>Organisation or project<input name="organisation" maxLength={160} required /></label>
+      <label>Public website or repository<input name="publicUrl" type="url" placeholder="https://" maxLength={500} required /></label>
+    </div>
+    <label>Which service or agent outcome should be verified?<textarea name="useCase" minLength={80} maxLength={2500} rows={5} required placeholder="Describe the workflow, service promise and decision that needs evidence." /></label>
+    <label>Which evidence signals are available?<textarea name="evidenceSignals" minLength={40} maxLength={2500} rows={5} required placeholder="For example: latency, completion status, timestamps, uptime, output digest or public transaction reference." /></label>
+    <label>What would a successful 30-day pilot demonstrate?<textarea name="pilotGoal" minLength={60} maxLength={2500} rows={5} required placeholder="State the measurable result, reproduction method and public or private constraints." /></label>
+    <label className="growth-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+    <label className="growth-consent"><input name="consent" type="checkbox" required /><span>I agree that PactVerity may store these details to evaluate and contact me about this enquiry. I have not included secrets, private customer data or wallet credentials.</span></label>
+    <button className="button button-primary" type="submit" disabled={state.tone === "working"}>{state.tone === "working" ? "Submitting..." : "Request a design-partner review"}</button>
+    <p className={`growth-form-status growth-form-status-${state.tone}`} role="status" aria-live="polite">{state.message}</p>
+  </form>;
+}
