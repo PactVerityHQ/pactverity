@@ -56,7 +56,7 @@ export default function DevelopersPage() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
           <a className="text-link" href="/build">Integration Challenge <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/benchmark">Public evidence benchmark <span aria-hidden="true">→</span></a>
-          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/main/sdk" target="_blank" rel="noopener noreferrer">JavaScript and Python SDK previews <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="/media/pactverity-developer-kit-v0.1.zip" download>Download JavaScript and Python SDK previews <span aria-hidden="true">↓</span></a>
           <a className="text-link" href="/integrations">Integration evidence register <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1">API descriptor <span aria-hidden="true">→</span></a>
           <a className="text-link" href="/api/v1/health">Live health response <span aria-hidden="true">→</span></a>

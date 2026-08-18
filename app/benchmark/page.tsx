@@ -39,8 +39,8 @@ export default function BenchmarkPage() {
         <SectionTitle index="02 / Run it" title="Dry-run first. Submit labelled test receipts only when ready." text="The default command lists the scenarios without calling the API. The explicit execute flag runs them against the configured Receipt API endpoint." />
         <pre className="code-block" aria-label="Commands for the PactVerity public benchmark"><code>{`git clone https://github.com/PactVerityHQ/pactverity.git\ncd pactverity\nnode benchmark/run.mjs\nnode benchmark/run.mjs --execute`}</code></pre>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
-          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/main/benchmark" target="_blank" rel="noopener noreferrer">Open benchmark source <span aria-hidden="true">&#8599;</span></a>
-          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/main/sdk" target="_blank" rel="noopener noreferrer">Open SDK previews <span aria-hidden="true">&#8599;</span></a>
+          <a className="text-link" href="/media/pactverity-developer-kit-v0.1.zip" download>Download the complete developer kit <span aria-hidden="true">&#8595;</span></a>
+          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity" target="_blank" rel="noopener noreferrer">Open the public repository <span aria-hidden="true">&#8599;</span></a>
           <Link className="text-link" href="/developers">Read developer guide <span aria-hidden="true">&#8594;</span></Link>
         </div>
       </section>
@@ -58,7 +58,7 @@ export default function BenchmarkPage() {
         <SectionTitle index="04 / Participate" title="Reproduce, disclose, then build." />
         <div className="content-grid-3">
           <article className="content-card highlight"><div className="card-kicker"><span>Step 01</span><span>Run</span></div><h3>Publish the evidence</h3><p>Share the commit, environment, timestamp, complete command output and three receipt digests. Disclose any modifications or failures.</p></article>
-          <article className="content-card blue"><div className="card-kicker"><span>Step 02</span><span>Review</span></div><h3>Invite reproduction</h3><p>Use a public GitHub work item for questions and review. Never include credentials, private customer data or vulnerability details.</p></article>
+          <article className="content-card blue"><div className="card-kicker"><span>Step 02</span><span>Review</span></div><h3>Invite reproduction</h3><p>Use a public GitHub work item for questions and review. Never include credentials, private customer data or vulnerability details.</p><p><a className="text-link" href="/developer-kit/integration-evidence-checklist.md">Open evidence checklist <span aria-hidden="true">&#8594;</span></a></p></article>
           <article className="content-card"><div className="card-kicker"><span>Step 03</span><span>Build</span></div><h3>Propose an integration</h3><p>Apply to one of three reference tracks only after reading the public rubric and funding boundary.</p><p><Link className="text-link" href="/build">Open builder challenge <span aria-hidden="true">&#8594;</span></Link></p></article>
         </div>
       </section>
