@@ -18,6 +18,8 @@ export type TechnicalInsightProps = {
   boundary: string;
   sections: InsightSection[];
   next: { href: string; label: string };
+  datePublished?: string;
+  dateModified?: string;
 };
 
 export function TechnicalInsight({
@@ -29,13 +31,16 @@ export function TechnicalInsight({
   boundary,
   sections,
   next,
+  datePublished = "2026-08-16",
+  dateModified,
 }: TechnicalInsightProps) {
   const path = `/insights/${slug}`;
   const article = techArticleStructuredData({
     headline: title,
     description,
     path,
-    datePublished: "2026-08-16",
+    datePublished,
+    dateModified,
   });
 
   return (

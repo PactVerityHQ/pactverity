@@ -15,6 +15,8 @@ export default function AgentEvidenceBenchmark2026Page() {
     description="A transparent baseline for testing deterministic AI-agent service receipts with known-answer pass, latency-failure and output-integrity scenarios."
     intro="PactVerity's first public benchmark asks a deliberately narrow question: given published criteria and supplied observations, does the Receipt API beta produce the documented deterministic outcome and a receipt that verifies again?"
     boundary="The baseline contains three first-party known-answer scenarios and zero verified third-party runs. It measures deterministic consistency, not independent monitoring, commercial adoption, settlement, audit assurance or token value."
+    datePublished="2026-08-18"
+    dateModified="2026-08-21"
     sections={[
       {
         index: "01 / Research question",

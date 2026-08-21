@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL("https://pactverity.com"),
   applicationName: "PactVerity",
+  alternates: {
+    canonical: `${SITE_URL}/`,
+    types: {
+      "application/atom+xml": `${SITE_URL}/feed.xml`,
+    },
+  },
   category: "technology",
   creator: "PactVerity",
   publisher: "PactVerity",
