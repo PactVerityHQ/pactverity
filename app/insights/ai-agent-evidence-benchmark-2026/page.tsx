@@ -64,6 +64,6 @@ export default function AgentEvidenceBenchmark2026Page() {
         ],
       },
     ]}
-    next={{ href: "/benchmark", label: "Run the public benchmark" }}
+    next={{ href: "/research", label: "Download the research dataset" }}
   />;
 }

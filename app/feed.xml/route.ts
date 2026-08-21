@@ -4,8 +4,15 @@ const body = `<?xml version="1.0" encoding="UTF-8"?>
   <id>https://pactverity.com/insights</id>
   <link href="https://pactverity.com/feed.xml" rel="self" />
   <link href="https://pactverity.com/insights" />
-  <updated>2026-08-21T22:00:00Z</updated>
+  <updated>2026-08-21T22:45:00Z</updated>
   <author><name>PactVerity</name></author>
+  <entry>
+    <title>PactVerity AI Agent Evidence Benchmark v0.1 dataset</title>
+    <id>https://pactverity.com/research</id>
+    <link href="https://pactverity.com/research" />
+    <updated>2026-08-21T22:45:00Z</updated>
+    <summary>A citation-ready JSON and CSV dataset containing three first-party known-answer scenarios, methodology links and explicit evidence limitations.</summary>
+  </entry>
   <entry>
     <title>AI agent verification: evidence, receipts and audit trails</title>
     <id>https://pactverity.com/insights/ai-agent-verification</id>

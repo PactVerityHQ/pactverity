@@ -9,6 +9,7 @@ const routes = [
   { path: "/use-cases", changeFrequency: "monthly", priority: 0.85 },
   { path: "/developers", changeFrequency: "monthly", priority: 0.85 },
   { path: "/benchmark", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/research", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-08-21T22:45:00.000Z" },
   { path: "/build", changeFrequency: "weekly", priority: 0.9 },
   { path: "/integrations", changeFrequency: "weekly", priority: 0.88 },
   { path: "/partners", changeFrequency: "weekly", priority: 0.88 },
