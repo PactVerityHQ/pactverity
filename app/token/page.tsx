@@ -8,12 +8,12 @@ export const metadata = metadataFor({
 });
 
 const allocations = [
-  ["45% · 22.5M", "Network work rewards", "Proposed release over 10 years after utility activation, within annual caps and for verified work—not passive holding."],
-  ["20% · 10M", "Integrations and ecosystem", "Proposed milestone-based grants with transparent vesting and unused grants returned to the protocol treasury."],
-  ["15% · 7.5M", "Core contributors", "Proposed 12-month cliff followed by 48 months linear vesting: 60 months total from grant date."],
-  ["10% · 5M", "Protocol treasury", "Proposed time-locking with publicly disclosed wallets and multisignature controls."],
-  ["5% · 2.5M", "Security and audits", "Proposed reserve for reviews, monitoring, research and responsible disclosure."],
-  ["5% · 2.5M", "Community and liquidity", "Proposed support for transparent market liquidity and community participation; no promise of a price floor, listing or resale demand."],
+  ["12.5% · 6.25M", "Founder", "Adopted 12-month cliff followed by 36 months of monthly linear vesting; implementation remains pending until the public contract is funded."],
+  ["22.5% · 11.25M", "Development and security", "Product engineering, infrastructure, independent review and remediation under disclosed treasury control."],
+  ["25% · 12.5M", "Ecosystem and builders", "Milestone-based grants, integrations and reproducible developer work; unused awards remain in treasury."],
+  ["15% · 7.5M", "Community incentives", "Documented participation programmes without paid holders, artificial activity or undisclosed promotion."],
+  ["10% · 5M", "Liquidity", "Pool seeding and future depth; pool transactions, LP ownership and any lock must be published."],
+  ["15% · 7.5M", "Operations and reserve", "Legal, administration, continuity and contingency costs under disclosed treasury control."],
 ];
 
 export default function TokenPage() {
@@ -56,14 +56,15 @@ export default function TokenPage() {
         <div className="callout" style={{ marginTop: 28 }}><h3>Slashing destination is not final.</h3><p>The approved rules must state whether slashed stake is retired, rewards a successful challenger or supports network security. Token slashing is not customer insurance, and every decision needs a challenge window before finality.</p></div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Supply and distribution" title="50 million fixed cap finalized." text="Exactly 50,000,000 PVTY with 9 decimals were minted to the associated token account controlled by the published owner wallet. Mint and freeze authorities are permanently removed. The allocation policy below remains proposed until separate wallets and vesting controls are implemented on-chain." />
-        <p className="token-scenario-note">Proposed distribution · allocations confer no equity, revenue entitlement, redemption or guaranteed value · treasury transfers and locks must be published transparently</p>
+        <SectionTitle index="03 / Supply and distribution" title="50 million fixed cap finalized." text="Exactly 50,000,000 PVTY with 9 decimals were minted to the associated token account controlled by the published owner wallet. Mint and freeze authorities are permanently removed. The pre-liquidity allocation policy is adopted, but transfers and vesting remain pending until their public transactions exist." />
+        <p className="token-scenario-note">Adopted pre-liquidity policy · not yet transferred or vested · allocations confer no equity, revenue entitlement, redemption or guaranteed value</p>
         <div className="allocation-strip" aria-hidden="true">
-          <span style={{ flex: 45 }}>45%</span><span style={{ flex: 20 }}>20%</span><span style={{ flex: 15 }}>15%</span><span style={{ flex: 10 }}>10%</span><span style={{ flex: 5 }}>5%</span><span style={{ flex: 5 }}>5%</span>
+          <span style={{ flex: 12.5 }}>12.5%</span><span style={{ flex: 22.5 }}>22.5%</span><span style={{ flex: 25 }}>25%</span><span style={{ flex: 15 }}>15%</span><span style={{ flex: 10 }}>10%</span><span style={{ flex: 15 }}>15%</span>
         </div>
         <div className="content-grid-3 allocation-cards">
           {allocations.map(([amount, title, text]) => <article className="allocation-card" key={title}><strong>{amount}</strong><div><h3>{title}</h3><p>{text}</p></div></article>)}
         </div>
+        <p style={{ marginTop: 24 }}><NextLink href="/token-allocation">Read the full allocation, vesting and liquidity policy</NextLink></p>
       </section>
       <section className="content-section shell">
         <SectionTitle index="04 / Availability" title="PVTY is live. A market route is not assumed." text="The official page performs a read-only Jupiter route check. PactVerity does not operate a public sale, and no Raydium pool or executable Jupiter route should be assumed unless independently visible at the time of a proposed transaction." />

@@ -18,6 +18,7 @@ const mobileNavItems = [
   ["Public activity", "/activity"],
   ["Use cases", "/use-cases"],
   ["Token", "/token"],
+  ["Token allocation", "/token-allocation"],
   ["How to buy", "/buy"],
   ["Roadmap", "/roadmap"],
   ["Project brief", "/project-brief"],
@@ -63,8 +64,9 @@ export function SiteHeader() {
               <Link href="/token">Token</Link>
               <div className="nav-dropdown">
                 <Link href="/token"><span>01</span>Token overview</Link>
-                <Link href="/buy"><span>02</span>How to buy</Link>
-                <Link href="/security"><span>03</span>Contract safety</Link>
+                <Link href="/token-allocation"><span>02</span>Allocation and vesting</Link>
+                <Link href="/buy"><span>03</span>How to buy</Link>
+                <Link href="/security"><span>04</span>Contract safety</Link>
               </div>
             </div>
             <Link href="/roadmap">Roadmap</Link>
@@ -115,6 +117,7 @@ export function SiteFooter() {
             <Link href="/protocol">How it works</Link>
             <Link href="/technology">System status</Link>
             <Link href="/token">Token</Link>
+            <Link href="/token-allocation">Allocation and vesting</Link>
             <Link href="/buy">How to buy</Link>
             <Link href="/roadmap">Roadmap</Link>
             <Link href="/project-brief">Project brief</Link>

@@ -17,6 +17,7 @@ const routes = [
   { path: "/activity", changeFrequency: "daily", priority: 0.8 },
   { path: "/technology/solana", changeFrequency: "monthly", priority: 0.8 },
   { path: "/token", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/token-allocation", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-08-21T23:00:00.000Z" },
   { path: "/buy", changeFrequency: "daily", priority: 0.75 },
   { path: "/security", changeFrequency: "monthly", priority: 0.75 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.75 },
