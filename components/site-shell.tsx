@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SocialIcon } from "./social-icon";
+import { MobileNavigation } from "./mobile-navigation";
 
 const CANONICAL_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
 const OFFICIAL_X_PROFILE = "https://x.com/PactVerityHQ";
@@ -78,14 +79,7 @@ export function SiteHeader() {
             <Link href="/insights">Insights</Link>
           </nav>
           <Link className="header-cta" href="/technology">System status <span aria-hidden="true">↗</span></Link>
-          <details className="mobile-menu">
-            <summary aria-label="Navigation menu"><span /><span /></summary>
-            <nav aria-label="Mobile navigation">
-              {mobileNavItems.map(([label, href]) => (
-                <Link href={href} key={href}>{label}<span aria-hidden="true">→</span></Link>
-              ))}
-            </nav>
-          </details>
+          <MobileNavigation items={mobileNavItems} />
         </div>
       </header>
       <aside className="identity-notice" aria-label="Official PVTY token identity">

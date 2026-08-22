@@ -23,25 +23,25 @@ export default function TokenAllocationPage() {
 
     <section className="content-section shell">
       <SectionTitle index="01 / Allocation" title="Every token has a declared purpose." text="Percentages total 100%. No category represents equity, guaranteed returns, redemption rights or a promise of future value." />
-      <table className="data-table">
+      <table className="data-table responsive-data-table">
         <caption className="sr-only">PVTY pre-liquidity token allocation schedule</caption>
         <thead><tr><th scope="col">Category</th><th scope="col">Share</th><th scope="col">Tokens</th><th scope="col">Control and release</th></tr></thead>
-        <tbody>{allocations.map(([category, share, tokens, control]) => <tr key={category}><th scope="row">{category}</th><td>{share}</td><td>{tokens}</td><td>{control}</td></tr>)}</tbody>
+        <tbody>{allocations.map(([category, share, tokens, control]) => <tr key={category}><th scope="row" data-label="Category">{category}</th><td data-label="Share">{share}</td><td data-label="Tokens">{tokens}</td><td data-label="Control and release">{control}</td></tr>)}</tbody>
       </table>
     </section>
 
     <section className="content-section shell">
       <SectionTitle index="02 / Treasury register" title="Addresses will be published before they are described as allocated." text="No address is invented or labelled in advance. Each row changes from pending only after the relevant Solana address and transfer signature are independently visible." />
-      <table className="data-table">
+      <table className="data-table responsive-data-table">
         <caption className="sr-only">PVTY treasury address implementation register</caption>
         <thead><tr><th scope="col">Wallet or control</th><th scope="col">Required evidence</th><th scope="col">Current status</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Founder vesting</th><td>Vesting contract, beneficiary, start, cliff, cadence, end and funding transaction.</td><td>Pending — not locked</td></tr>
-          <tr><th scope="row">Development and security treasury</th><td>Public address, control model and initial transfer.</td><td>Pending — not transferred</td></tr>
-          <tr><th scope="row">Ecosystem and builder treasury</th><td>Public address, grant controls and initial transfer.</td><td>Pending — not transferred</td></tr>
-          <tr><th scope="row">Community incentives treasury</th><td>Public address, programme rules and initial transfer.</td><td>Pending — not transferred</td></tr>
-          <tr><th scope="row">Liquidity wallet</th><td>Public address, pool transaction, LP owner and lock evidence.</td><td>Pending — no pool claimed</td></tr>
-          <tr><th scope="row">Operations and reserve treasury</th><td>Public address, control model and initial transfer.</td><td>Pending — not transferred</td></tr>
+          <tr><th scope="row" data-label="Wallet or control">Founder vesting</th><td data-label="Required evidence">Vesting contract, beneficiary, start, cliff, cadence, end and funding transaction.</td><td data-label="Current status">Pending — not locked</td></tr>
+          <tr><th scope="row" data-label="Wallet or control">Development and security treasury</th><td data-label="Required evidence">Public address, control model and initial transfer.</td><td data-label="Current status">Pending — not transferred</td></tr>
+          <tr><th scope="row" data-label="Wallet or control">Ecosystem and builder treasury</th><td data-label="Required evidence">Public address, grant controls and initial transfer.</td><td data-label="Current status">Pending — not transferred</td></tr>
+          <tr><th scope="row" data-label="Wallet or control">Community incentives treasury</th><td data-label="Required evidence">Public address, programme rules and initial transfer.</td><td data-label="Current status">Pending — not transferred</td></tr>
+          <tr><th scope="row" data-label="Wallet or control">Liquidity wallet</th><td data-label="Required evidence">Public address, pool transaction, LP owner and lock evidence.</td><td data-label="Current status">Pending — no pool claimed</td></tr>
+          <tr><th scope="row" data-label="Wallet or control">Operations and reserve treasury</th><td data-label="Required evidence">Public address, control model and initial transfer.</td><td data-label="Current status">Pending — not transferred</td></tr>
         </tbody>
       </table>
     </section>
@@ -59,7 +59,7 @@ export default function TokenAllocationPage() {
       <SectionTitle index="04 / Launch parameters" title="A modest target, not a promise of market value." />
       <div className="content-grid-2">
         <article className="content-card blue"><div className="card-kicker"><span>Target opening reference</span><span>Pre-pool</span></div><h3>$0.0002 per PVTY</h3><p>This corresponds to a $10,000 fully diluted reference for 50,000,000 tokens. The actual opening ratio will depend on the exact SOL value and PVTY deposited when the pool is created.</p></article>
-        <article className="content-card"><div className="card-kicker"><span>Founder funded</span><span>Shallow</span></div><h3>Approximately $700 initial pool value</h3><p>The current plan is approximately $350 of SOL plus the corresponding PVTY amount, with the remainder of the $800 budget retained for pool creation, account rent and network fees. No route or liquidity is claimed before the transactions exist.</p></article>
+        <article className="content-card"><div className="card-kicker"><span>Founder funded</span><span>Shallow</span></div><h3>Initial liquidity will be limited</h3><p>The exact deposit will not be published as a plan. After pool creation, the actual on-chain amounts, pool address, LP ownership and locking status will be disclosed from the completed transactions. No route or liquidity is claimed before those transactions exist.</p></article>
       </div>
     </section>
 
@@ -70,7 +70,7 @@ export default function TokenAllocationPage() {
 
     <section className="content-section shell">
       <SectionTitle index="06 / Evidence gates" title="External assurance still has to be earned." />
-      <table className="data-table"><caption className="sr-only">PactVerity independent evidence status</caption><thead><tr><th scope="col">Evidence</th><th scope="col">Current status</th><th scope="col">Required before claim changes</th></tr></thead><tbody><tr><th scope="row">Independent benchmark runs</th><td>0 verified</td><td>Third-party environment, command, outputs and digests reproduced.</td></tr><tr><th scope="row">Verified integrations</th><td>0 verified</td><td>Public code, working demo, sample receipt, limitations and repeatable review.</td></tr><tr><th scope="row">Independent security audit</th><td>Pending</td><td>Named independent reviewer, defined scope, dated report, findings and remediation status.</td></tr></tbody></table>
+      <table className="data-table responsive-data-table"><caption className="sr-only">PactVerity independent evidence status</caption><thead><tr><th scope="col">Evidence</th><th scope="col">Current status</th><th scope="col">Required before claim changes</th></tr></thead><tbody><tr><th scope="row" data-label="Evidence">Independent benchmark runs</th><td data-label="Current status">0 verified</td><td data-label="Required before claim changes">Third-party environment, command, outputs and digests reproduced.</td></tr><tr><th scope="row" data-label="Evidence">Verified integrations</th><td data-label="Current status">0 verified</td><td data-label="Required before claim changes">Public code, working demo, sample receipt, limitations and repeatable review.</td></tr><tr><th scope="row" data-label="Evidence">Independent security audit</th><td data-label="Current status">Pending</td><td data-label="Required before claim changes">Named independent reviewer, defined scope, dated report, findings and remediation status.</td></tr></tbody></table>
     </section>
 
     <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Next gate</p><h2>Create and fund the public controls before liquidity.</h2></div><NextLink href="/transparency">Review project evidence</NextLink></div></section>
