@@ -851,3 +851,26 @@ test("serves discovery files and a custom 404", async () => {
   assert.equal(missing.status, 404);
   assert.match(await missing.text(), /This path did not settle/i);
 });
+
+test("publishes Phantom token shortcuts and official social links", async () => {
+  const [metadataSource, shortcutsSource] = await Promise.all([
+    readFile(new URL("../public/token/metadata.json", import.meta.url), "utf8"),
+    readFile(new URL("../public/shortcuts.json", import.meta.url), "utf8"),
+  ]);
+  const metadata = JSON.parse(metadataSource);
+  const shortcuts = JSON.parse(shortcutsSource);
+  assert.equal(metadata.external_url, "https://pactverity.com");
+  assert.equal(metadata.links.twitter, "https://x.com/PactVerityHQ");
+  assert.equal(metadata.links.telegram, "https://t.me/PactVerityCommunity");
+  assert.equal(shortcuts.version, 2);
+  assert.equal(shortcuts.shortcuts.length, 6);
+  assert.ok(shortcuts.shortcuts.every((item) => item.type === "fungible"));
+  assert.deepEqual(shortcuts.shortcuts.map((item) => item.uri), [
+    "https://x.com/PactVerityHQ",
+    "https://www.facebook.com/profile.php?id=61593334054073",
+    "https://www.reddit.com/user/PactVerityHQ/",
+    "https://github.com/PactVerityHQ",
+    "https://www.youtube.com/@PactVerityHQ",
+    "https://t.me/PactVerityCommunity",
+  ]);
+});
