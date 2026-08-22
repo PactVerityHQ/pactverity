@@ -4,6 +4,7 @@ const baseUrl = "https://pactverity.com";
 const routes = [
   { path: "", changeFrequency: "weekly", priority: 1, lastModified: "2026-08-21T22:00:00.000Z" },
   { path: "/proof-engine", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/receipt-rescue", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-08-22T12:00:00.000Z" },
   { path: "/protocol", changeFrequency: "monthly", priority: 0.9 },
   { path: "/technology", changeFrequency: "weekly", priority: 0.9 },
   { path: "/use-cases", changeFrequency: "monthly", priority: 0.85 },

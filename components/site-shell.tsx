@@ -16,6 +16,7 @@ const mobileNavItems = [
   ["Protocol", "/protocol"],
   ["Technology", "/technology"],
   ["Proof Engine", "/proof-engine"],
+  ["Receipt Rescue", "/receipt-rescue"],
   ["Public activity", "/activity"],
   ["Use cases", "/use-cases"],
   ["Token", "/token"],
@@ -60,6 +61,7 @@ export function SiteHeader() {
             <Link href="/protocol">Protocol</Link>
             <Link href="/technology">Technology</Link>
             <Link href="/proof-engine">Proof Engine</Link>
+            <Link href="/receipt-rescue">Receipt Rescue</Link>
             <Link href="/activity">Public activity</Link>
             <div className="nav-group">
               <Link href="/token">Token</Link>
@@ -119,6 +121,7 @@ export function SiteFooter() {
           <div>
             <p>Resources</p>
             <Link href="/proof-engine">Proof Engine</Link>
+            <Link href="/receipt-rescue">Receipt Rescue game</Link>
             <Link href="/activity">Public activity</Link>
             <Link href="/use-cases">Use cases</Link>
             <Link href="/whitepaper">Whitepaper</Link>
