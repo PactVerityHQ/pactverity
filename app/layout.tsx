@@ -31,7 +31,10 @@ export const metadata: Metadata = {
   formatDetection: { email: false, address: false, telephone: false },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   verification: {
-    google: "bIF9q-lWwBKkvkFOJxJqgypz444Q_p21iUG_C8JBNMM",
+    google: [
+      "bIF9q-lWwBKkvkFOJxJqgypz444Q_p21iUG_C8JBNMM",
+      "pCLzvixBQYfT2h0ff8PkVq3SR-wXKziktR41udYLneM",
+    ],
   },
   other: {
     "geo.region": "GB",
