@@ -874,3 +874,22 @@ test("publishes Phantom token shortcuts and official social links", async () => 
     "https://t.me/PactVerityCommunity",
   ]);
 });
+
+test("publishes the evidence-gated public Proof Programme and working documents", async () => {
+  const programme = await fetchRoute("/proof-programme");
+  assert.equal(programme.status, 200);
+  const html = await programme.text();
+  assert.match(html, /Four milestones\. No credibility by announcement\./);
+  assert.match(html, /0 \/ 3 verified/);
+  assert.match(html, /No verified customers or revenue claimed/);
+  const documents = await Promise.all([
+    "pactverity-independent-review-scope-v0.1.md",
+    "pactverity-flagship-pilot-v0.1.md",
+    "pactverity-investor-data-room-index-v0.1.md",
+    "pactverity-solana-grant-draft-v0.1.md",
+  ].map((name) => readFile(new URL(`../public/media/${name}`, import.meta.url), "utf8")));
+  assert.match(documents[0], /no audit claimed/i);
+  assert.match(documents[1], /no flagship pilot or customer claimed/i);
+  assert.match(documents[2], /ultimate-beneficial-owner identities/i);
+  assert.match(documents[3], /not submitted, endorsed, selected or funded/i);
+});

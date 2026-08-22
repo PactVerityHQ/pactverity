@@ -9,6 +9,7 @@ const routes = [
   { path: "/lab", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-08-22T12:00:00.000Z" },
   { path: "/reviews", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-08-22T12:00:00.000Z" },
   { path: "/diligence", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-08-22T12:00:00.000Z" },
+  { path: "/proof-programme", changeFrequency: "weekly", priority: 0.94, lastModified: "2026-08-22T13:00:00.000Z" },
   { path: "/protocol", changeFrequency: "monthly", priority: 0.9 },
   { path: "/technology", changeFrequency: "weekly", priority: 0.9 },
   { path: "/use-cases", changeFrequency: "monthly", priority: 0.85 },

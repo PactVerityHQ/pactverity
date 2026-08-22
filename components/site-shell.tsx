@@ -18,6 +18,7 @@ const mobileNavItems = [
   ["Proof Engine", "/proof-engine"],
   ["Evidence Observatory", "/observatory"],
   ["Integration Lab", "/lab"],
+  ["Proof Programme", "/proof-programme"],
   ["Verification hub", "/insights/ai-agent-verification"],
   ["Receipt Rescue", "/receipt-rescue"],
   ["Public activity", "/activity"],
@@ -65,6 +66,7 @@ export function SiteHeader() {
             <Link href="/technology">Technology</Link>
             <Link href="/proof-engine">Proof Engine</Link>
             <Link href="/observatory">Observatory</Link>
+            <Link href="/proof-programme">Proof Programme</Link>
             <Link href="/insights/ai-agent-verification">Verification hub</Link>
             <Link href="/receipt-rescue">Receipt Rescue</Link>
             <Link href="/activity">Public activity</Link>
@@ -130,6 +132,7 @@ export function SiteFooter() {
             <Link href="/lab">Integration Lab</Link>
             <Link href="/reviews">Independent results</Link>
             <Link href="/diligence">Due diligence</Link>
+            <Link href="/proof-programme">Proof Programme</Link>
             <Link href="/receipt-rescue">Receipt Rescue game</Link>
             <Link href="/activity">Public activity</Link>
             <Link href="/use-cases">Use cases</Link>
