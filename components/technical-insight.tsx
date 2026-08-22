@@ -18,6 +18,8 @@ export type TechnicalInsightProps = {
   boundary: string;
   sections: InsightSection[];
   next: { href: string; label: string };
+  related?: { href: string; title: string; description: string }[];
+  structuredData?: Record<string, unknown>;
   datePublished?: string;
   dateModified?: string;
 };
@@ -31,6 +33,8 @@ export function TechnicalInsight({
   boundary,
   sections,
   next,
+  related,
+  structuredData,
   datePublished = "2026-08-16",
   dateModified,
 }: TechnicalInsightProps) {
@@ -48,6 +52,7 @@ export function TechnicalInsight({
       <StructuredData
         data={[
           article,
+          ...(structuredData ? [structuredData] : []),
           breadcrumbStructuredData(title, path, { name: "Insights", path: "/insights" }),
         ]}
       />
@@ -66,6 +71,10 @@ export function TechnicalInsight({
           ) : null}
         </section>
       ))}
+      {related?.length ? <section className="content-section shell">
+        <SectionTitle index="06 / Resource hub" title="Continue through the verification stack." text="Follow the evidence path from agent audit trails and measurable service rules to receipt anatomy, reproducible benchmarks and the working browser tools." />
+        <div className="content-grid-3">{related.map((item) => <article className="content-card" key={item.href}><h3>{item.title}</h3><p>{item.description}</p><NextLink href={item.href}>Open resource</NextLink></article>)}</div>
+      </section> : null}
       <section className="page-end">
         <div className="shell page-end-inner">
           <div><p className="section-index">Continue researching</p><h2>Test the model against a working implementation.</h2></div>

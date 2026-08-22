@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { metadataFor } from "../../lib/seo";
+import { StructuredData, benchmarkDatasetStructuredData, breadcrumbStructuredData } from "../../components/structured-data";
 
 export const metadata = metadataFor({
   title: "AI Agent Evidence Benchmark for Deterministic Receipts",
@@ -17,6 +18,7 @@ const scenarios = [
 export default function BenchmarkPage() {
   return (
     <PageFrame>
+      <StructuredData data={[benchmarkDatasetStructuredData, breadcrumbStructuredData("AI Agent Evidence Benchmark", "/benchmark")]} />
       <PageHero
         index="18"
         label="Public benchmark"

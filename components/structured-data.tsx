@@ -117,6 +117,63 @@ export const proofEngineStructuredData = {
   ],
 };
 
+export const receiptRescueStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${SITE_URL}/receipt-rescue#software`,
+  name: "PactVerity Receipt Rescue",
+  url: absoluteUrl("/receipt-rescue"),
+  applicationCategory: "GameApplication",
+  applicationSubCategory: "AI evidence verification training game",
+  operatingSystem: "Web",
+  browserRequirements: "Requires a modern browser with JavaScript enabled",
+  description: "A free five-round browser game for learning to distinguish valid, failed and tampered AI-service evidence receipts.",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+  featureList: ["Five simulated receipt investigations", "SLA-failure classification", "Integrity-mismatch detection", "Points-only local scoring", "Shareable challenge and result links"],
+};
+
+export const verificationHubStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE_URL}/insights/ai-agent-verification#hub`,
+  name: "AI Agent Verification Resource Hub",
+  description: "Technical guides, tools, benchmark data and implementation resources for verifiable AI-agent and API-service outcomes.",
+  url: absoluteUrl("/insights/ai-agent-verification"),
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: ["AI agent verification", "AI agent audit trails", "API SLA verification", "cryptographic receipts"],
+  hasPart: [
+    "/insights/ai-agent-audit-trail",
+    "/insights/verifiable-ai-service-receipts",
+    "/insights/api-sla-verification",
+    "/insights/deterministic-vs-ai-evaluation",
+    "/insights/cryptographic-receipt-anatomy",
+    "/benchmark",
+    "/research",
+    "/proof-engine",
+  ].map((path) => ({ "@type": "WebPage", url: absoluteUrl(path) })),
+};
+
+export const benchmarkDatasetStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": `${SITE_URL}/research#dataset`,
+  name: "PactVerity AI Agent Evidence Benchmark v0.1",
+  description: "Three first-party known-answer scenarios for reproducible deterministic AI-service receipt evaluation.",
+  url: absoluteUrl("/research"),
+  creator: { "@id": `${SITE_URL}/#organization` },
+  datePublished: "2026-08-21",
+  dateModified: "2026-08-22",
+  version: "0.1",
+  license: "https://creativecommons.org/licenses/by/4.0/",
+  isAccessibleForFree: true,
+  keywords: ["AI agent verification", "AI agent audit trail", "API SLA verification", "deterministic receipts"],
+  distribution: [
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/research/ai-agent-evidence-benchmark-v0.1.json") },
+    { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: absoluteUrl("/research/ai-agent-evidence-benchmark-v0.1.csv") },
+  ],
+};
+
 export function breadcrumbStructuredData(
   name: string,
   path: string,

@@ -16,6 +16,7 @@ const mobileNavItems = [
   ["Protocol", "/protocol"],
   ["Technology", "/technology"],
   ["Proof Engine", "/proof-engine"],
+  ["Verification hub", "/insights/ai-agent-verification"],
   ["Receipt Rescue", "/receipt-rescue"],
   ["Public activity", "/activity"],
   ["Use cases", "/use-cases"],
@@ -61,6 +62,7 @@ export function SiteHeader() {
             <Link href="/protocol">Protocol</Link>
             <Link href="/technology">Technology</Link>
             <Link href="/proof-engine">Proof Engine</Link>
+            <Link href="/insights/ai-agent-verification">Verification hub</Link>
             <Link href="/receipt-rescue">Receipt Rescue</Link>
             <Link href="/activity">Public activity</Link>
             <div className="nav-group">

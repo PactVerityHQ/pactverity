@@ -75,6 +75,7 @@ export function ReceiptRescueGame() {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [finished, setFinished] = useState(false);
   const [best, setBest] = useState(0);
+  const [shareStatus, setShareStatus] = useState("");
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const round = rounds[index];
 
@@ -85,6 +86,9 @@ export function ReceiptRescueGame() {
     } catch {
       // The game remains fully playable when a mobile browser blocks storage.
     }
+    const challenge = new URLSearchParams(window.location.search).get("challenge");
+    const challengeIndex = rounds.findIndex((item) => item.id === challenge);
+    if (challengeIndex >= 0) setIndex(challengeIndex);
   }, []);
 
   const progress = useMemo(() => `${Math.min(index + 1, rounds.length)} / ${rounds.length}`, [index]);
@@ -118,10 +122,30 @@ export function ReceiptRescueGame() {
     setIndex((current) => current + 1);
     setChoice(null);
     setStartedAt(Date.now());
+    const nextRound = rounds[index + 1];
+    window.history.replaceState(null, "", `/receipt-rescue?challenge=${encodeURIComponent(nextRound.id)}`);
   }
 
   function restart() {
-    setIndex(0); setScore(0); setStreak(0); setChoice(null); setFinished(false); setStartedAt(Date.now());
+    setIndex(0); setScore(0); setStreak(0); setChoice(null); setFinished(false); setShareStatus(""); setStartedAt(Date.now());
+    window.history.replaceState(null, "", "/receipt-rescue?challenge=hash-mismatch");
+  }
+
+  async function shareResult() {
+    const url = `${window.location.origin}/receipt-rescue?result=${score}`;
+    const text = `I scored ${score.toLocaleString()} points in PactVerity Receipt Rescue—five simulated AI-service receipts, no wallet or token rewards.`;
+    try {
+      if (navigator.share) await navigator.share({ title: "PactVerity Receipt Rescue", text, url });
+      else { await navigator.clipboard.writeText(`${text} ${url}`); setShareStatus("Result link copied."); }
+    } catch (error) {
+      if ((error as Error).name !== "AbortError") setShareStatus("Sharing is unavailable in this browser.");
+    }
+  }
+
+  async function copyChallenge() {
+    const url = `${window.location.origin}/receipt-rescue?challenge=${encodeURIComponent(round.id)}`;
+    try { await navigator.clipboard.writeText(url); setShareStatus("Challenge link copied."); }
+    catch { setShareStatus("Copy is unavailable in this browser."); }
   }
 
   if (finished) {
@@ -132,8 +156,10 @@ export function ReceiptRescueGame() {
         <p>You inspected all five receipts. Your personal best on this device is <strong>{Math.max(best, score).toLocaleString()}</strong>.</p>
         <div className="rescue-actions">
           <button className="button button-primary" onClick={restart}>Play again <span aria-hidden="true">↻</span></button>
+          <button className="button button-secondary" onClick={shareResult}>Share result <span aria-hidden="true">↗</span></button>
           <a className="button button-secondary" href="/proof-engine">Try the real Proof Engine <span aria-hidden="true">→</span></a>
         </div>
+        {shareStatus ? <p className="rescue-share-status" role="status">{shareStatus}</p> : null}
         <small>Points are for this educational game only. No tokens, money, wallet access or prizes are awarded.</small>
       </section>
     );
@@ -159,6 +185,7 @@ export function ReceiptRescueGame() {
           </button>
         ))}
       </div>
+      <div className="rescue-share-row"><button onClick={copyChallenge}>Copy this challenge link <span aria-hidden="true">↗</span></button>{shareStatus ? <span role="status">{shareStatus}</span> : <span>Invite another reviewer to classify the same receipt.</span>}</div>
       {choice && <div className={`rescue-feedback ${choice === round.expected ? "correct" : "wrong"}`} role="status"><div><strong>{choice === round.expected ? "Correct classification" : `Not quite — this receipt is ${round.expected}`}</strong><p>{round.explanation}</p></div><button onClick={next}>{index === rounds.length - 1 ? "See results" : "Next receipt"} <span aria-hidden="true">→</span></button></div>}
       <p className="rescue-boundary">Training data is simulated. The game demonstrates deterministic receipt inspection; it does not independently prove real-world evidence.</p>
     </section>

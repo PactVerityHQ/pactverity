@@ -1,5 +1,6 @@
 import { TechnicalInsight } from "../../../components/technical-insight";
 import { metadataFor } from "../../../lib/seo";
+import { verificationHubStructuredData } from "../../../components/structured-data";
 
 export const metadata = metadataFor({
   title: "AI Agent Verification: Evidence, Receipts and Audit Trails",
@@ -17,6 +18,7 @@ export default function AiAgentVerificationPage() {
     boundary="A valid receipt can show that specific inputs produced a specific deterministic result and that the record has not changed. It does not automatically prove that upstream measurements were truthful, that the agent was authorised, that the task was commercially valuable or that an independent auditor approved the system."
     datePublished="2026-08-21"
     dateModified="2026-08-21"
+    structuredData={verificationHubStructuredData}
     sections={[
       {
         index: "01 / Direct answer",
@@ -71,6 +73,14 @@ export default function AiAgentVerificationPage() {
           "The current MVP does not custody funds or settle payments. Its purpose is to make the evidence and decision boundary inspectable before broader protocol functions are claimed.",
         ],
       },
+    ]}
+    related={[
+      { href: "/insights/ai-agent-audit-trail", title: "AI agent audit trails", description: "Design a reviewable record of actions, authority, evidence, policies and replayable decisions." },
+      { href: "/insights/verifiable-ai-service-receipts", title: "Verifiable service receipts", description: "Understand how terms, observations and deterministic outcomes travel between systems." },
+      { href: "/insights/api-sla-verification", title: "API SLA verification", description: "Translate latency, uptime and freshness promises into explicit machine-checkable conditions." },
+      { href: "/insights/cryptographic-receipt-anatomy", title: "Receipt anatomy", description: "Inspect the identifiers, evidence, rule results and canonical integrity commitment." },
+      { href: "/benchmark", title: "Public evidence benchmark", description: "Run the three known-answer scenarios and publish complete results—including failures." },
+      { href: "/receipt-rescue", title: "Receipt Rescue", description: "Practise classifying simulated valid, failed and tampered receipts in a five-round game." },
     ]}
     next={{ href: "/proof-engine", label: "Run the Proof Engine" }}
   />;

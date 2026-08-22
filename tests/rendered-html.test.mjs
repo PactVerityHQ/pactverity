@@ -387,6 +387,22 @@ test("keeps navigation, notices and long identifiers inside narrow viewports", a
   assert.match(css, /\.wallet-value, \.technical-hash, code, pre, dd, td, th \{[^}]*overflow-wrap: anywhere/s);
 });
 
+test("publishes the verification hub, benchmark schema and shareable receipt game", async () => {
+  const [hub, benchmark, game] = await Promise.all([
+    fetchRoute("/insights/ai-agent-verification"),
+    fetchRoute("/benchmark"),
+    fetchRoute("/receipt-rescue?challenge=hash-mismatch"),
+  ]);
+  const [hubHtml, benchmarkHtml, gameHtml] = await Promise.all([hub.text(), benchmark.text(), game.text()]);
+  assert.match(hubHtml, /AI Agent Verification Resource Hub/i);
+  assert.match(hubHtml, /Continue through the verification stack/i);
+  assert.match(benchmarkHtml, /PactVerity AI Agent Evidence Benchmark v0\.1/i);
+  assert.match(benchmarkHtml, /creativecommons\.org\/licenses\/by\/4\.0/i);
+  assert.match(gameHtml, /PactVerity Receipt Rescue/i);
+  assert.match(gameHtml, /Copy this challenge link/i);
+  assert.match(gameHtml, /GameApplication/i);
+});
+
 test("publishes the working Proof Engine without overstating the protocol", async () => {
   const [homeResponse, engineResponse, casesResponse, roadmapResponse] = await Promise.all([
     fetchRoute("/"),
