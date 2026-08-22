@@ -53,7 +53,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content">
         <div className="home-status" role="note">
-          <span>Project live</span>
+          <span>Verification MVP live</span>
           <p>PactVerity&apos;s public MVP, Proof Engine v1, receipt API beta and simulator are operational. The 50,000,000 fixed PVTY supply is finalized on Solana. Public liquidity is not assumed; the market-status tool reports whether an independent route is currently detected.</p>
           <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
