@@ -13,4 +13,4 @@ const input = {
 
 const created = await client.createReceipt(input);
 const verified = await client.verifyReceipt(created.receipt);
-console.log(JSON.stringify({ digest: created.receipt.digest, outcome: created.receipt.outcome, verified }, null, 2));
+console.log(JSON.stringify({ payloadHash: created.receipt.payloadHash, outcome: created.receipt.outcome, verified }, null, 2));

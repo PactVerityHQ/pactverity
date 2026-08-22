@@ -22,7 +22,7 @@ export default function BenchmarkPage() {
         label="Public benchmark"
         title="Three receipts. One reproducible evidence test."
         intro="The PactVerity AI Agent Evidence Benchmark is a small, transparent known-answer suite for the operational Receipt API beta. It tests deterministic evaluation and receipt verification, not the truth of caller-supplied measurements."
-        aside={<div className="page-hero-aside"><span>Reference scenarios</span><strong>3 public</strong><i aria-hidden="true" /><span>Verified external runs</span><strong>0</strong><i aria-hidden="true" /><span>Benchmark version</span><strong>v0.1</strong></div>}
+        aside={<div className="page-hero-aside"><span>Reference scenarios</span><strong>3 public</strong><i aria-hidden="true" /><span>First-party live run</span><strong>3 / 3 pass</strong><i aria-hidden="true" /><span>Verified external runs</span><strong>0</strong></div>}
       />
       <StatusBanner tone="blue"><strong>Evidence boundary:</strong><span>A passing benchmark shows that the published inputs produce the documented receipt checks and that the exported receipt verifies. It does not prove independent monitoring, production adoption, revenue, settlement or audit assurance.</span></StatusBanner>
 
@@ -40,6 +40,7 @@ export default function BenchmarkPage() {
         <pre className="code-block" aria-label="Commands for the PactVerity public benchmark"><code>{`# After extracting pactverity-developer-kit-v0.1.zip\nnode benchmark/run.mjs\nnode benchmark/run.mjs --execute`}</code></pre>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
           <a className="text-link" href="/media/pactverity-developer-kit-v0.1.zip" download>Download the complete developer kit <span aria-hidden="true">&#8595;</span></a>
+          <a className="text-link" href="/research/benchmark-run-2026-08-22.json">Inspect the 22 August live-run record <span aria-hidden="true">&#8594;</span></a>
           <Link className="text-link" href="/research">Download the research dataset <span aria-hidden="true">&#8594;</span></Link>
           <Link className="text-link" href="/developers">Read developer guide <span aria-hidden="true">&#8594;</span></Link>
         </div>

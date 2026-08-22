@@ -17,4 +17,4 @@ receipt_input = {
 
 created = client.create_receipt(receipt_input)
 verified = client.verify_receipt(created["receipt"])
-print(json.dumps({"digest": created["receipt"]["digest"], "outcome": created["receipt"]["outcome"], "verified": verified}, indent=2))
+print(json.dumps({"payloadHash": created["receipt"]["payloadHash"], "outcome": created["receipt"]["outcome"], "verified": verified}, indent=2))

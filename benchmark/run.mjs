@@ -31,7 +31,7 @@ for (const [index, scenario] of scenarios.entries()) {
   assert.deepEqual(statuses, scenario.expectedCheckStatuses);
   const verification = await client.verifyReceipt(created.receipt);
   assert.equal(verification.ok, true);
-  console.log(`PASS ${scenario.id} ${created.receipt.digest}`);
+  console.log(`PASS ${scenario.id} ${created.receipt.payloadHash}`);
 }
 
 console.log(`Verified ${scenarios.length}/${scenarios.length} scenarios against ${baseUrl}.`);

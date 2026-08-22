@@ -17,7 +17,7 @@ const dataset = {
   url: absoluteUrl("/research"),
   creator: { "@id": `${absoluteUrl("/")}#organization` },
   datePublished: "2026-08-21",
-  dateModified: "2026-08-21",
+  dateModified: "2026-08-22",
   version: "0.1",
   license: "https://creativecommons.org/licenses/by/4.0/",
   isAccessibleForFree: true,
@@ -26,13 +26,14 @@ const dataset = {
   distribution: [
     { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/research/ai-agent-evidence-benchmark-v0.1.json") },
     { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: absoluteUrl("/research/ai-agent-evidence-benchmark-v0.1.csv") },
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/research/benchmark-run-2026-08-22.json") },
   ],
 };
 
 export default function ResearchPage() {
   return <PageFrame>
     <StructuredData data={[dataset, breadcrumbStructuredData("Research dataset", "/research")]} />
-    <PageHero index="19" label="Open research" title="A citation-ready benchmark, with the limits attached." intro="Download the exact three-scenario baseline behind the PactVerity AI Agent Evidence Benchmark. The data is deliberately small, machine-readable and designed for independent reproduction rather than promotional scoring." aside={<div className="page-hero-aside"><span>Dataset version</span><strong>v0.1</strong><i aria-hidden="true" /><span>Known-answer scenarios</span><strong>3</strong><i aria-hidden="true" /><span>Verified external runs</span><strong>0</strong></div>} />
+    <PageHero index="19" label="Open research" title="A citation-ready benchmark, with the limits attached." intro="Download the exact three-scenario baseline behind the PactVerity AI Agent Evidence Benchmark. The data is deliberately small, machine-readable and designed for independent reproduction rather than promotional scoring." aside={<div className="page-hero-aside"><span>Dataset version</span><strong>v0.1</strong><i aria-hidden="true" /><span>First-party live runs</span><strong>1 published</strong><i aria-hidden="true" /><span>Verified external runs</span><strong>0</strong></div>} />
     <StatusBanner tone="blue"><strong>Research boundary:</strong><span>These are first-party fixtures. They test deterministic evaluation of supplied observations; they do not prove that the observations are independently true or that PactVerity has customers, integrations or audit assurance.</span></StatusBanner>
     <section className="content-section shell">
       <SectionTitle index="01 / Downloads" title="Use the format that fits your review workflow." text="JSON preserves the complete criteria and evidence objects. CSV supports analysis and comparison. The citation file gives researchers and writers a stable attribution record." />
@@ -45,7 +46,7 @@ export default function ResearchPage() {
     <section className="content-section shell">
       <SectionTitle index="02 / Reproduce" title="A useful citation starts with an inspectable result." />
       <ol className="process-list"><li><span>01</span><div><h3>Inspect the fixtures</h3><p>Read the expected outcome and check states before executing anything.</p></div></li><li><span>02</span><div><h3>Run the public kit</h3><p>Record the source commit, runtime, command, timestamp, output and receipt digests.</p></div></li><li><span>03</span><div><h3>Publish failures too</h3><p>Disclose deviations, timeouts, schema mismatches and any relationship to PactVerity.</p></div></li></ol>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}><a className="text-link" href="/benchmark">Run the benchmark <span aria-hidden="true">→</span></a><a className="text-link" href="/insights/ai-agent-evidence-benchmark-2026">Read the methodology <span aria-hidden="true">→</span></a><a className="text-link" href="https://github.com/PactVerityHQ/pactverity/issues" target="_blank" rel="noopener noreferrer">Open a reproducibility issue <span aria-hidden="true">↗</span></a></div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}><a className="text-link" href="/benchmark">Run the benchmark <span aria-hidden="true">→</span></a><a className="text-link" href="/research/benchmark-run-2026-08-22.json">Inspect the dated live run <span aria-hidden="true">→</span></a><a className="text-link" href="/insights/ai-agent-evidence-benchmark-2026">Read the methodology <span aria-hidden="true">→</span></a><a className="text-link" href="https://github.com/PactVerityHQ/pactverity/issues" target="_blank" rel="noopener noreferrer">Open a reproducibility issue <span aria-hidden="true">↗</span></a></div>
     </section>
   </PageFrame>;
 }
