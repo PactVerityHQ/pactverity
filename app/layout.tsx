@@ -30,12 +30,6 @@ export const metadata: Metadata = {
   referrer: "origin-when-cross-origin",
   formatDetection: { email: false, address: false, telephone: false },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
-  verification: {
-    google: [
-      "bIF9q-lWwBKkvkFOJxJqgypz444Q_p21iUG_C8JBNMM",
-      "pCLzvixBQYfT2h0ff8PkVq3SR-wXKziktR41udYLneM",
-    ],
-  },
   other: {
     "geo.region": "GB",
     "content-language": "en-GB",
@@ -52,6 +46,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB">
+      <head>
+        <meta name="google-site-verification" content="bIF9q-lWwBKkvkFOJxJqgypz444Q_p21iUG_C8JBNMM" />
+        <meta name="google-site-verification" content="pCLzvixBQYfT2h0ff8PkVq3SR-wXKziktR41udYLneM" />
+      </head>
       <body>
         <StructuredData data={[websiteStructuredData, organizationStructuredData]} />
         {children}
