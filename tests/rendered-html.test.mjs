@@ -425,6 +425,25 @@ test("publishes the working Proof Engine without overstating the protocol", asyn
   assert.match(`${homeHtml}${engineHtml}`, /No live custody or settlement program|future Solana escrow/i);
 });
 
+test("publishes the evidence observatory, integration lab and diligence register", async () => {
+  const [observatory, lab, reviews, diligence] = await Promise.all([
+    fetchRoute("/observatory"),
+    fetchRoute("/lab"),
+    fetchRoute("/reviews"),
+    fetchRoute("/diligence"),
+  ]);
+  const [observatoryHtml, labHtml, reviewsHtml, diligenceHtml] = await Promise.all([
+    observatory.text(), lab.text(), reviews.text(), diligence.text(),
+  ]);
+  assert.match(observatoryHtml, /Evidence Observatory/);
+  assert.match(observatoryHtml, /Challenge a project claim/);
+  assert.match(observatoryHtml, /WebApplication/);
+  assert.match(labHtml, /Run the receipt API before reading the pitch/);
+  assert.match(labHtml, /Run live test/);
+  assert.match(reviewsHtml, /No accepted third-party results yet/);
+  assert.match(diligenceHtml, /The unanswered questions belong in the room/);
+});
+
 test("runs the public receipt API and its known-answer health check", async () => {
   const health = await fetchApi("/api/v1/health", { headers: { accept: "application/json" } });
   assert.equal(health.status, 200);

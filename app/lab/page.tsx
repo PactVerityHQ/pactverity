@@ -1,0 +1,13 @@
+import { IntegrationLab } from "../../components/integration-lab";
+import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
+import { StructuredData, breadcrumbStructuredData, integrationLabStructuredData } from "../../components/structured-data";
+import { metadataFor } from "../../lib/seo";
+
+export const metadata = metadataFor({ title: "Live AI Receipt Integration Lab", description: "Run three inspectable known-answer AI-service receipt scenarios against the live PactVerity Receipt API beta without a wallet or token reward.", path: "/lab" });
+export default function LabPage() { return <PageFrame>
+  <StructuredData data={[integrationLabStructuredData, breadcrumbStructuredData("Integration Lab", "/lab")]} />
+  <PageHero index="21" label="Integration laboratory" title="Run the receipt API before reading the pitch." intro="Choose a known-answer scenario and send its inspectable simulated inputs to the live Receipt API beta. The browser displays the returned outcome, check counts, engine version and receipt digest." aside={<div className="page-hero-aside"><span>Known-answer cases</span><strong>3</strong><i aria-hidden="true" /><span>Wallet required</span><strong>No</strong><i aria-hidden="true" /><span>Writes on-chain</span><strong>None</strong></div>} />
+  <StatusBanner tone="blue"><strong>Laboratory boundary:</strong><span>The cases test deterministic API behaviour. They do not prove that supplied measurements came from a real service.</span></StatusBanner>
+  <section className="content-section shell"><IntegrationLab /></section>
+  <section className="content-section shell"><SectionTitle index="02 / Build next" title="Replace the simulation with your own measured workflow." text="The developer kit includes the request schema, runnable clients and evidence checklist needed to make a public reproduction possible." /><div className="content-grid-3"><article className="content-card highlight"><h3>Download</h3><p>Get the SDK previews, examples, benchmark runner and acceptance checklist.</p><p><a className="text-link" href="/media/pactverity-developer-kit-v0.1.zip" download>Developer kit ↓</a></p></article><article className="content-card blue"><h3>Integrate</h3><p>Measure latency, uptime, freshness or output integrity from a disclosed source.</p><p><NextLink href="/developers">Developer guide</NextLink></p></article><article className="content-card"><h3>Reproduce</h3><p>Publish full commands, environment, outputs, failures and known limitations.</p><p><NextLink href="/benchmark">Benchmark protocol</NextLink></p></article></div></section>
+</PageFrame>; }

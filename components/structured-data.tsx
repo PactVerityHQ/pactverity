@@ -133,6 +133,34 @@ export const receiptRescueStructuredData = {
   featureList: ["Five simulated receipt investigations", "SLA-failure classification", "Integrity-mismatch detection", "Points-only local scoring", "Shareable challenge and result links"],
 };
 
+export const evidenceObservatoryStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": `${SITE_URL}/observatory#application`,
+  name: "PactVerity Evidence Observatory",
+  url: absoluteUrl("/observatory"),
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "AI evidence transparency dashboard",
+  operatingSystem: "Web",
+  description: "A public dashboard that exposes PactVerity system health, receipt activity, market-route status, claim boundaries and challenge routes.",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+};
+
+export const integrationLabStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${SITE_URL}/lab#software`,
+  name: "PactVerity Receipt Integration Lab",
+  url: absoluteUrl("/lab"),
+  applicationCategory: "DeveloperApplication",
+  applicationSubCategory: "AI service evidence verification",
+  operatingSystem: "Web",
+  description: "An interactive laboratory for running disclosed known-answer scenarios against the PactVerity Receipt API beta.",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+};
+
 export const verificationHubStructuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
