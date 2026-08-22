@@ -5,7 +5,7 @@ import { metadataFor } from "../../lib/seo";
 export const metadata = metadataFor({ title: "PactVerity Public Due Diligence Room", description: "Inspect PactVerity product, token, security, integration and market evidence with missing information and unresolved risks shown explicitly.", path: "/diligence" });
 const rows = [
   ["Working product", "Available", "Proof Engine, Receipt API beta, health endpoint and benchmark", "/proof-engine"],
-  ["Founder and team verification", "Not published", "A public identity and operating-entity evidence pack is still required", "/about"],
+  ["Founder profile", "Jonathan Koh published", "Founder-supplied profile is public; credential and legal-entity evidence remain pending", "/about"],
   ["Third-party integrations", "0 verified", "Applications or proposals are not counted", "/integrations"],
   ["Independent security audit", "Pending", "Internal validation is not audit assurance", "/security"],
   ["Public receipt activity", "Live count", "Voluntary publications; not customers or revenue", "/activity"],

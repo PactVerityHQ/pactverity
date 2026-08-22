@@ -1143,3 +1143,17 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
   .observatory-grid p { min-height: 0; }
   .observatory-bar button, .lab-run button { width: 100%; }
 }
+
+/* Founder profile */
+.founder-profile { display: grid; grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.founder-profile figure { margin: 0; border: 2px solid var(--ink); background: var(--ink); box-shadow: 10px 10px 0 var(--lime); }
+.founder-profile img { display: block; width: 100%; height: auto; aspect-ratio: 1118 / 1490; object-fit: cover; }
+.founder-profile figcaption { padding: 14px 16px; color: white; font-family: var(--font-geist-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.founder-biography h2 { max-width: 760px; margin: 12px 0 24px; font-size: clamp(32px, 4.5vw, 62px); line-height: .98; }
+.founder-biography > p:not(.section-index):not(.founder-verification-note) { max-width: 780px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+.founder-verification-note { max-width: 780px; margin-top: 28px; padding: 18px 20px; border-left: 5px solid var(--lime); background: var(--bone); font-size: 13px; line-height: 1.65; }
+
+@media (max-width: 820px) {
+  .founder-profile { grid-template-columns: minmax(0, 1fr); }
+  .founder-profile figure { max-width: 560px; }
+}
