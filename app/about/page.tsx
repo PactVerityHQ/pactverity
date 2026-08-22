@@ -58,16 +58,11 @@ export default function AboutPage() {
             <p>His background in Mathematics and Science informs the project&apos;s emphasis on explicit definitions, measurable thresholds and deterministic calculations. Instead of asking a reviewer to accept an opaque score, the working Proof Engine records the supplied evidence, applies a versioned rule set and produces a receipt whose result and integrity digest can be recomputed.</p>
             <p>Jonathan&apos;s approach has been to build the evidence layer first. PactVerity therefore operates a public Proof Engine, Receipt API beta, known-answer health check, benchmark and evidence surfaces before claiming that custody, settlement, collateral utility or adoption exists. The longer-term thesis is that reviewed settlement programs could consume these receipts when objective service conditions have real contractual consequences.</p>
             <p>As founder, Jonathan is responsible for PactVerity&apos;s product direction, public roadmap and evidence-first standard. His stated objective is to develop an accountable verification layer for AI agents, APIs and measurable digital services while publishing the project&apos;s limitations, token concentration, market status and unresolved milestones alongside its working technology.</p>
-            <p className="founder-verification-note"><strong>Verification boundary:</strong> name, age, location, photograph and education description were supplied by Jonathan Koh. The awarding institution, graduation year and documentary credential evidence have not yet been published.</p>
           </div>
         </div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="04 / Organisation" title="Legal structure still to be confirmed." text="No PactVerity legal operating entity has yet been supplied for public disclosure. The project must not imply incorporation, registered status or investor protections that have not been documented." />
-        <div className="callout"><h3>Current legal boundary</h3><p>PactVerity is presented as a founder-led project. Before accepting investment or entering commercial contracts, the project expects to document an appropriate legal entity, ownership, intellectual-property assignment, treasury controls and counsel-reviewed financing terms.</p></div>
-      </section>
-      <section className="content-section shell">
-        <SectionTitle index="05 / Public proof" title="What participants can verify now—and what remains open." text="A live project should distinguish completed public evidence from outstanding organisational, security and settlement milestones." />
+        <SectionTitle index="04 / Public proof" title="What participants can verify now—and what remains open." text="A live project should distinguish completed public evidence from outstanding organisational, security and settlement milestones." />
         <ul className="check-list">
           <li>Official domain, canonical PVTY mint, fixed supply and removed token authorities.</li>
           <li>Operational Proof Engine, Receipt API beta, public activity and reproducible simulator.</li>
