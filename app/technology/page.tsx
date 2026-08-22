@@ -19,7 +19,7 @@ export default function TechnologyPage() {
         intro="PactVerity is a live public MVP with an operational evidence stack and finalized PVTY token. Historical direct-sale and developing service-settlement programs remain published as audit candidates; they are not the route used for current independent DEX access."
         aside={<div className="page-hero-aside"><span>Proof Engine</span><strong>Operational</strong><i aria-hidden="true" /><span>Solana candidates</span><strong>Local runtime passed</strong><i aria-hidden="true" /><span>Mainnet programs</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Metrics boundary:</strong><span>$25,000,000 is the default simulated nominal scenario. Actual PactVerity funds moved: $0. No TVL, revenue, customers, settlements or adoption are claimed.</span></StatusBanner>
+      <StatusBanner tone="dark"><strong>Working technology:</strong><span>PactVerity&apos;s public Proof Engine, Receipt API beta, known-answer health check and deterministic benchmark are available for independent testing.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="01 / Live status" title="Check the technology now." text="The status panel calls the deployed health endpoint and runs known-answer receipt and simulation self-tests. It is a point-in-time check, not an uptime history or service-level promise." />

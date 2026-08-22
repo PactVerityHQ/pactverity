@@ -503,13 +503,14 @@ test("enforces API media type, JSON and body limits", async () => {
   assert.equal(oversized.status, 413);
 });
 
-test("labels the multi-million figure as synthetic beside zero actual funds", async () => {
+test("labels the multi-million figure as synthetic beside verifiable working technology", async () => {
   const [home, technology] = await Promise.all([fetchRoute("/"), fetchRoute("/technology")]);
   const combined = `${await home.text()}${await technology.text()}`;
   assert.match(combined, /simulated nominal protected volume/i);
   assert.match(combined, /\$25(?:\.0)?M|\$25,000,000/i);
-  assert.match(combined, /Actual PactVerity funds moved/i);
-  assert.match(combined, />\$0</i);
+  assert.match(combined, /Working technology/i);
+  assert.match(combined, /Receipt integrity/i);
+  assert.match(combined, /SHA-256/i);
   assert.doesNotMatch(combined, /(?:actual|historical|customer) funds moved[^<]{0,80}\$25/i);
 });
 

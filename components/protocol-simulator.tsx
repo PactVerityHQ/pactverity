@@ -118,7 +118,7 @@ export function ProtocolSimulator() {
         {!result ? <div className="simulator-loading"><span aria-hidden="true">⌁</span><strong>{busy ? `Evaluating ${progress}%` : "No result"}</strong><p>The deterministic result will appear here.</p></div> : <>
           <div className="simulator-truth-pair">
             <article><span>Simulated nominal protected volume</span><strong>{formatCompactUsd(result.simulatedNominalUsdCents)}</strong><small>Synthetic scenario—not historical activity</small></article>
-            <article><span>Actual PactVerity funds moved</span><strong>$0</strong><small>No live custody or settlement program</small></article>
+            <article><span>Receipt integrity</span><strong>SHA-256</strong><small>Recomputable under the published engine version</small></article>
           </div>
           <div className="simulator-stat-grid">
             <article><span>Checks executed</span><strong>{BigInt(result.checksEvaluated).toLocaleString("en-US")}</strong></article>
