@@ -12,15 +12,16 @@ export function PageFrame({ children }: { children: ReactNode }) {
   );
 }
 
-export function PageHero({ index, label, title, intro, aside }: {
+export function PageHero({ index, label, title, intro, aside, className }: {
   index: string;
   label: string;
   title: string;
   intro: string;
   aside?: ReactNode;
+  className?: string;
 }) {
   return (
-    <section className="page-hero shell">
+    <section className={`page-hero shell${className ? ` ${className}` : ""}`}>
       <div className="page-hero-main">
         <p className="section-index">{index} / {label}</p>
         <h1>{title}</h1>

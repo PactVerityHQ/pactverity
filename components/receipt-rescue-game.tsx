@@ -79,8 +79,12 @@ export function ReceiptRescueGame() {
   const round = rounds[index];
 
   useEffect(() => {
-    const stored = Number(window.localStorage.getItem("pactverity-receipt-rescue-best") || 0);
-    if (Number.isFinite(stored)) setBest(stored);
+    try {
+      const stored = Number(window.localStorage.getItem("pactverity-receipt-rescue-best") || 0);
+      if (Number.isFinite(stored)) setBest(stored);
+    } catch {
+      // The game remains fully playable when a mobile browser blocks storage.
+    }
   }, []);
 
   const progress = useMemo(() => `${Math.min(index + 1, rounds.length)} / ${rounds.length}`, [index]);
@@ -103,7 +107,11 @@ export function ReceiptRescueGame() {
       setFinished(true);
       if (finalScore > best) {
         setBest(finalScore);
-        window.localStorage.setItem("pactverity-receipt-rescue-best", String(finalScore));
+        try {
+          window.localStorage.setItem("pactverity-receipt-rescue-best", String(finalScore));
+        } catch {
+          // Private browsing may deny storage; the in-session score still works.
+        }
       }
       return;
     }

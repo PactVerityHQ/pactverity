@@ -13,9 +13,9 @@ export default function ReceiptRescuePage() {
   return (
     <PageFrame>
       <StructuredData data={breadcrumbStructuredData("Receipt Rescue", "/receipt-rescue")} />
-      <PageHero index="Play" label="Interactive training" title="Can you rescue the receipt?" intro="Inspect five simulated AI-service receipts. Separate a valid outcome from an SLA failure or a tampered commitment—then build your evidence instincts." aside={<div className="page-hero-aside"><span>Rounds</span><strong>5</strong><i aria-hidden="true" /><span>Wallet required</span><strong>No</strong><i aria-hidden="true" /><span>Rewards</span><strong>Points only</strong></div>} />
+      <PageHero className="rescue-page-hero" index="Play" label="Interactive training" title="Can you rescue the receipt?" intro="Inspect five simulated AI-service receipts. Separate a valid outcome from an SLA failure or a tampered commitment—then build your evidence instincts." aside={<div className="page-hero-aside"><span>Rounds</span><strong>5</strong><i aria-hidden="true" /><span>Wallet required</span><strong>No</strong><i aria-hidden="true" /><span>Rewards</span><strong>Points only</strong></div>} />
       <StatusBanner><strong>No token rewards:</strong><span>Receipt Rescue is a free educational simulation. It never requests a wallet, charges money or awards PVTY.</span></StatusBanner>
-      <section className="proof-engine-section shell"><ReceiptRescueGame /></section>
+      <section className="proof-engine-section rescue-game-section shell"><ReceiptRescueGame /></section>
     </PageFrame>
   );
 }
