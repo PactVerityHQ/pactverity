@@ -853,7 +853,7 @@ test("serves discovery files and a custom 404", async () => {
   assert.match(await missing.text(), /This path did not settle/i);
 });
 
-test("publishes Phantom token shortcuts and official social links", async () => {
+test("publishes mint-scoped Phantom token shortcuts and approved social links", async () => {
   const [metadataSource, shortcutsSource] = await Promise.all([
     readFile(new URL("../public/token/metadata.json", import.meta.url), "utf8"),
     readFile(new URL("../public/shortcuts.json", import.meta.url), "utf8"),
@@ -861,14 +861,19 @@ test("publishes Phantom token shortcuts and official social links", async () => 
   const metadata = JSON.parse(metadataSource);
   const shortcuts = JSON.parse(shortcutsSource);
   assert.equal(metadata.external_url, "https://pactverity.com");
-  assert.equal(metadata.links.twitter, "https://x.com/PactVerityHQ");
+  assert.equal(metadata.links.twitter, undefined);
+  assert.equal(metadata.links.facebook, undefined);
   assert.equal(metadata.links.telegram, "https://t.me/PactVerityCommunity");
   assert.equal(shortcuts.version, 2);
-  assert.equal(shortcuts.shortcuts.length, 6);
+  assert.equal(shortcuts.shortcuts.length, 4);
   assert.ok(shortcuts.shortcuts.every((item) => item.type === "fungible"));
+  assert.ok(shortcuts.shortcuts.every((item) => item.prefersExternalTarget === true));
+  assert.ok(shortcuts.shortcuts.every((item) => item.platform === "all"));
+  assert.ok(shortcuts.shortcuts.every((item) => (
+    item.limitToTokenAddresses.length === 1
+    && item.limitToTokenAddresses[0] === "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"
+  )));
   assert.deepEqual(shortcuts.shortcuts.map((item) => item.uri), [
-    "https://x.com/PactVerityHQ",
-    "https://www.facebook.com/profile.php?id=61593334054073",
     "https://www.reddit.com/user/PactVerityHQ/",
     "https://github.com/PactVerityHQ",
     "https://www.youtube.com/@PactVerityHQ",

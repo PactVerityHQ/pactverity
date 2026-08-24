@@ -2,40 +2,40 @@
   "version": 2,
   "shortcuts": [
     {
-      "label": "View PactVerity X",
-      "uri": "https://x.com/PactVerityHQ",
-      "type": "fungible",
-      "icon": "x"
-    },
-    {
-      "label": "View PactVerity Facebook",
-      "uri": "https://www.facebook.com/profile.php?id=61593334054073",
-      "type": "fungible",
-      "icon": "generic-link"
-    },
-    {
       "label": "View PactVerity Reddit",
       "uri": "https://www.reddit.com/user/PactVerityHQ/",
       "type": "fungible",
-      "icon": "generic-link"
+      "icon": "generic-link",
+      "prefersExternalTarget": true,
+      "platform": "all",
+      "limitToTokenAddresses": ["8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"]
     },
     {
       "label": "View PactVerity GitHub",
       "uri": "https://github.com/PactVerityHQ",
       "type": "fungible",
-      "icon": "generic-link"
+      "icon": "generic-link",
+      "prefersExternalTarget": true,
+      "platform": "all",
+      "limitToTokenAddresses": ["8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"]
     },
     {
       "label": "View PactVerity YouTube",
       "uri": "https://www.youtube.com/@PactVerityHQ",
       "type": "fungible",
-      "icon": "generic-link"
+      "icon": "generic-link",
+      "prefersExternalTarget": true,
+      "platform": "all",
+      "limitToTokenAddresses": ["8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"]
     },
     {
       "label": "Join PactVerity Telegram",
       "uri": "https://t.me/PactVerityCommunity",
       "type": "fungible",
-      "icon": "telegram"
+      "icon": "telegram",
+      "prefersExternalTarget": true,
+      "platform": "all",
+      "limitToTokenAddresses": ["8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"]
     }
   ]
 }
