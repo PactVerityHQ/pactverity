@@ -14,6 +14,8 @@ export function GET() {
       verifyReceipt: "/api/v1/receipts/verify",
       marketStatus: "/api/v1/market-status",
       tokenSupply: "/api/v1/token-supply",
+      totalSupplyNumber: "/api/v1/token-supply/total",
+      circulatingSupplyNumber: "/api/v1/token-supply/circulating",
       programmeStatus: "/api/v1/programme-status",
       publicReceiptActivity: "/api/v1/public-receipts",
       openApi: "/specs/pactverity-openapi-v1.json",
