@@ -26,6 +26,24 @@ type DexScreenerPair = {
   url?: string;
 };
 
+type GeckoTerminalPool = {
+  data?: {
+    attributes?: {
+      base_token_price_usd?: string;
+      reserve_in_usd?: string;
+      fdv_usd?: string;
+      volume_usd?: { h24?: string };
+      transactions?: { h24?: { buys?: number; sells?: number } };
+      pool_created_at?: string;
+    };
+  };
+};
+
+function finiteNumber(value: string | number | undefined) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+}
+
 async function getQuote(inputSol: number) {
   const quoteUrl = new URL("https://lite-api.jup.ag/swap/v1/quote");
   quoteUrl.searchParams.set("inputMint", SOL_MINT);
@@ -65,25 +83,57 @@ async function getPool() {
     });
     const body = await response.json() as { pair?: DexScreenerPair };
     const pair = body.pair;
-    if (!response.ok || !pair) return null;
-    const parsedPriceUsd = Number(pair.priceUsd);
-    const priceUsd = Number.isFinite(parsedPriceUsd) && parsedPriceUsd >= 0 ? parsedPriceUsd : null;
+    if (response.ok && pair) {
+      const priceUsd = finiteNumber(pair.priceUsd);
+      return {
+        source: "DexScreener pair API",
+        address: POOL_ADDRESS,
+        dex: "Raydium CPMM",
+        url: pair.url ?? `https://dexscreener.com/solana/${POOL_ADDRESS}`,
+        priceUsd: pair.priceUsd ?? null,
+        liquidityUsd: pair.liquidity?.usd ?? null,
+        circulatingMarketCapUsd: priceUsd === null ? null : priceUsd * CIRCULATING_SUPPLY_PVTY,
+        fullyDilutedValuationUsd: priceUsd === null ? null : priceUsd * TOTAL_SUPPLY_PVTY,
+        externalValuationUsd: pair.marketCap ?? pair.fdv ?? null,
+        valuationMethod: "live USD price multiplied by the disclosed circulating or fixed total supply",
+        volume24hUsd: pair.volume?.h24 ?? null,
+        transactions24h: {
+          buys: pair.txns?.h24?.buys ?? null,
+          sells: pair.txns?.h24?.sells ?? null,
+        },
+        pairCreatedAt: pair.pairCreatedAt ? new Date(pair.pairCreatedAt).toISOString() : null,
+      };
+    }
+  } catch {
+    // Fall through to the independent GeckoTerminal pool index.
+  }
+
+  try {
+    const response = await fetch(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${POOL_ADDRESS}`, {
+      headers: { Accept: "application/json", "User-Agent": "PactVerity/1.0" },
+      signal: AbortSignal.timeout(8_000),
+    });
+    const body = await response.json() as GeckoTerminalPool;
+    const attributes = body.data?.attributes;
+    if (!response.ok || !attributes) return null;
+    const priceUsd = finiteNumber(attributes.base_token_price_usd);
     return {
+      source: "GeckoTerminal pool API fallback",
       address: POOL_ADDRESS,
       dex: "Raydium CPMM",
-      url: pair.url ?? `https://dexscreener.com/solana/${POOL_ADDRESS}`,
-      priceUsd: pair.priceUsd ?? null,
-      liquidityUsd: pair.liquidity?.usd ?? null,
+      url: `https://www.geckoterminal.com/solana/pools/${POOL_ADDRESS}`,
+      priceUsd: attributes.base_token_price_usd ?? null,
+      liquidityUsd: finiteNumber(attributes.reserve_in_usd),
       circulatingMarketCapUsd: priceUsd === null ? null : priceUsd * CIRCULATING_SUPPLY_PVTY,
       fullyDilutedValuationUsd: priceUsd === null ? null : priceUsd * TOTAL_SUPPLY_PVTY,
-      externalValuationUsd: pair.marketCap ?? pair.fdv ?? null,
+      externalValuationUsd: finiteNumber(attributes.fdv_usd),
       valuationMethod: "live USD price multiplied by the disclosed circulating or fixed total supply",
-      volume24hUsd: pair.volume?.h24 ?? null,
+      volume24hUsd: finiteNumber(attributes.volume_usd?.h24),
       transactions24h: {
-        buys: pair.txns?.h24?.buys ?? null,
-        sells: pair.txns?.h24?.sells ?? null,
+        buys: attributes.transactions?.h24?.buys ?? null,
+        sells: attributes.transactions?.h24?.sells ?? null,
       },
-      pairCreatedAt: pair.pairCreatedAt ? new Date(pair.pairCreatedAt).toISOString() : null,
+      pairCreatedAt: attributes.pool_created_at ?? null,
     };
   } catch {
     return null;

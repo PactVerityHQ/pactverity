@@ -12,6 +12,7 @@ type Market = {
   note: string;
   quoteLadder?: QuotePoint[];
   pool?: {
+    source: string;
     url: string;
     priceUsd: string | null;
     liquidityUsd: number | null;
@@ -61,7 +62,7 @@ export function EvidenceObservatory() {
     {state ? <><div className="observatory-grid">
       <article><span>Known-answer health</span><strong className={statusClass(state.health.status)}>{state.health.status.replaceAll("_", " ")}</strong><p>{state.health.selfTest?.receiptChecksPassed ?? 0} deterministic receipt checks passed in the current self-test.</p><small>Engine {state.health.engineVersion ?? "unreported"}</small></article>
       <article><span>Independent market route</span><strong className={statusClass(state.market.status)}>{state.market.status.replaceAll("_", " ")}</strong><p>{state.market.note}</p><small>Source: {state.market.source}</small></article>
-      <article><span>Pool liquidity</span><strong>{money(state.market.pool?.liquidityUsd)}</strong><p>Current two-sided USD liquidity reported for the canonical Raydium pool.</p><small>Depth changes continuously</small></article>
+      <article><span>Pool liquidity</span><strong>{money(state.market.pool?.liquidityUsd)}</strong><p>Current two-sided USD liquidity reported for the canonical Raydium pool.</p><small>{state.market.pool?.source ?? "Pool index unavailable"}</small></article>
       <article><span>24-hour pool activity</span><strong>{money(state.market.pool?.volume24hUsd)}</strong><p>{state.market.pool?.transactions24h.buys ?? 0} buys / {state.market.pool?.transactions24h.sells ?? 0} sells reported by the pool index.</p><small>Transactions are not unique investors</small></article>
       <article><span>Circulating value</span><strong>{money(state.market.pool?.circulatingMarketCapUsd)}</strong><p>Live USD price multiplied by 5,000,000 disclosed circulating PVTY.</p><small>Not the fully diluted valuation</small></article>
       <article><span>Fully diluted valuation</span><strong>{money(state.market.pool?.fullyDilutedValuationUsd)}</strong><p>Live USD price multiplied by the fixed 50,000,000 PVTY supply.</p><small>Not treasury cash or project value</small></article>
