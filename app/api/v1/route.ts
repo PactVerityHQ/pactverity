@@ -13,11 +13,13 @@ export function GET() {
       createReceipt: "/api/v1/receipts",
       verifyReceipt: "/api/v1/receipts/verify",
       marketStatus: "/api/v1/market-status",
+      tokenSupply: "/api/v1/token-supply",
+      programmeStatus: "/api/v1/programme-status",
       publicReceiptActivity: "/api/v1/public-receipts",
       openApi: "/specs/pactverity-openapi-v1.json",
     },
     custody: "none",
-    actualFundsMovedUsd: "0.00",
+    movesFunds: false,
   }, 200, "public, max-age=60");
 }
 

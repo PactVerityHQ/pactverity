@@ -27,11 +27,32 @@
     },
     "/api/v1/market-status": {
       "get": {
-        "summary": "Check independent SOL-to-PVTY route availability",
-        "description": "Requests a fixed read-only Jupiter test quote. It does not connect a wallet, execute a swap or guarantee a later price.",
+        "summary": "Check independent PVTY route, pool and execution-depth evidence",
+        "description": "Requests a read-only Jupiter quote ladder and current canonical-pool data. It does not connect a wallet, execute a swap or guarantee a later price.",
         "responses": {
           "200": { "description": "Route status returned; routeAvailable is false when no route is detected or the check is unavailable" }
         }
+      }
+    },
+    "/api/v1/token-supply": {
+      "get": {
+        "summary": "Derive current PVTY supply and disclosed non-circulating balances",
+        "description": "Reads finalized SPL mint and token-account state. Wallet labels come from the published allocation manifest.",
+        "responses": { "200": { "description": "Finalized supply evidence returned" } }
+      }
+    },
+    "/api/v1/programme-status": {
+      "get": {
+        "summary": "Return aggregate builder and design-partner intake status",
+        "description": "Returns aggregate counts without publishing applicant contact data. Applications are not selections, integrations, customers or endorsements.",
+        "responses": { "200": { "description": "Aggregate programme evidence returned" } }
+      }
+    },
+    "/api/v1/public-receipts": {
+      "get": {
+        "summary": "Return voluntary public receipt activity",
+        "description": "Counts hash-deduplicated voluntary publications. Counts are not customers, unique users or independently true evidence.",
+        "responses": { "200": { "description": "Aggregate and recent privacy-minimised receipt evidence returned" } }
       }
     },
     "/api/v1/receipts": {
