@@ -1,0 +1,37 @@
+{
+  "name": "PactVerity",
+  "symbol": "PVTY",
+  "description": "PVTY is the fixed-supply Solana token for PactVerity, an autonomous-commerce assurance project. Exactly 50,000,000 PVTY exist on Solana mainnet, and the mint and freeze authorities are permanently removed. PVTY can be exchanged through independent decentralized liquidity pools when liquidity is available. Verify the canonical mint and current market status at pactverity.com.",
+  "image": "https://pactverity.com/token/pactverity-token.png",
+  "external_url": "https://pactverity.com",
+  "website": "https://pactverity.com",
+  "attributes": [
+    { "trait_type": "Network", "value": "Solana Mainnet" },
+    { "trait_type": "Token type", "value": "Fungible token" },
+    { "trait_type": "Fixed supply", "value": "50,000,000 PVTY" },
+    { "trait_type": "Mint authority", "value": "Permanently removed" },
+    { "trait_type": "Freeze authority", "value": "Permanently removed" },
+    { "trait_type": "Official website", "value": "https://pactverity.com" }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      { "uri": "https://pactverity.com/token/pactverity-token.png", "type": "image/png" }
+    ]
+  },
+  "links": {
+    "website": "https://pactverity.com",
+    "reddit": "https://www.reddit.com/user/PactVerityHQ/",
+    "github": "https://github.com/PactVerityHQ",
+    "youtube": "https://www.youtube.com/@PactVerityHQ",
+    "telegram": "https://t.me/PactVerityCommunity"
+  },
+  "extensions": {
+    "website": "https://pactverity.com",
+    "reddit": "https://www.reddit.com/user/PactVerityHQ/",
+    "github": "https://github.com/PactVerityHQ",
+    "youtube": "https://www.youtube.com/@PactVerityHQ",
+    "telegram": "https://t.me/PactVerityCommunity",
+    "explorer": "https://explorer.solana.com/address/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML"
+  }
+}
