@@ -3,6 +3,8 @@ import { apiJson, apiOptions } from "../../../../lib/api-response";
 const SOL_MINT = "So11111111111111111111111111111111111111112";
 const PVTY_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
 const POOL_ADDRESS = "LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt";
+const TOTAL_SUPPLY_PVTY = 50_000_000;
+const CIRCULATING_SUPPLY_PVTY = 5_000_000;
 const QUOTE_INPUTS = [0.01, 0.1, 0.5, 1] as const;
 
 type JupiterQuote = {
@@ -64,13 +66,18 @@ async function getPool() {
     const body = await response.json() as { pair?: DexScreenerPair };
     const pair = body.pair;
     if (!response.ok || !pair) return null;
+    const parsedPriceUsd = Number(pair.priceUsd);
+    const priceUsd = Number.isFinite(parsedPriceUsd) && parsedPriceUsd >= 0 ? parsedPriceUsd : null;
     return {
       address: POOL_ADDRESS,
       dex: "Raydium CPMM",
       url: pair.url ?? `https://dexscreener.com/solana/${POOL_ADDRESS}`,
       priceUsd: pair.priceUsd ?? null,
       liquidityUsd: pair.liquidity?.usd ?? null,
-      marketCapUsd: pair.marketCap ?? pair.fdv ?? null,
+      circulatingMarketCapUsd: priceUsd === null ? null : priceUsd * CIRCULATING_SUPPLY_PVTY,
+      fullyDilutedValuationUsd: priceUsd === null ? null : priceUsd * TOTAL_SUPPLY_PVTY,
+      externalValuationUsd: pair.marketCap ?? pair.fdv ?? null,
+      valuationMethod: "live USD price multiplied by the disclosed circulating or fixed total supply",
       volume24hUsd: pair.volume?.h24 ?? null,
       transactions24h: {
         buys: pair.txns?.h24?.buys ?? null,
@@ -103,14 +110,15 @@ export async function GET() {
     }));
 
     return apiJson({
-      schema: "pactverity.market-status.v2",
+      schema: "pactverity.market-status.v3",
       status: routeAvailable ? "route_available" : "no_route",
       routeAvailable,
       checkedAt,
       source: "Jupiter quote API and DexScreener pair API",
       canonicalMint: PVTY_MINT,
-      circulatingSupplyPvty: "5000000",
-      nonCirculatingSupplyPvty: "45000000",
+      totalSupplyPvty: TOTAL_SUPPLY_PVTY.toString(),
+      circulatingSupplyPvty: CIRCULATING_SUPPLY_PVTY.toString(),
+      nonCirculatingSupplyPvty: (TOTAL_SUPPLY_PVTY - CIRCULATING_SUPPLY_PVTY).toString(),
       testQuote: baseline ? {
         inputSol: "0.01",
         outputPvty: baseline.outputPvty.toLocaleString("en-US", { maximumFractionDigits: 6 }),
@@ -124,14 +132,15 @@ export async function GET() {
     }, 200, "public, max-age=20");
   } catch {
     return apiJson({
-      schema: "pactverity.market-status.v2",
+      schema: "pactverity.market-status.v3",
       status: "status_unavailable",
       routeAvailable: false,
       checkedAt,
       source: "Jupiter quote API and DexScreener pair API",
       canonicalMint: PVTY_MINT,
-      circulatingSupplyPvty: "5000000",
-      nonCirculatingSupplyPvty: "45000000",
+      totalSupplyPvty: TOTAL_SUPPLY_PVTY.toString(),
+      circulatingSupplyPvty: CIRCULATING_SUPPLY_PVTY.toString(),
+      nonCirculatingSupplyPvty: (TOTAL_SUPPLY_PVTY - CIRCULATING_SUPPLY_PVTY).toString(),
       testQuote: null,
       quoteLadder: [],
       pool: null,

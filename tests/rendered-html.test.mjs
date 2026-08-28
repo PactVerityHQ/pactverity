@@ -441,6 +441,9 @@ test("publishes the evidence observatory, integration lab and diligence register
   ]);
   assert.match(observatoryHtml, /Evidence Observatory/);
   assert.match(observatoryHtml, /Challenge a project claim/);
+  assert.match(observatoryHtml, /Route, depth and valuation JSON/);
+  assert.match(observatoryHtml, /Aggregate programme JSON/);
+  assert.match(observatoryHtml, /api\/v1\/programme-status/);
   assert.match(observatoryHtml, /WebApplication/);
   assert.match(labHtml, /Run the receipt API before reading the pitch/);
   assert.match(labHtml, /Run live test/);
