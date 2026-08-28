@@ -67,20 +67,21 @@ async function fetchFinalizedBalances() {
   let lastError = "No Solana RPC endpoint returned the finalized supply state.";
   for (const endpoint of RPC_URLS) {
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { accept: "application/json", "content-type": "application/json" },
-        body: JSON.stringify(requests),
-      });
-      if (!response.ok) {
-        lastError = `Solana RPC transport returned HTTP ${response.status}.`;
+      const responses = await Promise.all(
+        requests.map((request) =>
+          fetch(endpoint, {
+            method: "POST",
+            headers: { accept: "application/json", "content-type": "application/json" },
+            body: JSON.stringify(request),
+          }),
+        ),
+      );
+      const failed = responses.find((response) => !response.ok);
+      if (failed) {
+        lastError = `Solana RPC transport returned HTTP ${failed.status}.`;
         continue;
       }
-      const body = (await response.json()) as RpcEnvelope[];
-      if (!Array.isArray(body) || body.length !== requests.length) {
-        lastError = "Solana RPC returned an incomplete supply response.";
-        continue;
-      }
+      const body = (await Promise.all(responses.map((response) => response.json()))) as RpcEnvelope[];
       const ordered = new Map(body.map((entry) => [entry.id, entry]));
       const values = requests.map((request) => ordered.get(request.id)?.result?.value);
       if (values.some((value) => !value?.amount || value.decimals !== allocation.decimals)) {
@@ -124,4 +125,3 @@ export async function getPvtySupplySnapshot() {
     allocation_manifest_url: "https://pactverity.com/token/pvty-allocation-v1.json",
   };
 }
-
