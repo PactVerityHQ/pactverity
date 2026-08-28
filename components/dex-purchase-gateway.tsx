@@ -11,8 +11,30 @@ type MarketStatus = {
   checkedAt: string;
   source: string;
   testQuote: null | { inputSol: string; outputPvty: string; priceImpactPct: string | null };
+  quoteLadder?: Array<{
+    inputSol: string;
+    outputPvty: string;
+    effectiveRateDeteriorationPct: string | null;
+    sourcePriceImpactPct: string | null;
+  }>;
+  pool?: null | {
+    address: string;
+    dex: string;
+    url: string;
+    priceUsd: string | null;
+    liquidityUsd: number | null;
+    marketCapUsd: number | null;
+    volume24hUsd: number | null;
+    transactions24h: { buys: number | null; sells: number | null };
+    pairCreatedAt: string | null;
+  };
   note: string;
 };
+
+function formatUsd(value: number | null | undefined) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "Unavailable";
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+}
 
 export function DexPurchaseGateway() {
   const [market, setMarket] = useState<MarketStatus | null>(null);
@@ -71,6 +93,8 @@ export function DexPurchaseGateway() {
             <>
               <div className="gateway-market-status"><span>Jupiter status</span><strong>{market.routeAvailable ? "ROUTE AVAILABLE" : "ROUTE NOT DETECTED"}</strong></div>
               {market.testQuote ? <dl><div><dt>Test input</dt><dd>{market.testQuote.inputSol} SOL</dd></div><div><dt>Indicative output</dt><dd>{market.testQuote.outputPvty} PVTY</dd></div><div><dt>Price impact</dt><dd>{market.testQuote.priceImpactPct ?? "Not supplied"}%</dd></div></dl> : null}
+              {market.pool ? <dl><div><dt>Pool liquidity</dt><dd>{formatUsd(market.pool.liquidityUsd)}</dd></div><div><dt>24h volume</dt><dd>{formatUsd(market.pool.volume24hUsd)}</dd></div><div><dt>24h buys / sells</dt><dd>{market.pool.transactions24h.buys ?? "—"} / {market.pool.transactions24h.sells ?? "—"}</dd></div><div><dt>Market cap</dt><dd>{formatUsd(market.pool.marketCapUsd)}</dd></div></dl> : null}
+              {market.quoteLadder?.find((quote) => quote.inputSol === "1") ? <p><strong>1 SOL effective rate deterioration:</strong> {market.quoteLadder.find((quote) => quote.inputSol === "1")?.effectiveRateDeteriorationPct}% compared with the 0.01 SOL test quote.</p> : null}
               <p>{market.note}</p>
               <small>Checked {new Date(market.checkedAt).toLocaleString()} via {market.source}. This is an availability check, not a guaranteed executable price.</small>
             </>
@@ -81,6 +105,7 @@ export function DexPurchaseGateway() {
         {market?.routeAvailable
           ? <a className="button button-primary" href={JUPITER_SWAP} target="_blank" rel="noopener noreferrer">Open detected Jupiter route <span aria-hidden="true">↗</span></a>
           : <button className="button purchase-disabled" disabled type="button">No verified public route</button>}
+        {market?.pool ? <a className="button button-secondary" href={market.pool.url} target="_blank" rel="noopener noreferrer">Open live pool data <span aria-hidden="true">↗</span></a> : null}
       </div>
       <p className="gateway-instruction">A detected route is not an endorsement or guaranteed quote. If you choose to use an independent DEX, paste the complete mint, review minimum received and price impact, and approve only if the wallet simulation matches.</p>
     </div>

@@ -17,7 +17,7 @@ export default function SecurityPage() {
         intro="Proof Engine v1, a public Receipt API beta and a deterministic scenario simulator are operational. An internal security review and external-audit package are published; independent assurance remains pending and will never be implied before an external report exists."
         aside={<div className="page-hero-aside"><span>Internal review</span><strong>Published</strong><i aria-hidden="true" /><span>Independent audit</span><strong>Pending</strong><i aria-hidden="true" /><span>Mainnet protocol</span><strong>Not deployed</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Current status:</strong><span>The public project includes the fixed 50 million PVTY supply, read-only market-status tool, browser engine, API beta and simulator. Public liquidity is not assumed. Unaudited settlement candidates are not deployed to devnet or mainnet.</span></StatusBanner>
+      <StatusBanner tone="dark"><strong>Current status:</strong><span>The public project includes the fixed 50 million PVTY supply, public PVTY/SOL Raydium CPMM pool, read-only market-status tool, browser engine, API beta and simulator. The pool is separate from the unaudited settlement candidates, which are not deployed to devnet or mainnet.</span></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="00 / Review evidence" title="Review what was tested—and who tested it." text="The internal review documents the current controls and known limitations. The audit request defines the exact work an independent firm must complete." />

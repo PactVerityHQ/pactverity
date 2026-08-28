@@ -15,8 +15,8 @@ const toc = [
 export default function WhitepaperPage() {
   return (
     <PageFrame>
-      <PageHero index="05" label="Whitepaper v0.8" title="Assurance for autonomous commerce." intro="A technical record of the PactVerity public MVP, operational evidence stack, finalized PVTY token, read-only market-status tooling and developing stablecoin settlement protocol. Updated 27 August 2026." aside={<div className="page-hero-aside"><span>Version</span><strong>0.8 / Public</strong><i aria-hidden="true" /><span>Publication</span><strong>27 August 2026</strong><i aria-hidden="true" /><span>Status</span><strong>Project + PVTY live</strong></div>} />
-      <StatusBanner><strong>Product and fixed supply live:</strong><span>Proof Engine v1, the Receipt API beta, simulator, fixed 50 million PVTY mint and read-only route checker are operational. Public liquidity, automated service custody and settlement are not represented as live.</span></StatusBanner>
+      <PageHero index="05" label="Whitepaper v0.9" title="Assurance for autonomous commerce." intro="A technical record of the PactVerity public MVP, operational evidence stack, finalized PVTY token, read-only market-status tooling and developing stablecoin settlement protocol. Updated 28 August 2026." aside={<div className="page-hero-aside"><span>Version</span><strong>0.9 / Public</strong><i aria-hidden="true" /><span>Publication</span><strong>28 August 2026</strong><i aria-hidden="true" /><span>Status</span><strong>Project + PVTY live</strong></div>} />
+      <StatusBanner><strong>Product, fixed supply and public pool live:</strong><span>Proof Engine v1, the Receipt API beta, simulator, fixed 50 million PVTY mint, public PVTY/SOL Raydium CPMM pool and read-only route checker are operational. Automated service custody and settlement are not represented as live.</span></StatusBanner>
       <div className="shell whitepaper-layout">
         <aside className="whitepaper-toc">
           <p className="section-index">Contents</p>

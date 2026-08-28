@@ -16,7 +16,7 @@ export const TOKEN_CONFIG = {
   mainnetMintBlocker:
     "PVTY is already finalized at its canonical mint. No further minting is permitted; market swaps use independent DEX liquidity.",
   metadataUri:
-    "https://pactverity.com/token/metadata.json",
+    "https://pactverity.com/token/metadata.json?v=20260828",
   mint: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
   purchase: {
     state: "independent_dex_gateway_live",

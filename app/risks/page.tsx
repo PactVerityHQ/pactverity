@@ -14,7 +14,7 @@ export default function RisksPage() {
         index="09"
         label="Risk disclosure"
         title="Participation can result in total loss."
-        intro="The PactVerity public MVP, Proof Engine v1, Receipt API beta, simulator, fixed-supply PVTY mint and read-only market-status tool are live. Public liquidity, automated service custody and settlement are not represented as live."
+        intro="The PactVerity public MVP, Proof Engine v1, Receipt API beta, simulator, fixed-supply PVTY mint, public PVTY/SOL Raydium CPMM pool and read-only market-status tool are live. Automated service custody and settlement are not represented as live."
       />
       <article className="content-section shell legal-copy">
         <h2>Proof Engine and API limitation</h2>

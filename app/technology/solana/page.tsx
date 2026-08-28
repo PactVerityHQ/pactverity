@@ -33,10 +33,10 @@ export default function SolanaTechnologyPage() {
         index="01.4"
         label="Solana development"
         title="Public source with exact boundaries."
-        intro="PactVerity has published selected Rust source for a historical fixed-inventory direct-sale candidate and a developing stablecoin service escrow. The direct-sale candidate is not deployed or used for purchases, and public PVTY liquidity is not assumed."
+        intro="PactVerity has published selected Rust source for a historical fixed-inventory direct-sale candidate and a developing stablecoin service escrow. The direct-sale candidate is not deployed or used for purchases; independent PVTY exchange takes place through the public Raydium pool when a route is available."
         aside={<div className="page-hero-aside"><span>Branded rebuild</span><strong>Pending</strong><i aria-hidden="true" /><span>Prior local runtime</span><strong>Passed</strong><i aria-hidden="true" /><span>Independent audit</span><strong>Pending</strong></div>}
       />
-      <StatusBanner tone="dark"><strong>Exact boundary:</strong><span>The fixed PVTY mint and read-only route checker are live. Public liquidity is not assumed. The historical sale candidate and planned escrow program remain local-validator release candidates—not devnet or mainnet deployments. Service and escrow volume remains $0.</span><a href="/solana-source/v0.1/manifest.json">Open machine-readable manifest</a></StatusBanner>
+      <StatusBanner tone="dark"><strong>Exact boundary:</strong><span>The fixed PVTY mint, public PVTY/SOL Raydium CPMM pool and read-only route checker are live. The historical sale candidate and planned escrow program remain local-validator release candidates—not devnet or mainnet deployments. Service and escrow volume remains $0.</span><a href="/solana-source/v0.1/manifest.json">Open machine-readable manifest</a></StatusBanner>
 
       <section className="content-section shell">
         <SectionTitle index="01 / Historical direct-sale candidate" title="Retained as technical evidence—not a buying route." text="This local candidate never minted PVTY and is not deployed. PactVerity does not operate a public sale; any future market access would depend on independently verifiable third-party liquidity." />

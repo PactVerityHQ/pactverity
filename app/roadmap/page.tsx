@@ -26,7 +26,7 @@ export default function RoadmapPage() {
   return (
     <PageFrame>
       <PageHero index="04" label="Roadmap" title="Live foundations. Measured expansion." intro="PactVerity&apos;s roadmap grows a live public MVP around technical evidence, security and product use—not token-price targets, countdowns or promised exchange listings." />
-      <StatusBanner><strong>Current phase:</strong><span>The public project, evidence stack, fixed 50 million PVTY supply and read-only route checker are operational. Public liquidity is not assumed; legal readiness, settlement custody and independent audit remain separate milestones.</span></StatusBanner>
+      <StatusBanner><strong>Current phase:</strong><span>The public project, evidence stack, fixed 50 million PVTY supply, public PVTY/SOL Raydium CPMM pool and read-only route checker are operational. Legal readiness, settlement custody and independent audit remain separate milestones.</span></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Sequence" title="Build. Test. Prove. Then expand." text="Dates are targets, not guarantees. A later phase cannot begin simply because a calendar date arrives; its launch gates must be satisfied." />
         <div className="roadmap-list">

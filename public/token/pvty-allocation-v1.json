@@ -8,6 +8,9 @@
   "mint": "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
   "decimals": 9,
   "totalSupplyPvty": "50000000",
+  "circulatingSupplyPvty": "5000000",
+  "nonCirculatingSupplyPvty": "45000000",
+  "circulatingSupplyMethod": "Total supply less the five treasury and founder-vesting token-account balances. The Streamflow token fee remains in the founder escrow token account and is not counted as circulating.",
   "implementationStatus": "implemented",
   "originalOwnerTokenAccount": {
     "address": "B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD",

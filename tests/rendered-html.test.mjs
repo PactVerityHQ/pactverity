@@ -141,7 +141,7 @@ async function makeSignedCeremony(options = {}) {
       data: {
         name: "PactVerity",
         symbol: "PVTY",
-        uri: options.metadataUri ?? "https://pactverity.com/token/metadata.json",
+        uri: options.metadataUri ?? "https://pactverity.com/token/metadata.json?v=20260828",
         sellerFeeBasisPoints: 0,
         creators: null,
         collection: null,
@@ -162,7 +162,7 @@ async function makeSignedCeremony(options = {}) {
       data: {
         name: options.updatedName ?? "PactVerity",
         symbol: "PVTY",
-        uri: "https://pactverity.com/token/metadata.json",
+        uri: "https://pactverity.com/token/metadata.json?v=20260828",
         sellerFeeBasisPoints: 0,
         creators: null,
         collection: null,
@@ -596,7 +596,7 @@ test("derives one canonical PVTY mint address from the owner, seed and token pro
     data: {
       name: "PactVerity",
       symbol: "PVTY",
-      uri: "https://pactverity.com/token/metadata.json",
+      uri: "https://pactverity.com/token/metadata.json?v=20260828",
       sellerFeeBasisPoints: 0,
       creators: null,
       collection: null,

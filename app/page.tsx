@@ -54,7 +54,7 @@ export default function Home() {
       <main id="main-content">
         <div className="home-status" role="note">
           <span>Verification MVP live</span>
-          <p>PactVerity&apos;s public MVP, Proof Engine v1, receipt API beta and simulator are operational. The 50,000,000 fixed PVTY supply is finalized on Solana. Public liquidity is not assumed; the market-status tool reports whether an independent route is currently detected.</p>
+          <p>PactVerity&apos;s public MVP, Proof Engine v1, receipt API beta and simulator are operational. The 50,000,000 fixed PVTY supply is finalized on Solana. A public PVTY/SOL Raydium CPMM pool exists; the market-status tool reports whether an independent route is currently detected.</p>
           <Link href="/technology">View system status <span aria-hidden="true">→</span></Link>
         </div>
         <section className="hero shell" aria-labelledby="hero-title">
@@ -164,7 +164,7 @@ export default function Home() {
               forced to use. PVTY now has a verified 50 million fixed supply on Solana;
               the public market-status tool can report whether an independent DEX route is currently detectable.
             </p>
-            <p>No public sale is operated by PactVerity. If independent liquidity becomes available, any exchange would take place through a third-party DEX. Supported stablecoins remain planned for paying for PactVerity-protected services. These are separate flows.</p>
+            <p>No public sale is operated by PactVerity. Any exchange takes place through an independent third-party DEX route when available. Supported stablecoins remain planned for paying for PactVerity-protected services. These are separate flows.</p>
             <Link className="text-link" href="/token">
               View token utility and launch status <span aria-hidden="true">→</span>
             </Link>
@@ -172,7 +172,7 @@ export default function Home() {
           <div className="token-status-card">
             <div className="status-line">
               <span className="status-dot" aria-hidden="true" />
-              <span>Mint live · market route not assumed</span>
+              <span>Mint and public pool live · verify the current route</span>
             </div>
             <dl>
               <div><dt>Network</dt><dd>Solana mainnet</dd></div>
