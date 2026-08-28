@@ -39,6 +39,20 @@ type GeckoTerminalPool = {
   };
 };
 
+type RaydiumPool = {
+  success?: boolean;
+  data?: Array<{
+    id?: string;
+    mintA?: { address?: string };
+    mintB?: { address?: string };
+    mintAmountA?: number;
+    mintAmountB?: number;
+    tvl?: number;
+    openTime?: string;
+    day?: { volume?: number };
+  }>;
+};
+
 function finiteNumber(value: string | number | undefined) {
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
@@ -115,25 +129,57 @@ async function getPool() {
     });
     const body = await response.json() as GeckoTerminalPool;
     const attributes = body.data?.attributes;
-    if (!response.ok || !attributes) return null;
-    const priceUsd = finiteNumber(attributes.base_token_price_usd);
+    if (response.ok && attributes) {
+      const priceUsd = finiteNumber(attributes.base_token_price_usd);
+      return {
+        source: "GeckoTerminal pool API fallback",
+        address: POOL_ADDRESS,
+        dex: "Raydium CPMM",
+        url: `https://www.geckoterminal.com/solana/pools/${POOL_ADDRESS}`,
+        priceUsd: attributes.base_token_price_usd ?? null,
+        liquidityUsd: finiteNumber(attributes.reserve_in_usd),
+        circulatingMarketCapUsd: priceUsd === null ? null : priceUsd * CIRCULATING_SUPPLY_PVTY,
+        fullyDilutedValuationUsd: priceUsd === null ? null : priceUsd * TOTAL_SUPPLY_PVTY,
+        externalValuationUsd: finiteNumber(attributes.fdv_usd),
+        valuationMethod: "live USD price multiplied by the disclosed circulating or fixed total supply",
+        volume24hUsd: finiteNumber(attributes.volume_usd?.h24),
+        transactions24h: {
+          buys: attributes.transactions?.h24?.buys ?? null,
+          sells: attributes.transactions?.h24?.sells ?? null,
+        },
+        pairCreatedAt: attributes.pool_created_at ?? null,
+      };
+    }
+  } catch {
+    // Fall through to Raydium's canonical pool endpoint.
+  }
+
+  try {
+    const response = await fetch(`https://api-v3.raydium.io/pools/info/ids?ids=${POOL_ADDRESS}`, {
+      headers: { Accept: "application/json", "User-Agent": "PactVerity/1.0" },
+      signal: AbortSignal.timeout(8_000),
+    });
+    const body = await response.json() as RaydiumPool;
+    const pool = body.data?.find((entry) => entry.id === POOL_ADDRESS);
+    const validIdentity = pool?.mintA?.address === SOL_MINT && pool.mintB?.address === PVTY_MINT;
+    const liquidityUsd = finiteNumber(pool?.tvl);
+    const pvtyReserve = finiteNumber(pool?.mintAmountB);
+    if (!response.ok || !body.success || !pool || !validIdentity || liquidityUsd === null || pvtyReserve === null || pvtyReserve === 0) return null;
+    const priceUsd = liquidityUsd / 2 / pvtyReserve;
     return {
-      source: "GeckoTerminal pool API fallback",
+      source: "Raydium canonical pool API fallback",
       address: POOL_ADDRESS,
       dex: "Raydium CPMM",
-      url: `https://www.geckoterminal.com/solana/pools/${POOL_ADDRESS}`,
-      priceUsd: attributes.base_token_price_usd ?? null,
-      liquidityUsd: finiteNumber(attributes.reserve_in_usd),
-      circulatingMarketCapUsd: priceUsd === null ? null : priceUsd * CIRCULATING_SUPPLY_PVTY,
-      fullyDilutedValuationUsd: priceUsd === null ? null : priceUsd * TOTAL_SUPPLY_PVTY,
-      externalValuationUsd: finiteNumber(attributes.fdv_usd),
-      valuationMethod: "live USD price multiplied by the disclosed circulating or fixed total supply",
-      volume24hUsd: finiteNumber(attributes.volume_usd?.h24),
-      transactions24h: {
-        buys: attributes.transactions?.h24?.buys ?? null,
-        sells: attributes.transactions?.h24?.sells ?? null,
-      },
-      pairCreatedAt: attributes.pool_created_at ?? null,
+      url: `https://raydium.io/liquidity-pools/?pool=${POOL_ADDRESS}`,
+      priceUsd: priceUsd.toString(),
+      liquidityUsd,
+      circulatingMarketCapUsd: priceUsd * CIRCULATING_SUPPLY_PVTY,
+      fullyDilutedValuationUsd: priceUsd * TOTAL_SUPPLY_PVTY,
+      externalValuationUsd: null,
+      valuationMethod: "Raydium pool TVL divided equally across CPMM sides, then multiplied by disclosed supply",
+      volume24hUsd: finiteNumber(pool.day?.volume),
+      transactions24h: { buys: null, sells: null },
+      pairCreatedAt: pool.openTime ? new Date(Number(pool.openTime) * 1_000).toISOString() : null,
     };
   } catch {
     return null;
