@@ -43,7 +43,7 @@ export default function SolanaTechnologyPage() {
         <div className="content-grid-3">
           <article className="content-card highlight"><div className="card-kicker"><span>Atomic path</span><span>✓</span></div><h3>One transaction</h3><p>A successful instruction transfers buyer SOL directly to the immutable treasury and PVTY from the program vault to the buyer. Any later failure reverses the complete transaction.</p></article>
           <article className="content-card blue"><div className="card-kicker"><span>Buyer limits</span><span>✓</span></div><h3>Minimum output and caps</h3><p>Checked integer arithmetic, buyer-selected minimum output, per-wallet limits, a total inventory ceiling and explicit start/end times constrain the release.</p></article>
-          <article className="content-card"><div className="card-kicker"><span>Canary</span><span>1M</span></div><h3>Small first allocation</h3><p>The recommended first inventory is 1,000,000 PVTY, or 2% of supply. The code hard-caps any configured sale at 2,500,000 PVTY. Neither allocation is active today.</p></article>
+          <article className="content-card"><div className="card-kicker"><span>Historical cap</span><span>5%</span></div><h3>Bounded test candidate</h3><p>The historical candidate recommended 1,000,000 PVTY as a canary inventory and hard-capped any configuration at 2,500,000 PVTY. These are source-level safety limits—not the adopted distribution, an active sale or a liquidity commitment.</p></article>
         </div>
       </section>
 

@@ -23,6 +23,7 @@ export default function TokenAllocationPage() {
 
     <section className="content-section shell">
       <SectionTitle index="01 / Allocation" title="Every token has a declared purpose." text="Percentages total 100%. No category represents equity, guaranteed returns, redemption rights or a promise of future value." />
+      <p style={{ marginBottom: 24 }}><a className="text-link" href="/token/pvty-allocation-v1.json">Inspect the machine-readable allocation manifest <span aria-hidden="true">→</span></a></p>
       <table className="data-table responsive-data-table">
         <caption className="sr-only">PVTY pre-liquidity token allocation schedule</caption>
         <thead><tr><th scope="col">Category</th><th scope="col">Share</th><th scope="col">Tokens</th><th scope="col">Control and release</th></tr></thead>

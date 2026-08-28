@@ -45,11 +45,11 @@
       "currentBrandBuildStatus": "rebuild_and_reaudit_required_before_public_deployment",
       "binaryBytes": 378976,
       "source": {
-        "Cargo.toml": "e6db1cc75ec1b124b04bc0386998f50b08d04189fafe811bcd765c63876ea207",
-        "SECURITY.md": "f246cc4b34a0c87b5f9645968bdef80d0e52bc8227c3c4c78871385642ee6c04",
-        "lib.rs": "1917a1978126f3397062bab032540489e9c4cb36ad0f3c6dbe4ef02721e59c73",
-        "math.rs": "ede970713fb2e567b70924c594c2f47bcb336144d2c406c3933693c67dd27804",
-        "model.test.mjs": "abc8673c92c08f4b9c386d5c6cfd33d9e4c204ed9c70992bacdb16d2998920fa"
+        "Cargo.toml": "0d6bcfa0b31ef7843e6b30d19668426fc5307d830edc58da057b88a63e481b4b",
+        "SECURITY.md": "13960abbaecc0d62a1233a12724ab714b72308d0dacbf51eb117b04a71e8a29f",
+        "lib.rs": "96f6b7be5b9c0675eb0580cded6e7e8895ad4d0b213ca4cdcb730efe351354d5",
+        "math.rs": "8175bb6295eb5109e9ba3a0a309e43192ebc3143375675e61abac873dbff13b6",
+        "model.test.mjs": "487b5c5b84447c669ef69c0e54a34e427c3c5bfd70d6473800061f1e581ce95d"
       },
       "limits": {
         "recommendedCanaryPvty": 1000000,
@@ -71,14 +71,14 @@
       "currentBrandBuildStatus": "rebuild_and_reaudit_required_before_public_deployment",
       "binaryBytes": 559248,
       "source": {
-        "Cargo.toml": "126bfa513e2999dc9ec842a14aae0ccee7cfafbe41d82c144ff351cff6521f1b",
-        "THREAT_MODEL.md": "2b72c6650239a2abd176f8edda9ceaa11d85a07f09a07264796bb0d11bcdabc9",
-        "constants.rs": "eeeef40413d2685c4b8a22dbfa2709433f069051e340022a04671206f509691a",
-        "errors.rs": "77b8797a14993f3c55b47c2936243465deceb6763271b81fa07284b57eeb810b",
-        "events.rs": "701ed959ea670da39a865d2613d8fa1986f97380d38c60cf832ddb99940955a8",
-        "lib.rs": "bcd3cb7fdad05f514356c139405274c4db9c6e7e9bd31ca9085c0ac83098fbfe",
-        "state-machine.spec.mjs": "852e4824d26314ebc71d593ee6860ebe8656cafea557fbb06234f986c0d8081a",
-        "state.rs": "a6b7624f17f9fdb20ca766aaa9efa6cefd04dfb40343b23d3ea0a1c9485ac4c6"
+        "Cargo.toml": "67f21186100de8b02f5d360449eca3f8b205c343b91d3d07fecfc1082bbcf8a5",
+        "THREAT_MODEL.md": "50343937bfca40a1566b3a45ff28347e0ae95f167b4e0bc5d1ec6ac52587a60a",
+        "constants.rs": "10009ce19331849ae9328d5af2b68a96dbbca43438063e0130dab7acf1864c90",
+        "errors.rs": "7f7e89af96c2317f88627035d6b875af0ef7ea5b89d87a1aa34ff159c256fa7d",
+        "events.rs": "22fb7c11f4e83d8998b289b76ae029581fb98dd6db32e8beab4e98b93a06526a",
+        "lib.rs": "796720523e8e46a510be53814eb9a73379b85cbc8c501aec946a66706e281eb8",
+        "state-machine.spec.mjs": "6bffd52c674161521262318e8f1e8b98665d8ad5471d27bd4855e9c80c15f577",
+        "state.rs": "17d45e2bef549296b043d18e049e7b5a2e019e336ce874d738e0631f737d09fd"
       },
       "localChecks": {
         "stateModelTests": "9/9 passed",

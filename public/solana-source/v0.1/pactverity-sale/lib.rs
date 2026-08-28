@@ -22,7 +22,8 @@ pub const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
 pub const TOTAL_PVTY_SUPPLY: u64 = 50_000_000 * PVTY_BASE_UNITS;
 /// Recommended first launch: 2% of the fixed PVTY supply.
 pub const DEFAULT_CANARY_INVENTORY: u64 = 1_000_000 * PVTY_BASE_UNITS;
-/// Hard program ceiling: the full 5% community/liquidity allocation.
+/// Historical safety ceiling: 5% of fixed supply. This is not an adopted
+/// allocation, active sale or liquidity commitment.
 pub const MAX_SALE_INVENTORY: u64 = 2_500_000 * PVTY_BASE_UNITS;
 pub const MIN_SALE_DURATION_SECONDS: i64 = 3_600;
 pub const MAX_SALE_DURATION_SECONDS: i64 = 90 * 24 * 3_600;

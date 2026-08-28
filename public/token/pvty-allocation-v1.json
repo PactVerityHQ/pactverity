@@ -1,0 +1,80 @@
+{
+  "schema": "pactverity.token-allocation.v1",
+  "policyVersion": "1.0",
+  "adoptedAt": "2026-08-21",
+  "lastVerifiedAt": "2026-08-28",
+  "network": "solana-mainnet",
+  "mint": "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+  "decimals": 9,
+  "totalSupplyPvty": "50000000",
+  "implementationStatus": "pending",
+  "categories": [
+    {
+      "id": "founder",
+      "label": "Founder",
+      "sharePercent": "12.5",
+      "tokensPvty": "6250000",
+      "walletAddress": null,
+      "transferSignature": null,
+      "status": "pending",
+      "release": {
+        "type": "cliff_then_linear_monthly",
+        "cliffMonths": 12,
+        "vestingMonths": 36,
+        "launchUnlockPvty": "0",
+        "beneficiaryAddress": null,
+        "vestingContractAddress": null,
+        "fundingSignature": null
+      }
+    },
+    {
+      "id": "development-security",
+      "label": "Development and security",
+      "sharePercent": "22.5",
+      "tokensPvty": "11250000",
+      "walletAddress": null,
+      "transferSignature": null,
+      "status": "pending"
+    },
+    {
+      "id": "ecosystem-builders",
+      "label": "Ecosystem and builders",
+      "sharePercent": "25",
+      "tokensPvty": "12500000",
+      "walletAddress": null,
+      "transferSignature": null,
+      "status": "pending"
+    },
+    {
+      "id": "community-incentives",
+      "label": "Community incentives",
+      "sharePercent": "15",
+      "tokensPvty": "7500000",
+      "walletAddress": null,
+      "transferSignature": null,
+      "status": "pending"
+    },
+    {
+      "id": "liquidity",
+      "label": "Liquidity",
+      "sharePercent": "10",
+      "tokensPvty": "5000000",
+      "walletAddress": null,
+      "transferSignature": null,
+      "status": "pending",
+      "poolAddress": null,
+      "lpOwnerAddress": null,
+      "lpLockEvidence": null
+    },
+    {
+      "id": "operations-reserve",
+      "label": "Operations and reserve",
+      "sharePercent": "15",
+      "tokensPvty": "7500000",
+      "walletAddress": null,
+      "transferSignature": null,
+      "status": "pending"
+    }
+  ],
+  "evidenceBoundary": "Addresses, transfers, vesting and liquidity controls remain pending until their independently verifiable on-chain records are published."
+}
