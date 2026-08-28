@@ -5,9 +5,19 @@ Three transparent known-answer scenarios for the operational Receipt API beta. T
 ```bash
 node benchmark/run.mjs
 node benchmark/run.mjs --execute
+node benchmark/run.mjs --execute --json
 ```
 
-The first command is a dry run. `--execute` submits three clearly labelled test receipts to `https://pactverity.com`; set `PACTVERITY_BASE_URL` to use another deployment.
+The first command is a dry run. `--execute` submits three clearly labelled test receipts to `https://pactverity.com`; set `PACTVERITY_BASE_URL` to use another deployment. Add `--json` for a machine-readable record containing the environment, source hashes, check states and receipt digests.
+
+Reviewers should disclose the operator, relationship and exact source revision:
+
+```bash
+PACTVERITY_OPERATOR="Reviewer name" \
+PACTVERITY_RELATIONSHIP="Independent; no material relationship" \
+PACTVERITY_SOURCE_COMMIT="<commit>" \
+node benchmark/run.mjs --execute --json
+```
 
 ## Public submission requirements
 

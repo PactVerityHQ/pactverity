@@ -1,0 +1,41 @@
+name: Reproducible integration proposal
+description: Propose a public PactVerity Receipt API integration for technical review.
+title: "[Integration proposal] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "A proposal is not acceptance, endorsement, employment or a payment promise."
+  - type: input
+    id: repository
+    attributes:
+      label: Public repository
+      description: Source code and open-source licence.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow and measurable claim
+      description: Describe the real public or test workflow and the exact claim being checked.
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Evidence provenance
+      description: State where each observation originates and whether it is independently collected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and sample receipt
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Known limitations and relationship disclosure
+    validations:
+      required: true
