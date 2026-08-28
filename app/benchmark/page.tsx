@@ -42,7 +42,8 @@ export default function BenchmarkPage() {
         <pre className="code-block" aria-label="Commands for the PactVerity public benchmark"><code>{`# After extracting pactverity-developer-kit-v0.1.zip\nnode benchmark/run.mjs\nnode benchmark/run.mjs --execute`}</code></pre>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
           <a className="text-link" href="/media/pactverity-developer-kit-v0.1.zip" download>Download the complete developer kit <span aria-hidden="true">&#8595;</span></a>
-          <a className="text-link" href="/research/benchmark-run-2026-08-22.json">Inspect the 22 August live-run record <span aria-hidden="true">&#8594;</span></a>
+          <a className="text-link" href="/research/benchmark-run-2026-08-28.json">Inspect the 28 August live-run record <span aria-hidden="true">&#8594;</span></a>
+          <a className="text-link" href="/research/benchmark-run-2026-08-22.json">Inspect the earlier reference run <span aria-hidden="true">&#8594;</span></a>
           <Link className="text-link" href="/research">Download the research dataset <span aria-hidden="true">&#8594;</span></Link>
           <Link className="text-link" href="/developers">Read developer guide <span aria-hidden="true">&#8594;</span></Link>
         </div>

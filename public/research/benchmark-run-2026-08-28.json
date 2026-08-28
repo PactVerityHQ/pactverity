@@ -1,0 +1,57 @@
+{
+  "schema": "pactverity.benchmark-run.v1",
+  "benchmarkVersion": "0.1",
+  "target": "https://pactverity.com",
+  "startedAt": "2026-08-28T07:49:31.139Z",
+  "completedAt": "2026-08-28T07:49:32.915Z",
+  "operator": "PactVerity first-party reference run",
+  "relationship": "PactVerity first-party",
+  "sourceCommit": "7e8af9b4cb1b529a5c7462aa4f69208a6d1d6b13",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "runnerSourceSha256": "0d17a8fc9e18bc5b4fd3c70a3d3c2091b76e50be9d301f841b7a2c8a8541ec27",
+  "scenarioSourceSha256": "00511eb9ac8283550489e120036a1ce24d23b2a049da183df06cc425d9d19e9d",
+  "result": "pass",
+  "passed": 3,
+  "total": 3,
+  "scenarios": [
+    {
+      "id": "healthy-agent-response",
+      "issuedAt": "2026-08-28T07:49:31.139Z",
+      "expectedOutcome": "pass",
+      "actualOutcome": "pass",
+      "expectedCheckStatuses": ["pass", "pass", "pass", "not_evaluated"],
+      "actualCheckStatuses": ["pass", "pass", "pass", "not_evaluated"],
+      "receiptVerification": "pass",
+      "payloadHash": "095b36d9eb5a7886984424946760ee794b7391a25d371d7d3ab5783c477037e2"
+    },
+    {
+      "id": "latency-threshold-breach",
+      "issuedAt": "2026-08-28T07:49:32.722Z",
+      "expectedOutcome": "fail",
+      "actualOutcome": "fail",
+      "expectedCheckStatuses": ["fail", "pass", "pass", "not_evaluated"],
+      "actualCheckStatuses": ["fail", "pass", "pass", "not_evaluated"],
+      "receiptVerification": "pass",
+      "payloadHash": "9f04e6d103f9b5dd13fbfa6cc065d9e26e5f4fccb205e6cd667d069d28981d3d"
+    },
+    {
+      "id": "output-integrity-mismatch",
+      "issuedAt": "2026-08-28T07:49:32.809Z",
+      "expectedOutcome": "fail",
+      "actualOutcome": "fail",
+      "expectedCheckStatuses": ["pass", "pass", "pass", "fail"],
+      "actualCheckStatuses": ["pass", "pass", "pass", "fail"],
+      "receiptVerification": "pass",
+      "payloadHash": "0f8ae6e24f920fd8797b71397ba00fd639698fe527f57708360b50c0a25b13c5"
+    }
+  ],
+  "limitations": [
+    "The benchmark tests deterministic handling of supplied observations, not whether those observations are true.",
+    "A first-party run is not an independent benchmark or security audit.",
+    "The result does not establish customers, production adoption, settlement, liquidity or token value."
+  ]
+}
