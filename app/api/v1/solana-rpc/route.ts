@@ -9,6 +9,7 @@ const WINDOW_MS = 60_000;
 const REQUEST_LIMIT = 240;
 const SEND_LIMIT = 4;
 const UPSTREAM_RPC_URLS = [
+  "https://mainnet-beta.solflare.network",
   "https://solana-rpc.publicnode.com",
   "https://api.mainnet-beta.solana.com",
 ] as const;
