@@ -3,16 +3,16 @@ import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
   title: "PVTY Token on Solana - Supply, Mint and Utility",
-  description: "Verify PVTY's fixed 50 million Solana supply, official mint address, removed authorities, treasury concentration and planned collateral utility.",
+  description: "Verify PVTY's fixed 50 million Solana supply, official mint, implemented treasury distribution, founder vesting and Raydium pool.",
   path: "/token",
 });
 
 const allocations = [
-  ["12.5% · 6.25M", "Founder", "Adopted 12-month cliff followed by 36 months of monthly linear vesting; implementation remains pending until the public contract is funded."],
+  ["12.5% · 6.25M", "Founder", "Funded in an immutable Streamflow vesting contract with a 12-month cliff followed by 36 months of monthly linear vesting."],
   ["22.5% · 11.25M", "Development and security", "Product engineering, infrastructure, independent review and remediation under disclosed treasury control."],
   ["25% · 12.5M", "Ecosystem and builders", "Milestone-based grants, integrations and reproducible developer work; unused awards remain in treasury."],
   ["15% · 7.5M", "Community incentives", "Documented participation programmes without paid holders, artificial activity or undisclosed promotion."],
-  ["10% · 5M", "Liquidity", "Pool seeding and future depth; pool transactions, LP ownership and any lock must be published."],
+  ["10% · 5M", "Liquidity", "Funded into the public PVTY/SOL Raydium pool. The LP position is held by the 2-of-3 Liquidity Squads vault and is not time-locked."],
   ["15% · 7.5M", "Operations and reserve", "Legal, administration, continuity and contingency costs under disclosed treasury control."],
 ];
 
@@ -23,7 +23,7 @@ export default function TokenPage() {
         index="02"
         label="Token"
         title="Fixed supply live. Collateral utility planned."
-        intro="Exactly 50,000,000 PVTY are finalized on Solana mainnet. Mint and freeze authorities are permanently removed, and the official mint address and treasury token account are published for independent verification."
+        intro="Exactly 50,000,000 PVTY are finalized on Solana mainnet. Mint and freeze authorities are permanently removed, and the implemented treasury, founder-vesting and liquidity records are published for independent verification."
         aside={<div className="page-hero-aside"><span>Status</span><strong>Mint finalized</strong><i aria-hidden="true" /><span>Symbol</span><strong>PVTY</strong><i aria-hidden="true" /><span>Network</span><strong>Solana mainnet</strong></div>}
       />
       <StatusBanner><strong>Official mint finalized:</strong><span>The fixed supply and removed authorities can be verified directly from Solana. Always match the complete mint address before interacting with PVTY.</span><a href="https://explorer.solana.com/address/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML" target="_blank" rel="noopener noreferrer">Verify on Solana Explorer</a></StatusBanner>
@@ -56,23 +56,23 @@ export default function TokenPage() {
         <div className="callout" style={{ marginTop: 28 }}><h3>Slashing destination is not final.</h3><p>The approved rules must state whether slashed stake is retired, rewards a successful challenger or supports network security. Token slashing is not customer insurance, and every decision needs a challenge window before finality.</p></div>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="03 / Supply and distribution" title="50 million fixed cap finalized." text="Exactly 50,000,000 PVTY with 9 decimals were minted to the associated token account controlled by the published owner wallet. Mint and freeze authorities are permanently removed. The pre-liquidity allocation policy is adopted, but transfers and vesting remain pending until their public transactions exist." />
-        <p className="token-scenario-note">Adopted pre-liquidity policy · not yet transferred or vested · allocations confer no equity, revenue entitlement, redemption or guaranteed value</p>
+        <SectionTitle index="03 / Supply and distribution" title="50 million fixed cap distributed under public controls." text="Exactly 50,000,000 PVTY with 9 decimals were minted. Mint and freeze authorities are permanently removed. The founder vesting contract, five treasury vaults, transfer signatures and liquidity-pool evidence are now published in the on-chain allocation register." />
+        <p className="token-scenario-note">Implemented on-chain · founder vesting funded · five 2-of-3 Squads treasuries · allocations confer no equity, revenue entitlement, redemption or guaranteed value</p>
         <div className="allocation-strip" aria-hidden="true">
           <span style={{ flex: 12.5 }}>12.5%</span><span style={{ flex: 22.5 }}>22.5%</span><span style={{ flex: 25 }}>25%</span><span style={{ flex: 15 }}>15%</span><span style={{ flex: 10 }}>10%</span><span style={{ flex: 15 }}>15%</span>
         </div>
         <div className="content-grid-3 allocation-cards">
           {allocations.map(([amount, title, text]) => <article className="allocation-card" key={title}><strong>{amount}</strong><div><h3>{title}</h3><p>{text}</p></div></article>)}
         </div>
-        <p style={{ marginTop: 24 }}><NextLink href="/token-allocation">Read the full allocation, vesting and liquidity policy</NextLink></p>
+        <p style={{ marginTop: 24 }}><NextLink href="/token-allocation">Open the on-chain allocation, vesting and liquidity register</NextLink></p>
       </section>
       <section className="content-section shell">
-        <SectionTitle index="04 / Availability" title="PVTY is live. A market route is not assumed." text="The official page performs a read-only Jupiter route check. PactVerity does not operate a public sale, and no Raydium pool or executable Jupiter route should be assumed unless independently visible at the time of a proposed transaction." />
+        <SectionTitle index="04 / Availability" title="PVTY is live with a public PVTY/SOL pool." text="A Raydium CPMM pool has been created and the official page performs a live, read-only Jupiter route check. PactVerity does not operate a public sale. Route availability, price, depth and exit capacity can change and must be checked at the time of any proposed transaction." />
         <div className="content-grid-2">
-          <div className="token-status-card"><div className="status-line"><span className="status-dot" aria-hidden="true" />Verified token facts</div><dl><div><dt>Network</dt><dd>Solana mainnet</dd></div><div><dt>Symbol / decimals</dt><dd>PVTY / 9</dd></div><div><dt>Finalized supply</dt><dd>50,000,000</dd></div><div><dt>Official mint</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div><div><dt>Mint authority</dt><dd>Permanently removed</dd></div><div><dt>Freeze authority</dt><dd>None</dd></div><div><dt>Owner wallet</dt><dd className="wallet-value">6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck</dd></div><div><dt>PVTY treasury token account</dt><dd className="wallet-value">B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD</dd></div><div><dt>Buying method</dt><dd>Independent DEX</dd></div><div><dt>Price</dt><dd>Live market quote</dd></div></dl><p className="status-note">Only the complete mint address identifies official PVTY. Route availability and price depend on current independent liquidity.</p></div>
-          <div><h3 className="large-card-title">Check PVTY market status</h3><p className="large-copy">The official page checks whether Jupiter currently detects a SOL-to-PVTY route. A negative result means there is no verified route through that check. If third-party liquidity later becomes available, always paste and compare the full canonical mint before considering a transaction.</p><NextLink href="/buy">Open market status</NextLink></div>
+          <div className="token-status-card"><div className="status-line"><span className="status-dot" aria-hidden="true" />Verified token facts</div><dl><div><dt>Network</dt><dd>Solana mainnet</dd></div><div><dt>Symbol / decimals</dt><dd>PVTY / 9</dd></div><div><dt>Finalized supply</dt><dd>50,000,000</dd></div><div><dt>Official mint</dt><dd className="wallet-value">8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML</dd></div><div><dt>Mint authority</dt><dd>Permanently removed</dd></div><div><dt>Freeze authority</dt><dd>None</dd></div><div><dt>Original owner token account</dt><dd>0 PVTY after allocation</dd></div><div><dt>Raydium pool</dt><dd className="wallet-value">LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt</dd></div><div><dt>LP control</dt><dd>2-of-3 Squads; not time-locked</dd></div><div><dt>Price</dt><dd>Live market quote</dd></div></dl><p className="status-note">Only the complete mint address identifies official PVTY. Liquidity is founder-funded and shallow; route availability, price and exit capacity depend on the current pool state.</p></div>
+          <div><h3 className="large-card-title">Check PVTY market status</h3><p className="large-copy">The official page checks whether Jupiter currently detects a SOL-to-PVTY route. A positive result is a point-in-time quote, not a guarantee of execution or exit capacity. Always compare the full canonical mint and independently inspect the pool.</p><NextLink href="/buy">Open market status</NextLink></div>
         </div>
-        <div className="callout" style={{ marginTop: 28 }}><h3>No public sale is active.</h3><p>PactVerity does not sell PVTY through this website. Any future independent market liquidity would be separate from the proposed stablecoin service-payment and settlement model. Token existence does not mean the service-settlement layer is live.</p></div>
+        <div className="callout" style={{ marginTop: 28 }}><h3>No issuer-operated public sale.</h3><p>PactVerity does not sell PVTY through this website. The independent Raydium market is separate from the proposed stablecoin service-payment and settlement model. Token tradability does not mean the service-settlement layer is live.</p></div>
       </section>
       <section className="page-end"><div className="shell page-end-inner"><div><p className="section-index">Market status</p><h2>Verify the mint. Check whether a route exists.</h2></div><NextLink href="/buy">Check route status</NextLink></div></section>
     </PageFrame>

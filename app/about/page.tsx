@@ -31,7 +31,7 @@ export default function AboutPage() {
         title="Make machine commerce answerable."
         intro="PactVerity is a live public project building open evidence and settlement infrastructure for measurable digital services. Proof Engine v1, a public Receipt API beta, an activity ledger and a deterministic simulator are operational today."
       />
-      <StatusBanner><strong>Live project status:</strong><span>The website, Proof Engine, Receipt API beta, activity ledger and scenario simulator are operational. The fixed 50,000,000 PVTY supply is finalized on Solana. No public liquidity route, settlement custody, customer deployment or independent security assurance is implied by the token.</span></StatusBanner>
+      <StatusBanner><strong>Live project status:</strong><span>The website, Proof Engine, Receipt API beta, activity ledger and scenario simulator are operational. The fixed 50,000,000 PVTY supply, treasury distribution, founder vesting and Raydium pool are public on Solana. Tradability does not imply sufficient liquidity, settlement custody, customer deployment or independent security assurance.</span></StatusBanner>
       <section className="content-section shell">
         <SectionTitle index="01 / Mission" title="Open rules for unfamiliar counterparties." text="The working engine, API and simulator make evidence rules, receipt calculations and synthetic scenario results inspectable today. On-chain enforcement remains a future layer requiring implementation, testing and independent review." />
         <div className="plain-language"><span>Working thesis</span><p>Autonomous payments need a neutral way to turn measurable promises into reproducible evidence before they can have enforceable consequences.</p></div>

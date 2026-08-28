@@ -11,8 +11,8 @@ const rows = [
   ["Independent security audit", "Pending", "Internal validation is not audit assurance", "/security"],
   ["Public receipt activity", "Live count", "Voluntary publications; not customers or revenue", "/activity"],
   ["Token supply", "50,000,000 fixed", "Mint and freeze authorities removed", "/token"],
-  ["Current holder distribution", "Verify on-chain", "Review the current token-account distribution directly on Solana", "https://explorer.solana.com/address/B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD"],
-  ["Allocation and vesting", "Published policy; not executed", "Separate wallets and enforceable vesting must be verified on-chain", "/token-allocation"],
+  ["Current holder distribution", "Published on-chain", "Review every treasury, vesting escrow, transfer and pool account", "/token-allocation"],
+  ["Allocation and vesting", "Implemented on-chain", "Five 2-of-3 Squads treasuries and the funded founder vesting contract are publicly verifiable", "/token-allocation"],
   ["Market route", "Live status", "Use the current machine-readable route check; liquidity and execution risk still require independent review", "/api/v1/market-status"],
 ] as const;
 export default function DiligencePage() { return <PageFrame>
