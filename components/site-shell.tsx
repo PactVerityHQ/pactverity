@@ -3,7 +3,6 @@ import { SocialIcon } from "./social-icon";
 import { MobileNavigation } from "./mobile-navigation";
 
 const CANONICAL_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
-const OFFICIAL_X_PROFILE = "https://x.com/PactVerityHQ";
 const OFFICIAL_INSTAGRAM_PROFILE = "https://www.instagram.com/pactverityhq/";
 const OFFICIAL_FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61593334054073";
 const OFFICIAL_YOUTUBE_CHANNEL = "https://www.youtube.com/@PactVerityHQ";
@@ -161,9 +160,6 @@ export function SiteFooter() {
           </div>
           <div>
             <p>Official channels</p>
-            <a className="social-link" href={OFFICIAL_X_PROFILE} target="_blank" rel="me noopener noreferrer">
-              <SocialIcon platform="x" /> X · @PactVerityHQ <span aria-hidden="true">↗</span>
-            </a>
             <a className="social-link" href={OFFICIAL_INSTAGRAM_PROFILE} target="_blank" rel="me noopener noreferrer">
               <SocialIcon platform="instagram" /> Instagram · @pactverityhq <span aria-hidden="true">↗</span>
             </a>

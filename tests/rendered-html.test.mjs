@@ -348,6 +348,8 @@ test("renders production SEO metadata and security headers", async () => {
   assert.match(html, /<link rel=["']canonical["'] href=["']https:\/\/pactverity\.com\/["']/i);
   assert.match(html, /property=["']og:image["'] content=["']https:\/\/pactverity\.com\/proof-not-promises\.png["']/i);
   assert.match(html, /"@type":"WebSite"/i);
+  assert.doesNotMatch(html, /https:\/\/x\.com\//i);
+  assert.doesNotMatch(html, /name=["']twitter:(?:site|creator)["']/i);
   assert.doesNotMatch(html, /\/workspace\/sites\/.*\.woff2/i);
 });
 

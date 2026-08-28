@@ -43,14 +43,6 @@ export function metadataFor({
       type: "website",
       images: [SOCIAL_IMAGE],
     },
-    twitter: {
-      card: "summary_large_image",
-      site: "@PactVerityHQ",
-      creator: "@PactVerityHQ",
-      title: socialTitle,
-      description,
-      images: [SOCIAL_IMAGE.url],
-    },
     robots: noIndex
       ? { index: false, follow: false, nocache: true }
       : {
