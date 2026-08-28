@@ -338,13 +338,15 @@ test("renders production SEO metadata and security headers", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.equal(response.headers.get("x-frame-options"), "DENY");
+  assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains");
   assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
+  assert.match(response.headers.get("content-security-policy") ?? "", /frame-src https:\/\/www\.youtube-nocookie\.com/);
   assert.match(response.headers.get("content-security-policy") ?? "", /connect-src 'self'/);
   assert.doesNotMatch(response.headers.get("content-security-policy") ?? "", /solana-rpc\.publicnode\.com/);
   assert.doesNotMatch(response.headers.get("content-security-policy") ?? "", /api\.mainnet-beta\.solana\.com/);
   const html = await response.text();
   assert.doesNotMatch(html, /name=["']codex-preview["']/i);
-  assert.match(html, /<title>PactVerity - AI Service Verification for Autonomous Commerce<\/title>/i);
+  assert.match(html, /<title>PactVerity - AI Service Verification<\/title>/i);
   assert.match(html, /<link rel=["']canonical["'] href=["']https:\/\/pactverity\.com\/["']/i);
   assert.match(html, /property=["']og:image["'] content=["']https:\/\/pactverity\.com\/proof-not-promises\.png["']/i);
   assert.match(html, /"@type":"WebSite"/i);

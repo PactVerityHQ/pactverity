@@ -2,7 +2,7 @@ import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../component
 import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "Contact PactVerity for Integrations, Media and Partnerships",
+  title: "Contact PactVerity",
   description: "Contact PactVerity about Receipt API testing, AI-service verification pilots, technical integrations, media enquiries and responsible security reports.",
   path: "/contact",
 });

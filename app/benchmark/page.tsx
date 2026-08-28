@@ -4,7 +4,7 @@ import { metadataFor } from "../../lib/seo";
 import { StructuredData, benchmarkDatasetStructuredData, breadcrumbStructuredData } from "../../components/structured-data";
 
 export const metadata = metadataFor({
-  title: "AI Agent Evidence Benchmark for Deterministic Receipts",
+  title: "AI Agent Evidence Benchmark",
   description: "Run three public known-answer PactVerity Receipt API scenarios, reproduce the results and submit evidence for independent review.",
   path: "/benchmark",
 });

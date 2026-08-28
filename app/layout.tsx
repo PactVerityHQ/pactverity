@@ -5,14 +5,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   ...metadataFor({
-    title: "PactVerity - AI Service Verification for Autonomous Commerce",
+    title: "PactVerity - AI Service Verification",
     description:
       "Verify measurable AI-agent, API and digital-service delivery with deterministic checks and portable cryptographic receipts from PactVerity's live Proof Engine.",
     path: "/",
     absoluteTitle: true,
   }),
   title: {
-    default: "PactVerity - AI Service Verification for Autonomous Commerce",
+    default: "PactVerity - AI Service Verification",
     template: "%s | PactVerity",
   },
   metadataBase: new URL("https://pactverity.com"),

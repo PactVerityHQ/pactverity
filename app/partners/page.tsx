@@ -3,7 +3,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "PactVerity Design Partners for Verifiable AI Services",
+  title: "PactVerity Design Partners",
   description: "Propose a bounded PactVerity pilot for an AI agent, API or measurable digital service using explicit evidence and reproducible acceptance criteria.",
   path: "/partners",
 });

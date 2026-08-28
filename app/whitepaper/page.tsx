@@ -3,7 +3,7 @@ import { PrintButton } from "../../components/print-button";
 import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "PactVerity Whitepaper - AI Service Assurance Protocol",
+  title: "PactVerity Whitepaper",
   description: "Read the PactVerity whitepaper covering the live evidence-verification MVP, Receipt API, PVTY token design and planned Solana settlement protocol.",
   path: "/whitepaper",
 });

@@ -3,7 +3,7 @@ import { breadcrumbStructuredData, StructuredData } from "../../components/struc
 import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "PactVerity Project Brief and Technical Diligence",
+  title: "PactVerity Project Brief",
   description: "Review PactVerity's working Proof Engine, Receipt API beta, verified PVTY facts, public evidence, delivery roadmap and current limitations.",
   path: "/project-brief",
 });

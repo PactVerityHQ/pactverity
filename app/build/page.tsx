@@ -3,7 +3,7 @@ import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../component
 import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "PactVerity Developer Challenge and Integration Applications",
+  title: "PactVerity Developer Challenge",
   description: "Apply to build a reproducible PactVerity Receipt API integration for an AI agent, API SLA or evidence adapter under public judging criteria.",
   path: "/build",
 });

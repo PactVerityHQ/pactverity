@@ -2,7 +2,7 @@ import { TechnicalInsight } from "../../../components/technical-insight";
 import { metadataFor } from "../../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "AI Agent Evidence Benchmark 2026: Baseline Methodology",
+  title: "AI Evidence Benchmark Methodology",
   description: "A transparent baseline for testing deterministic AI-agent service receipts with known-answer pass, latency-failure and output-integrity scenarios.",
   path: "/insights/ai-agent-evidence-benchmark-2026",
 });

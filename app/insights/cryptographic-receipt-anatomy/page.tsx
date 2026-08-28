@@ -2,9 +2,10 @@ import { TechnicalInsight } from "../../../components/technical-insight";
 import { metadataFor } from "../../../lib/seo";
 
 const title = "Anatomy of a Cryptographic Receipt for AI Services";
+const metadataTitle = "Cryptographic Receipt Anatomy";
 const description = "Understand the identifiers, evidence, rule results, canonical payload and cryptographic commitments inside a portable AI-service assurance receipt.";
 
-export const metadata = metadataFor({ title, description, path: "/insights/cryptographic-receipt-anatomy" });
+export const metadata = metadataFor({ title: metadataTitle, description, path: "/insights/cryptographic-receipt-anatomy" });
 
 export default function CryptographicReceiptAnatomyPage() {
   return (

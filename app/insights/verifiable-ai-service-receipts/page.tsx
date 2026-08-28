@@ -3,7 +3,7 @@ import { StructuredData, breadcrumbStructuredData } from "../../../components/st
 import { absoluteUrl, metadataFor } from "../../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "Why Autonomous AI Services Need Verifiable Receipts",
+  title: "Verifiable Receipts for AI Services",
   description: "A technical guide to measurable AI-service agreements, caller-supplied evidence, deterministic checks and portable assurance receipts.",
   path: "/insights/verifiable-ai-service-receipts",
 });

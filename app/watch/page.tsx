@@ -1,7 +1,7 @@
 import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { metadataFor } from "../../lib/seo";
 
-export const metadata = metadataFor({ title: "Watch PactVerity: AI Verification and PVTY Explained", description: "Watch PactVerity's ten-part narrated video series covering AI-agent evidence receipts, the Proof Engine, Receipt API beta and PVTY boundaries.", path: "/watch" });
+export const metadata = metadataFor({ title: "PactVerity Video Series", description: "Watch PactVerity's ten-part narrated video series covering AI-agent evidence receipts, the Proof Engine, Receipt API beta and PVTY boundaries.", path: "/watch" });
 
 const videos = [
   ["vY4mjRUiwP0", "What Is PactVerity?", "A clear introduction to the working evidence-verification tools and current boundaries."],

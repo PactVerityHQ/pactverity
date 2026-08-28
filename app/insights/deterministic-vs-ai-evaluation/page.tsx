@@ -2,9 +2,10 @@ import { TechnicalInsight } from "../../../components/technical-insight";
 import { metadataFor } from "../../../lib/seo";
 
 const title = "Deterministic Verification vs AI-Based Evaluation";
+const metadataTitle = "Deterministic vs AI Evaluation";
 const description = "Compare deterministic verification with AI-based evaluation for service evidence, including reproducibility, judgement, failure modes and hybrid designs.";
 
-export const metadata = metadataFor({ title, description, path: "/insights/deterministic-vs-ai-evaluation" });
+export const metadata = metadataFor({ title: metadataTitle, description, path: "/insights/deterministic-vs-ai-evaluation" });
 
 export default function DeterministicVsAiEvaluationPage() {
   return (

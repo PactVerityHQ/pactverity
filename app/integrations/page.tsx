@@ -2,7 +2,7 @@ import { NewsletterForm } from "../../components/growth-forms";
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { metadataFor } from "../../lib/seo";
 
-export const metadata = metadataFor({ title: "PactVerity Verified Integrations and Case Studies", description: "Track PactVerity integration proposals, working pilots and independently reproducible Receipt API case studies without overstating adoption.", path: "/integrations" });
+export const metadata = metadataFor({ title: "PactVerity Integrations", description: "Track PactVerity integration proposals, working pilots and independently reproducible Receipt API case studies without overstating adoption.", path: "/integrations" });
 
 export default function IntegrationsPage() {
   return <PageFrame>

@@ -3,7 +3,7 @@ import { metadataFor } from "../../../lib/seo";
 import { verificationHubStructuredData } from "../../../components/structured-data";
 
 export const metadata = metadataFor({
-  title: "AI Agent Verification: Evidence, Receipts and Audit Trails",
+  title: "AI Agent Verification Guide",
   description: "Learn how AI agent verification separates claims from evidence using explicit policies, deterministic checks, integrity digests and portable receipts.",
   path: "/insights/ai-agent-verification",
 });

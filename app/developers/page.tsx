@@ -2,7 +2,7 @@ import { PageFrame, PageHero, SectionTitle, StatusBanner } from "../../component
 import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "AI Service Evidence Verification API for Developers",
+  title: "AI Evidence Verification API",
   description: "Build with PactVerity's Receipt API beta, Proof Engine v1, JSON receipt schema and deterministic verification tools for APIs and AI agents.",
   path: "/developers",
 });

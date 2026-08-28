@@ -2,9 +2,10 @@ import { TechnicalInsight } from "../../../components/technical-insight";
 import { metadataFor } from "../../../lib/seo";
 
 const title = "AI Agent Audit Trails: From Logs to Verifiable Evidence";
+const metadataTitle = "AI Agent Audit Trails";
 const description = "Learn what an AI agent audit trail should record, why ordinary logs are insufficient and how portable receipts make agent actions independently reviewable.";
 
-export const metadata = metadataFor({ title, description, path: "/insights/ai-agent-audit-trail" });
+export const metadata = metadataFor({ title: metadataTitle, description, path: "/insights/ai-agent-audit-trail" });
 
 export default function AiAgentAuditTrailPage() {
   return (

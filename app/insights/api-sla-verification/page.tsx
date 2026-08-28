@@ -2,9 +2,10 @@ import { TechnicalInsight } from "../../../components/technical-insight";
 import { metadataFor } from "../../../lib/seo";
 
 const title = "API SLA Verification: Evidence, Checks and Receipts";
+const metadataTitle = "API SLA Verification";
 const description = "A practical guide to API SLA verification using measurable terms, timestamped evidence, deterministic checks and portable assurance receipts.";
 
-export const metadata = metadataFor({ title, description, path: "/insights/api-sla-verification" });
+export const metadata = metadataFor({ title: metadataTitle, description, path: "/insights/api-sla-verification" });
 
 export default function ApiSlaVerificationPage() {
   return (

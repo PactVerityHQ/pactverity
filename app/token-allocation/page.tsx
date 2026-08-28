@@ -2,7 +2,7 @@ import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../..
 import { metadataFor } from "../../lib/seo";
 
 export const metadata = metadataFor({
-  title: "PVTY Token Allocation, Vesting and Liquidity Policy",
+  title: "PVTY Allocation and Vesting",
   description: "PactVerity's adopted pre-liquidity PVTY allocation schedule, founder vesting terms, treasury controls, market-conduct policy and launch disclosures.",
   path: "/token-allocation",
 });
