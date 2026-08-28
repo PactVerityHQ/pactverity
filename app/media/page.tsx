@@ -45,6 +45,7 @@ export default function MediaPage() {
           <li><a className="text-link" href="/favicon.svg" download>Download PactVerity vector mark <span aria-hidden="true">↓</span></a></li>
           <li><a className="text-link" href="/specs/pactverity-openapi-v1.json">Open the API specification <span aria-hidden="true">→</span></a></li>
           <li><a className="text-link" href="/developer-kit/press-kit.md">Open technical press notes <span aria-hidden="true">→</span></a></li>
+          <li><a className="text-link" href="/media/pactverity-evidence-brief-2026-08-28.md">Open the reviewer and media evidence brief <span aria-hidden="true">→</span></a></li>
           <li><a className="text-link" href="/media/pactverity-developer-kit-v0.1.zip" download>Download the complete developer kit <span aria-hidden="true">↓</span></a></li>
           <li><a className="text-link" href="/benchmark">Open the public benchmark <span aria-hidden="true">→</span></a></li>
           <li><a className="text-link" href="/whitepaper">Read the current whitepaper <span aria-hidden="true">→</span></a></li>
