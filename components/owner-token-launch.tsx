@@ -199,6 +199,21 @@ function isCleanTreasuryAccount(data: Token, owner: string, mint: string, amount
   );
 }
 
+async function readSolanaWithRetry<T>(request: () => Promise<T>) {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      return await request();
+    } catch (error) {
+      lastError = error;
+      if (attempt < 2) {
+        await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastError;
+}
+
 async function inspectMint(client: PactVerityClient, mintValue: string): Promise<ChainState> {
   const mint = address(mintValue);
   const owner = address(TOKEN_CONFIG.ownerWallet);
@@ -216,11 +231,18 @@ async function inspectMint(client: PactVerityClient, mintValue: string): Promise
     ],
   });
 
-  const [rawMint, rawAta, rawMetadata] = await Promise.all([
-    client.rpc.getAccountInfo(mint, { commitment: "finalized", encoding: "base64" }).send(),
-    client.rpc.getAccountInfo(treasuryAta, { commitment: "finalized", encoding: "base64" }).send(),
-    client.rpc.getAccountInfo(metadataAddress, { commitment: "finalized", encoding: "base64" }).send(),
-  ]);
+  // Public RPCs can throttle concurrent requests from the same edge worker.
+  // Sequential bounded retries make owner verification deterministic without
+  // relaxing any of the transaction or account checks below.
+  const rawMint = await readSolanaWithRetry(() => client.rpc
+    .getAccountInfo(mint, { commitment: "finalized", encoding: "base64" })
+    .send());
+  const rawAta = await readSolanaWithRetry(() => client.rpc
+    .getAccountInfo(treasuryAta, { commitment: "finalized", encoding: "base64" })
+    .send());
+  const rawMetadata = await readSolanaWithRetry(() => client.rpc
+    .getAccountInfo(metadataAddress, { commitment: "finalized", encoding: "base64" })
+    .send());
 
   if (!rawMint.value) return { phase: "missing", mint: mintValue };
   if (isRecoverablePrefundedSystemAccount(rawMint.value, String(SYSTEM_PROGRAM_ADDRESS))) {
@@ -233,10 +255,8 @@ async function inspectMint(client: PactVerityClient, mintValue: string): Promise
     return { phase: "invalid", mint: mintValue, reason: "The expected Metaplex metadata account is missing or has the wrong owner." };
   }
 
-  const [mintAccount, encodedMetadataAccount] = await Promise.all([
-    fetchMint(client.rpc, mint, { commitment: "finalized" }),
-    fetchEncodedAccount(client.rpc, metadataAddress, { commitment: "finalized" }),
-  ]);
+  const mintAccount = await readSolanaWithRetry(() => fetchMint(client.rpc, mint, { commitment: "finalized" }));
+  const encodedMetadataAccount = await readSolanaWithRetry(() => fetchEncodedAccount(client.rpc, metadataAddress, { commitment: "finalized" }));
 
   if (!encodedMetadataAccount.exists) {
     return { phase: "invalid", mint: mintValue, reason: "The metadata account could not be decoded." };
@@ -283,7 +303,7 @@ async function inspectMint(client: PactVerityClient, mintValue: string): Promise
         return { phase: "invalid", mint: mintValue, reason: "The deterministic treasury token account has the wrong program owner." };
       }
       if (!prefundedSystemAta) {
-        const tokenAccount = await fetchMaybeToken(client.rpc, treasuryAta, { commitment: "finalized" });
+        const tokenAccount = await readSolanaWithRetry(() => fetchMaybeToken(client.rpc, treasuryAta, { commitment: "finalized" }));
         if (
           !tokenAccount.exists ||
           !isCleanTreasuryAccount(tokenAccount.data, TOKEN_CONFIG.ownerWallet, mintValue, 0n)
@@ -309,7 +329,7 @@ async function inspectMint(client: PactVerityClient, mintValue: string): Promise
   if (!rawAta.value || String(rawAta.value.owner) !== String(TOKEN_PROGRAM_ADDRESS)) {
     return { phase: "invalid", mint: mintValue, reason: "The deterministic treasury token account is missing or has the wrong program owner." };
   }
-  const tokenAccount = await fetchMaybeToken(client.rpc, treasuryAta, { commitment: "finalized" });
+  const tokenAccount = await readSolanaWithRetry(() => fetchMaybeToken(client.rpc, treasuryAta, { commitment: "finalized" }));
   if (
     !tokenAccount.exists ||
     !isCleanTreasuryAccount(tokenAccount.data, TOKEN_CONFIG.ownerWallet, mintValue, null)
