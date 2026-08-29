@@ -1102,7 +1102,7 @@ export function OwnerTokenLaunch() {
         <div><dt>Token program</dt><dd>Original SPL Token Program</dd></div>
         <div><dt>Freeze authority</dt><dd>Removed before tokens circulate</dd></div>
         <div><dt>Mint authority</dt><dd>Permanently removed after minting</dd></div>
-        <div><dt>Metadata authority</dt><dd>Published owner wallet until permanent metadata finalisation</dd></div>
+        <div><dt>Metadata status</dt><dd>Canonical identity permanently immutable</dd></div>
         <div><dt>Owner wallet</dt><dd className="wallet-value">{TOKEN_CONFIG.ownerWallet}</dd></div>
         <div><dt>Canonical mint</dt><dd className="wallet-value">{CANONICAL_MINT}</dd></div>
         <div><dt>Immutable legacy derivation seed</dt><dd>{TOKEN_CONFIG.canonicalMintSeed}</dd></div>

@@ -1,6 +1,6 @@
 {
   "schema": "pactverity.platform-correction.v1",
-  "published_at": "2026-08-29T10:30:00Z",
+  "published_at": "2026-08-29T19:58:08Z",
   "request": "Refresh legacy PactLayer / PACT token-profile fields to the canonical PactVerity / PVTY identity for the unchanged Solana mint.",
   "canonical": {
     "name": "PactVerity",
@@ -23,7 +23,9 @@
   "authority_state": {
     "mint_authority": null,
     "freeze_authority": null,
-    "metadata_mutable": true
+    "metadata_mutable": false,
+    "metadata_finalization_signature": "MBM4vDWj1a66jEaDBuSANgfAj2cjeiLDjnPbsApgEQ9Nh76S3cr5dfFB8jr8cq44ExdNhbyX5MCh84bZgX8H4Pi",
+    "metadata_finalized_at": "2026-08-29T19:58:08Z"
   },
   "known_mismatch": {
     "legacy_name": "PactLayer",

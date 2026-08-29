@@ -1,6 +1,6 @@
 {
   "schema": "pactverity.token-verification-dossier.v1",
-  "published_at": "2026-08-29T10:00:00Z",
+  "published_at": "2026-08-29T19:58:08Z",
   "identity": {
     "name": "PactVerity",
     "symbol": "PVTY",
@@ -23,8 +23,10 @@
   "authorities": {
     "mint_authority": null,
     "freeze_authority": null,
-    "metadata_mutable": true,
-    "metadata_update_authority": "6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck"
+    "metadata_mutable": false,
+    "metadata_update_authority": "6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck",
+    "metadata_finalization_signature": "MBM4vDWj1a66jEaDBuSANgfAj2cjeiLDjnPbsApgEQ9Nh76S3cr5dfFB8jr8cq44ExdNhbyX5MCh84bZgX8H4Pi",
+    "metadata_finalized_at": "2026-08-29T19:58:08Z"
   },
   "market": {
     "dex": "Raydium CPMM",

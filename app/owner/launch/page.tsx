@@ -17,7 +17,7 @@ export default function OwnerLaunchPage() {
           <p className="section-index">Finalized record</p>
           <h1>PVTY mainnet mint verification.</h1>
           <p>The authorised owner completed both mainnet transactions on 4 August 2026. Exactly 50,000,000 PVTY are finalized at the canonical mint, the initial supply was delivered to the published treasury token account, and mint and freeze authorities are removed.</p>
-          <p>This console reconciles the finalized mint and, while metadata remains mutable, permits only the published owner to maintain PactVerity / PVTY metadata. It cannot mint more tokens or restore removed authorities. Independent DEX market access is separate from the historical undeployed direct-sale candidate.</p>
+          <p>This console reconciles the finalized mint and permanently immutable PactVerity / PVTY metadata. It cannot mint more tokens, restore removed authorities or alter the finalized token identity. Independent DEX market access remains separate from the historical undeployed direct-sale candidate.</p>
         </div>
         <OwnerTokenLaunchLoader />
       </div>

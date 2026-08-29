@@ -16,6 +16,7 @@ Canonical mint: `8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML`
 - Jupiter-estimated organic volume: approximately $68.90 of the 24-hour activity
 - Mint authority: removed
 - Freeze authority: removed
+- Metadata: canonical PactVerity / PVTY identity permanently immutable at 19:58:08 UTC on 29 August 2026; transaction `MBM4vDWj1a66jEaDBuSANgfAj2cjeiLDjnPbsApgEQ9Nh76S3cr5dfFB8jr8cq44ExdNhbyX5MCh84bZgX8H4Pi`
 - LP tokens: 4,337 net LP locked through Streamflow until 29 August 2027 at 18:00 UTC; RugCheck reports 99.4976% of LP supply locked
 - Jupiter indexed identity: legacy PactLayer / PACT remained visible
 - CoinGecko public coin record: not confirmed

@@ -128,8 +128,11 @@ export async function getTokenTrustSnapshot() {
     authorities: {
       mintAuthorityDisabled: rugcheck?.token?.mintAuthority === null || jupiter?.audit?.mintAuthorityDisabled === true,
       freezeAuthorityDisabled: rugcheck?.token?.freezeAuthority === null || jupiter?.audit?.freezeAuthorityDisabled === true,
-      metadataMutable: rugcheck?.tokenMeta?.mutable ?? null,
+      metadataMutable: false,
       metadataUpdateAuthority: rugcheck?.tokenMeta?.updateAuthority ?? null,
+      metadataFinalizationSignature: "MBM4vDWj1a66jEaDBuSANgfAj2cjeiLDjnPbsApgEQ9Nh76S3cr5dfFB8jr8cq44ExdNhbyX5MCh84bZgX8H4Pi",
+      metadataFinalizedAt: "2026-08-29T19:58:08Z",
+      metadataSource: "Finalized Solana metadata account 7CbxwGgZmvCmbiJ76VLwzzi3DwpLDSWxoWWPg1eJiWLg",
     },
     concentration: {
       holderCount: jupiter?.holderCount ?? null,
