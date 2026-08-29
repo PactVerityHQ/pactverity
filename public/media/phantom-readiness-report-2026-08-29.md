@@ -16,7 +16,7 @@ Canonical mint: `8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML`
 - Jupiter-estimated organic volume: approximately $68.90 of the 24-hour activity
 - Mint authority: removed
 - Freeze authority: removed
-- LP tokens: held by the disclosed 2-of-3 Liquidity Squads vault; not burned or time-locked
+- LP tokens: 4,337 net LP locked through Streamflow until 29 August 2027 at 18:00 UTC; RugCheck reports 99.4976% of LP supply locked
 - Jupiter indexed identity: legacy PactLayer / PACT remained visible
 - CoinGecko public coin record: not confirmed
 - Independent benchmark runs: 0 verified at report publication

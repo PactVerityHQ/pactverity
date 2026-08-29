@@ -2,10 +2,10 @@
   "schema": "pactverity.token-control-register.v1",
   "network": "solana-mainnet",
   "mint": "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
-  "verifiedAt": "2026-08-29T11:39:57.688Z",
+  "verifiedAt": "2026-08-29T19:07:31.000Z",
   "verifiedSlotRange": {
     "from": 442597321,
-    "to": 442597405
+    "to": 442682143
   },
   "supplyPvty": "50000000",
   "originalOwnerTokenAccount": {
@@ -106,10 +106,27 @@
     "lpMint": "B8Rp4i9o4XkjkKFn4T4cDRzey7wygKNm3YsYXGvkucVp",
     "lpOwner": "DM2vEUj9U12oYKMsBSdpQ3sFzetgDetatj9w2ydaJuP",
     "lpTokenAccount": "HfArobHmxiSEEJmkinUSik1jVN41smNhYEDSk5hBpCFm",
-    "lpBalance": "4358.89894344",
-    "lpControl": "held-by-disclosed-2-of-3-squads-vault",
-    "lpLocked": false,
-    "lpBurned": false
+    "lpBalanceAfterPoolCreation": "4358.89894344",
+    "lpBalanceAfterLock": "0.21394344",
+    "lpControl": "streamflow-time-lock-created-by-disclosed-2-of-3-squads-vault",
+    "lpLocked": true,
+    "lpBurned": false,
+    "lock": {
+      "streamflowMetadataAccount": "7DwD68YdQ4RwH28X8usrGpYGhZLQiyWXdZJBk34ckMps",
+      "streamflowEscrowTokenAccount": "GTopeDMTXrEehp2Zrq1twHhLukJQeZuTiqiJ5hvR9PKd",
+      "creationSignature": "3pMqVVStPw8tR3FgwucV8KPxHKzRbAQD9wQDEvUbMtUUqMUBUhKtN8qJXUVQeMFsiKe1ski7z6gHhGyYCFzwgtSS",
+      "creationSlot": 442682143,
+      "creationStatus": "finalized",
+      "netLockedLp": "4337",
+      "streamflowFeeLp": "21.685",
+      "escrowTransferLp": "4358.685",
+      "residualVaultLp": "0.21394344",
+      "lockedPercentOfLpSupply": "99.49760377967802",
+      "unlocksAt": "2027-08-29T18:00:00Z",
+      "cancelable": false,
+      "transferable": false,
+      "canTopup": false
+    }
   },
   "concentrationReconciliation": {
     "projectControlledNonCirculatingPvty": "45000000",

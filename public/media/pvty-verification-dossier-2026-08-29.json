@@ -45,7 +45,7 @@
   ],
   "risk_disclosures": [
     "Initial liquidity is founder-funded and shallow.",
-    "The LP position is held by the disclosed 2-of-3 Liquidity Squads vault and is not burned or time-locked.",
+    "A net 4,337 Raydium LP tokens are locked through Streamflow until 29 August 2027 at 18:00 UTC; RugCheck reports 99.4976% of LP supply locked.",
     "Top-holder concentration is high because disclosed treasury, vesting and liquidity accounts hold most of the fixed supply.",
     "No price, liquidity, exit capacity, exchange listing, return or future value is guaranteed.",
     "The Proof Engine and Receipt API do not establish token demand, customers, revenue or adoption."

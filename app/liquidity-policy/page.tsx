@@ -29,7 +29,7 @@ export default function LiquidityPolicyPage() {
       <SectionTitle index="02 / Decision" title="Additional founder liquidity is deferred." text="More liquidity may reduce slippage, but it cannot create product demand, independent users or an organic market. Adding capital before those signals improve would expose more founder funds without resolving the core readiness gaps." />
       <div className="content-grid-3">
         <article className="content-card highlight"><div className="card-kicker"><span>Capital</span><span>Preserved</span></div><h3>No deposit now</h3><p>The existing position remains under the disclosed Liquidity Squads vault. No new wallet approval is implied by this policy.</p></article>
-        <article className="content-card blue"><div className="card-kicker"><span>LP custody</span><span>2-of-3</span></div><h3>Control remains explicit</h3><p>The LP tokens are not burned or time-locked. Two authorised vault members can approve a future change.</p></article>
+        <article className="content-card blue"><div className="card-kicker"><span>LP custody</span><span>99.4976%</span></div><h3>Time lock executed</h3><p>A net 4,337 Raydium LP tokens are locked through Streamflow until 29 August 2027 at 18:00 UTC. The lock cannot be cancelled, transferred or topped up.</p></article>
         <article className="content-card"><div className="card-kicker"><span>Purpose</span><span>Quality</span></div><h3>Demand before depth</h3><p>Metadata correction, reproducible developer evidence and organic activity come before any reassessment.</p></article>
       </div>
     </section>
@@ -42,7 +42,7 @@ export default function LiquidityPolicyPage() {
 
     <section className="content-section shell">
       <SectionTitle index="04 / Prohibited purpose" title="Liquidity will not be used as a price-control tool." />
-      <ul className="check-list"><li>No deposit whose stated purpose is to move price or market capitalisation.</li><li>No founder self-trading, wash volume or coordinated timed purchases.</li><li>No undisclosed intervention to absorb sales or imply independent demand.</li><li>No claim that liquidity is locked while LP control remains with the disclosed vault.</li></ul>
+      <ul className="check-list"><li>No deposit whose stated purpose is to move price or market capitalisation.</li><li>No founder self-trading, wash volume or coordinated timed purchases.</li><li>No undisclosed intervention to absorb sales or imply independent demand.</li><li>No claim that 100% of LP supply is locked: the Streamflow fee and residual vault balance remain separately disclosed.</li></ul>
     </section>
   </PageFrame>;
 }
