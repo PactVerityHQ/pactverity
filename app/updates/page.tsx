@@ -8,6 +8,7 @@ export const metadata = metadataFor({
 });
 
 const updates = [
+  ["29 August 2026", "PVTY verification and Phantom-readiness programme", "Published a live token-trust audit, canonical profile-correction packet, Phantom-readiness gates and a no-reward Receipt Challenge. The current record still discloses legacy Jupiter metadata, mutable metadata, high concentration, shallow founder-funded liquidity, unlocked LP control and zero verified external challenge runs."],
   ["28 August 2026", "On-chain allocation and PVTY/SOL market", "Funded the founder vesting contract, distributed the fixed supply across five 2-of-3 Squads treasury vaults and created the public Raydium CPMM pool. Wallets, transfer signatures, vesting evidence, pool address and LP control status are published in the allocation register. The LP is not time-locked; liquidity is founder-funded and shallow."],
   ["18 August 2026", "Design-partner and benchmark research programme", "Published a qualified design-partner enquiry route and the AI Agent Evidence Benchmark 2026 baseline methodology. The research register still starts at zero verified third-party runs; enquiries and applications are not counted as integrations."],
   ["17 August 2026", "Public builder work board", "Published three GitHub work specifications for the AI-agent receipt, API or SLA verification and evidence-tooling tracks, plus a separate independent security and evidence-model review request. Applications still require the official form and written selection before paid work begins."],

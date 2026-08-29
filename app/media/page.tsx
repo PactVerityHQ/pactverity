@@ -47,6 +47,9 @@ export default function MediaPage() {
           <li><a className="text-link" href="/developer-kit/press-kit.md">Open technical press notes <span aria-hidden="true">→</span></a></li>
           <li><a className="text-link" href="/media/pactverity-evidence-brief-2026-08-28.md">Open the reviewer and media evidence brief <span aria-hidden="true">→</span></a></li>
           <li><a className="text-link" href="/media/pactverity-developer-kit-v0.1.zip" download>Download the complete developer kit <span aria-hidden="true">↓</span></a></li>
+          <li><a className="text-link" href="/media/pvty-platform-correction-packet-2026-08-29.json">Open the PVTY platform-correction packet <span aria-hidden="true">→</span></a></li>
+          <li><a className="text-link" href="/media/phantom-readiness-report-2026-08-29.md">Open the weekly Phantom-readiness report <span aria-hidden="true">→</span></a></li>
+          <li><a className="text-link" href="/media/pvty-seven-day-evidence-campaign-2026-08-29.md">Open the seven-day evidence campaign <span aria-hidden="true">→</span></a></li>
           <li><a className="text-link" href="/benchmark">Open the public benchmark <span aria-hidden="true">→</span></a></li>
           <li><a className="text-link" href="/whitepaper">Read the current whitepaper <span aria-hidden="true">→</span></a></li>
         </ul>
