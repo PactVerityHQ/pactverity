@@ -5,8 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 type Snapshot = {
   checkedAt: string;
   authorities: { mintAuthorityDisabled: boolean; freezeAuthorityDisabled: boolean; metadataMutable: boolean | null };
-  concentration: { holderCount: number | null; top10Percentage: number | null; largestHolderPercentage: number | null; topHolders: Array<{ rank: number; owner: string | null; balancePvty: number | null; supplyPercentage: number | null }> };
-  liquidity: { usd: number | null; valuationUsd: number | null; liquidityToValuationPercentage: number | null; lpLockedPercentage: number | null; lpControl: string };
+  concentration: { holderCount: number | null; tokenAccountCount: number | null; top10Percentage: number | null; largestHolderPercentage: number | null; topHolders: Array<{ rank: number; owner: string | null; balancePvty: number | null; supplyPercentage: number | null }> };
+  liquidity: { usd: number | null; totalMarketLiquidityUsd: number | null; valuationUsd: number | null; liquidityToValuationPercentage: number | null; lpLockedPercentage: number | null; lpControl: string };
   activity: { volumeUsd: Record<string, number> | null; transactions: Record<string, { buys?: number; sells?: number }> | null; uniqueTraders24h: number | null; netBuyers24h: number | null; organicVolume24hUsd: number | null; organicScore: number | null; organicScoreLabel: string | null };
   profiles: { jupiter: { status: string; indexedName: string | null; indexedSymbol: string | null }; rugcheck: { status: string }; coinGecko: { status: string } };
   interpretation: { identity: string };
@@ -46,6 +46,7 @@ export function TokenTrustDashboard() {
       <article><span>Mint authority</span><strong>{snapshot.authorities.mintAuthorityDisabled ? "REMOVED" : "CHECK"}</strong><small>Independent public report</small></article>
       <article><span>Freeze authority</span><strong>{snapshot.authorities.freezeAuthorityDisabled ? "REMOVED" : "CHECK"}</strong><small>Independent public report</small></article>
       <article><span>Holders</span><strong>{number(snapshot.concentration.holderCount)}</strong><small>Jupiter indexed count</small></article>
+      <article><span>Token accounts</span><strong>{number(snapshot.concentration.tokenAccountCount)}</strong><small>Rugcheck indexed count; methodology differs</small></article>
       <article><span>Top 10 concentration</span><strong>{snapshot.concentration.top10Percentage === null ? "Unavailable" : `${snapshot.concentration.top10Percentage}%`}</strong><small>Includes disclosed project-controlled accounts</small></article>
       <article><span>Liquidity</span><strong>{money(snapshot.liquidity.usd)}</strong><small>{snapshot.liquidity.liquidityToValuationPercentage === null ? "Ratio unavailable" : `${snapshot.liquidity.liquidityToValuationPercentage}% of displayed valuation`}</small></article>
       <article><span>24h traders</span><strong>{number(snapshot.activity.uniqueTraders24h)}</strong><small>{h24 ? `${h24.buys ?? 0} buys / ${h24.sells ?? 0} sells` : "Transaction count unavailable"}</small></article>

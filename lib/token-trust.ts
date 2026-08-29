@@ -47,6 +47,8 @@ type RugcheckReport = {
   risks?: Array<{ name?: string; value?: string; description?: string; level?: string }>;
   score_normalised?: number;
   markets?: Array<{ pubkey?: string; lp?: { lpLockedPct?: number; lpUnlocked?: number; tokenSupply?: number } }>;
+  totalHolders?: number;
+  totalMarketLiquidity?: number;
 };
 
 async function fetchJson<T>(url: string): Promise<T | null> {
@@ -70,12 +72,12 @@ function round(value: number | null | undefined, places = 2) {
 export async function getTokenTrustSnapshot() {
   const checkedAt = new Date().toISOString();
   const [dexBody, jupiterBody, rugcheck] = await Promise.all([
-    fetchJson<{ pair?: DexPair }>(`https://api.dexscreener.com/latest/dex/pairs/solana/${POOL_ADDRESS}`),
+    fetchJson<{ pair?: DexPair; pairs?: DexPair[] }>(`https://api.dexscreener.com/latest/dex/pairs/solana/${POOL_ADDRESS}`),
     fetchJson<JupiterToken[]>(`https://lite-api.jup.ag/tokens/v2/search?query=${CANONICAL_MINT}`),
     fetchJson<RugcheckReport>(`https://api.rugcheck.xyz/v1/tokens/${CANONICAL_MINT}/report`),
   ]);
 
-  const pair = dexBody?.pair ?? null;
+  const pair = dexBody?.pair ?? dexBody?.pairs?.[0] ?? null;
   const jupiter = jupiterBody?.find((token) => token.name || token.symbol) ?? null;
   const topHolders = (rugcheck?.topHolders ?? []).slice(0, 10).map((holder, index) => ({
     rank: index + 1,
@@ -114,6 +116,7 @@ export async function getTokenTrustSnapshot() {
     },
     concentration: {
       holderCount: jupiter?.holderCount ?? null,
+      tokenAccountCount: rugcheck?.totalHolders ?? null,
       top10Percentage,
       largestHolderPercentage: topHolders[0]?.supplyPercentage ?? null,
       topHolders,
@@ -121,6 +124,7 @@ export async function getTokenTrustSnapshot() {
     },
     liquidity: {
       usd: liquidityUsd,
+      totalMarketLiquidityUsd: round(rugcheck?.totalMarketLiquidity, 2),
       valuationUsd,
       liquidityToValuationPercentage: liquidityUsd && valuationUsd ? round((liquidityUsd / valuationUsd) * 100, 2) : null,
       lpLockedPercentage: round(market?.lp?.lpLockedPct, 8),

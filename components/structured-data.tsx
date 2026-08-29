@@ -199,6 +199,54 @@ export const benchmarkDatasetStructuredData = {
   ],
 };
 
+export const tokenVerificationStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE_URL}/token-verification#dossier`,
+  name: "PVTY Token Verification Dossier",
+  description: "Canonical PVTY identity, token-authority, market, holder-concentration and external-profile evidence for independent verification.",
+  url: absoluteUrl("/token-verification"),
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: {
+    "@type": "Thing",
+    name: "PactVerity (PVTY)",
+    identifier: "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+    sameAs: [
+      "https://dexscreener.com/solana/LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt",
+      "https://www.geckoterminal.com/solana/pools/LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt",
+      "https://solscan.io/token/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+    ],
+  },
+};
+
+export const receiptChallengeStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": `${SITE_URL}/receipt-challenge#dataset`,
+  name: "PactVerity Receipt Challenge Public Leaderboard",
+  description: "A public register of independently reproduced PactVerity receipt benchmark submissions, published only after verification.",
+  url: absoluteUrl("/receipt-challenge"),
+  creator: { "@id": `${SITE_URL}/#organization` },
+  isAccessibleForFree: true,
+  license: absoluteUrl("/terms"),
+  distribution: {
+    "@type": "DataDownload",
+    encodingFormat: "application/json",
+    contentUrl: absoluteUrl("/api/v1/receipt-challenge"),
+  },
+};
+
+export const phantomReadinessStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE_URL}/phantom-readiness#report`,
+  name: "PVTY Phantom Readiness Report",
+  description: "Evidence-led PVTY readiness reporting covering identity alignment, token authorities, concentration, liquidity, organic activity and external product evidence.",
+  url: absoluteUrl("/phantom-readiness"),
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: { "@id": `${SITE_URL}/token-verification#dossier` },
+};
+
 export function breadcrumbStructuredData(
   name: string,
   path: string,

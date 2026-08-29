@@ -1,0 +1,41 @@
+{
+  "schema": "pactverity.platform-correction.v1",
+  "published_at": "2026-08-29T10:30:00Z",
+  "request": "Refresh legacy PactLayer / PACT token-profile fields to the canonical PactVerity / PVTY identity for the unchanged Solana mint.",
+  "canonical": {
+    "name": "PactVerity",
+    "symbol": "PVTY",
+    "network": "Solana mainnet",
+    "mint": "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+    "decimals": 9,
+    "total_supply": 50000000,
+    "website": "https://pactverity.com",
+    "logo": "https://pactverity.com/token/pactverity-token.png",
+    "metadata_uri": "https://pactverity.com/token/metadata.json?v=20260828"
+  },
+  "independent_evidence": {
+    "solscan": "https://solscan.io/token/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+    "dexscreener": "https://dexscreener.com/solana/LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt",
+    "geckoterminal": "https://www.geckoterminal.com/solana/pools/LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt",
+    "live_trust_api": "https://pactverity.com/api/v1/token-trust",
+    "verification_dossier": "https://pactverity.com/media/pvty-verification-dossier-2026-08-29.json"
+  },
+  "authority_state": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "metadata_mutable": true
+  },
+  "known_mismatch": {
+    "legacy_name": "PactLayer",
+    "legacy_symbol": "PACT",
+    "legacy_icon_host": "pactlayer.satoshishibatoken.chatgpt.site",
+    "boundary": "The mint did not change. This request corrects profile metadata only and does not claim platform approval."
+  },
+  "official_channels": {
+    "telegram": "https://t.me/PactVerityCommunity",
+    "reddit": "https://www.reddit.com/user/PactVerityHQ/",
+    "github": "https://github.com/PactVerityHQ",
+    "youtube": "https://www.youtube.com/@PactVerityHQ",
+    "product_hunt": "https://www.producthunt.com/products/pactverity"
+  }
+}
