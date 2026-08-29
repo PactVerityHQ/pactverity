@@ -24,6 +24,13 @@ export type PublicReceiptSummary = {
   submittedAt: string;
 };
 
+const RECEIPT_DIGEST_PATTERN = /^[a-f0-9]{64}$/;
+
+export function normalizeReceiptDigest(value: string) {
+  const digest = value.trim().toLowerCase();
+  return RECEIPT_DIGEST_PATTERN.test(digest) ? digest : null;
+}
+
 async function ensurePublicReceiptSchema() {
   const { env } = await import("cloudflare:workers");
   const d1 = env.DB;
@@ -78,4 +85,27 @@ export async function getPublicReceiptActivity() {
     walletSigned: Number(totals.wallet_signed ?? 0),
     recent: recentResult.results as PublicReceiptSummary[],
   };
+}
+
+export async function getPublicReceiptByHash(value: string) {
+  const payloadHash = normalizeReceiptDigest(value);
+  if (!payloadHash) return null;
+
+  const d1 = await ensurePublicReceiptSchema();
+  const result = await d1.prepare(`SELECT
+    payload_hash AS payloadHash,
+    outcome,
+    engine_version AS engineVersion,
+    checks_passed AS checksPassed,
+    checks_failed AS checksFailed,
+    signature_status AS signatureStatus,
+    receipt_issued_at AS receiptIssuedAt,
+    submitted_at AS submittedAt
+  FROM public_receipt_events
+  WHERE payload_hash = ?
+  LIMIT 1`)
+    .bind(payloadHash)
+    .first<PublicReceiptSummary>();
+
+  return result ?? null;
 }

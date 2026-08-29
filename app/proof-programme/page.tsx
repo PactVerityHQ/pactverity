@@ -34,7 +34,7 @@ export default function ProofProgrammePage() {
         <article className="content-card blue"><h3>Flagship pilot specification</h3><p>A 30-day measurable AI/API workflow with baseline, reproduction and case-study gates.</p><p><a className="text-link" href="/media/pactverity-flagship-pilot-v0.1.md" download>Download specification ↓</a></p></article>
         <article className="content-card"><h3>Investor diligence index</h3><p>A disclosure checklist separating available evidence, owner-supplied documents and unresolved items.</p><p><a className="text-link" href="/media/pactverity-investor-data-room-index-v0.1.md" download>Download index ↓</a></p></article>
       </div>
-      <div className="callout" style={{ marginTop: 28 }}><h3>Solana grant working draft</h3><p>A milestone-based application draft is available for review. It is not submitted, endorsed or awarded and still requires the owner's legal identity, entity, budget and acceptance of the submission terms.</p><p><a className="text-link" href="/media/pactverity-solana-grant-draft-v0.1.md" download>Download grant draft ↓</a></p></div>
+      <div className="callout" style={{ marginTop: 28 }}><h3>Solana grant working draft</h3><p>A milestone-based application draft is available for review. It is not submitted, endorsed or awarded and still requires the owner&apos;s legal identity, entity, budget and acceptance of the submission terms.</p><p><a className="text-link" href="/media/pactverity-solana-grant-draft-v0.1.md" download>Download grant draft ↓</a></p></div>
     </section>
 
     <section className="content-section shell">

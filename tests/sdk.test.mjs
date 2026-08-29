@@ -36,3 +36,25 @@ test("reference client exposes HTTP status and response body", async () => {
     return true;
   });
 });
+
+test("reference client publishes and fetches privacy-minimised public receipts", async () => {
+  const digest = "a".repeat(64);
+  const calls = [];
+  const client = new PactVerityClient({
+    baseUrl: "https://example.test/",
+    fetchImpl: async (url, options) => {
+      calls.push({ url, options });
+      return new Response(JSON.stringify({ digest, outcome: "pass" }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    },
+  });
+  await client.publishReceipt({ digest });
+  const summary = await client.getPublicReceipt(digest);
+  assert.equal(summary.digest, digest);
+  assert.deepEqual(calls.map((call) => [call.url, call.options?.method]), [
+    ["https://example.test/api/v1/public-receipts", "POST"],
+    [`https://example.test/api/v1/public-receipts/${digest}`, "GET"],
+  ]);
+});

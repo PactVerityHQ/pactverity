@@ -1,6 +1,7 @@
 import { NextLink, PageFrame, PageHero, SectionTitle, StatusBanner } from "../../components/page-elements";
 import { StructuredData } from "../../components/structured-data";
 import { metadataFor } from "../../lib/seo";
+import Image from "next/image";
 
 export const metadata = metadataFor({
   title: "About PactVerity",
@@ -48,7 +49,7 @@ export default function AboutPage() {
         <SectionTitle index="03 / Founder" title="Jonathan Koh — founder of PactVerity." text="Jonathan Koh is 33 at the time of publication, is based in Singapore and has supplied a degree background in Mathematics and Science." />
         <div className="founder-profile">
           <figure>
-            <img src="/founder/jonathan-koh.jpeg" width="1118" height="1490" alt="Jonathan Koh, founder of PactVerity, in Singapore" />
+            <Image src="/founder/jonathan-koh.jpeg" width={1118} height={1490} sizes="(max-width: 800px) 100vw, 42vw" alt="Jonathan Koh, founder of PactVerity, in Singapore" priority />
             <figcaption>Jonathan Koh · Founder · Singapore</figcaption>
           </figure>
           <div className="founder-biography">

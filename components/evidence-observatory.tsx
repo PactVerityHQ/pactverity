@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 
 type Health = { status: string; engineVersion?: string; checkedAt?: string; selfTest?: { status?: string; receiptChecksPassed?: number; receiptHash?: string } };
 type QuotePoint = { inputSol: string; outputPvty: string; effectiveRateDeteriorationPct: string | null };
@@ -54,7 +55,11 @@ export function EvidenceObservatory() {
       setError(programmeBody.ok && programmeBody.programme ? "" : "The aggregate programme feed is temporarily unavailable; the remaining evidence is current.");
     } catch { setError("One or more live evidence sources are temporarily unavailable. Use the direct source links below."); }
   }, []);
-  useEffect(() => { void refresh(); const timer = window.setInterval(refresh, 60_000); return () => window.clearInterval(timer); }, [refresh]);
+  useEffect(() => {
+    const initial = window.setTimeout(() => void refresh(), 0);
+    const timer = window.setInterval(refresh, 60_000);
+    return () => { window.clearTimeout(initial); window.clearInterval(timer); };
+  }, [refresh]);
   if (!state && !error) return <div className="observatory-loading" role="status">Loading live evidence sources…</div>;
   return <div className="observatory-console" aria-live="polite">
     <div className="observatory-bar"><div><span>Evidence Observatory</span><strong>Live, bounded sources</strong></div><button type="button" onClick={() => void refresh()}>Refresh evidence</button></div>
@@ -71,6 +76,6 @@ export function EvidenceObservatory() {
       <article><span>Verified external benchmark runs</span><strong className="is-neutral">0</strong><p>The register remains at zero until a third party publishes reproducible evidence.</p><small>No endorsement or audit claimed</small></article>
     </div>
     {state.market.quoteLadder?.length ? <div className="observatory-market-detail"><div><span>Fresh route-depth ladder</span><strong>Execution cost rises with order size</strong></div><table className="data-table responsive-data-table"><caption className="sr-only">Current SOL to PVTY quote ladder</caption><thead><tr><th>Input</th><th>Quoted PVTY</th><th>Rate deterioration</th></tr></thead><tbody>{state.market.quoteLadder.map((point) => <tr key={point.inputSol}><th data-label="Input">{point.inputSol} SOL</th><td data-label="Quoted PVTY">{point.outputPvty} PVTY</td><td data-label="Rate deterioration">{point.effectiveRateDeteriorationPct ?? "Unavailable"}%</td></tr>)}</tbody></table><p>Quotes are read-only snapshots, not guaranteed execution prices. Obtain and review a new wallet quote before any swap.</p></div> : null}
-    <div className="observatory-foot"><span>Dashboard refreshed {new Date(state.loadedAt).toLocaleString("en-GB")}</span><div><a href="/api/v1/health">Health JSON</a><a href="/api/v1/market-status">Market JSON</a><a href="/api/v1/token-supply">Supply JSON</a><a href="/api/v1/programme-status">Programme JSON</a><a href="/api/v1/public-receipts">Receipt JSON</a>{state.market.pool?.url ? <a href={state.market.pool.url} target="_blank" rel="noopener noreferrer">Pool chart</a> : null}</div></div></> : null}
+    <div className="observatory-foot"><span>Dashboard refreshed {new Date(state.loadedAt).toLocaleString("en-GB")}</span><div><Link href="/api/v1/health">Health JSON</Link><Link href="/api/v1/market-status">Market JSON</Link><Link href="/api/v1/token-supply">Supply JSON</Link><Link href="/api/v1/programme-status">Programme JSON</Link><Link href="/api/v1/public-receipts">Receipt JSON</Link>{state.market.pool?.url ? <a href={state.market.pool.url} target="_blank" rel="noopener noreferrer">Pool chart</a> : null}</div></div></> : null}
   </div>;
 }

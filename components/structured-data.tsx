@@ -199,6 +199,44 @@ export const benchmarkDatasetStructuredData = {
   ],
 };
 
+export function publicReceiptStructuredData(receipt: {
+  payloadHash: string;
+  outcome: "pass" | "fail";
+  engineVersion: string;
+  checksPassed: number;
+  checksFailed: number;
+  signatureStatus: "unsigned" | "valid";
+  receiptIssuedAt: string;
+  submittedAt: string;
+}) {
+  const pageUrl = absoluteUrl(`/receipts/${receipt.payloadHash}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "DigitalDocument",
+    "@id": `${pageUrl}#receipt-summary`,
+    name: `PactVerity public receipt ${receipt.payloadHash}`,
+    description: `Privacy-minimised public summary of a voluntarily published PactVerity ${receipt.outcome.toUpperCase()} receipt produced by engine ${receipt.engineVersion}.`,
+    url: pageUrl,
+    identifier: receipt.payloadHash,
+    dateCreated: receipt.receiptIssuedAt,
+    datePublished: receipt.submittedAt,
+    creator: { "@id": `${SITE_URL}/#organization` },
+    isPartOf: { "@id": `${SITE_URL}/activity#dataset` },
+    encodingFormat: "application/json",
+    associatedMedia: {
+      "@type": "DataDownload",
+      encodingFormat: "application/json",
+      contentUrl: absoluteUrl(`/api/v1/public-receipts/${receipt.payloadHash}`),
+    },
+    about: [
+      `Outcome: ${receipt.outcome}`,
+      `Checks passed: ${receipt.checksPassed}`,
+      `Checks failed: ${receipt.checksFailed}`,
+      `Signature status: ${receipt.signatureStatus}`,
+    ],
+  };
+}
+
 export const tokenVerificationStructuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",

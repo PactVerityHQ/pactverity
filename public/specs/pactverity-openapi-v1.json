@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PactVerity Receipt API",
-    "version": "1.0.0-beta",
+    "version": "1.1.0-beta",
     "description": "Stateless deterministic receipt creation and verification. Caller-supplied evidence only; no custody, independent monitoring, oracle, persistence guarantee or settlement."
   },
   "servers": [
@@ -53,6 +53,24 @@
         "summary": "Return voluntary public receipt activity",
         "description": "Counts hash-deduplicated voluntary publications. Counts are not customers, unique users or independently true evidence.",
         "responses": { "200": { "description": "Aggregate and recent privacy-minimised receipt evidence returned" } }
+      }
+    },
+    "/api/v1/public-receipts/{digest}": {
+      "get": {
+        "summary": "Return one privacy-minimised public receipt summary",
+        "description": "Returns the bounded public record for a voluntarily published SHA-256 receipt digest. It does not expose the omitted criteria, raw evidence, counterparties, wallet address or signature.",
+        "parameters": [{
+          "name": "digest",
+          "in": "path",
+          "required": true,
+          "description": "64-character lowercase hexadecimal SHA-256 receipt digest",
+          "schema": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }],
+        "responses": {
+          "200": { "description": "Public receipt summary returned" },
+          "400": { "description": "Digest format is invalid" },
+          "404": { "description": "No voluntarily published summary exists for the digest" }
+        }
       }
     },
     "/api/v1/receipts": {

@@ -1,0 +1,42 @@
+{
+  "profile": "data-package",
+  "name": "pactverity-ai-agent-evidence-benchmark",
+  "title": "PactVerity AI Agent Evidence Benchmark 2026",
+  "description": "A small, deterministic baseline for reproducing PactVerity assurance-receipt checks. The published runs are first-party; verified external runs remain zero until independently reproduced.",
+  "version": "0.1.0",
+  "created": "2026-08-18",
+  "licenses": [
+    {
+      "name": "MIT",
+      "path": "https://github.com/PactVerityHQ/pactverity/blob/main/LICENSE"
+    }
+  ],
+  "homepage": "https://pactverity.com/research",
+  "resources": [
+    {
+      "name": "benchmark-record",
+      "path": "https://pactverity.com/research/ai-agent-evidence-benchmark-v0.1.json",
+      "format": "json",
+      "mediatype": "application/json"
+    },
+    {
+      "name": "scenario-table",
+      "path": "https://pactverity.com/research/ai-agent-evidence-benchmark-v0.1.csv",
+      "format": "csv",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "latest-first-party-run",
+      "path": "https://pactverity.com/research/benchmark-run-2026-08-28.json",
+      "format": "json",
+      "mediatype": "application/json"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "PactVerity",
+      "role": "publisher",
+      "path": "https://pactverity.com"
+    }
+  ]
+}

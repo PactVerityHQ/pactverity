@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "release": "pactverity-developer-release-v0.1.0",
+  "releasedAt": "2026-08-29T20:01:31.000Z",
+  "status": "evaluation",
+  "source": "https://github.com/PactVerityHQ/pactverity",
+  "artifacts": [
+    {
+      "name": "JavaScript SDK and CLI",
+      "url": "https://pactverity.com/media/pactverity-sdk-0.1.0.tgz",
+      "sha256": "96cec9ab74d1f8a085d98fa42613d601b037173f4b1ff42b871533efe74ca495"
+    },
+    {
+      "name": "Python SDK and CLI",
+      "url": "https://pactverity.com/media/pactverity-0.1.0-py3-none-any.whl",
+      "sha256": "b56aebf90a5746dcccd0e506a1c3df61031dcac2ac4342b8276de8a3b1c4995d"
+    },
+    {
+      "name": "MCP server",
+      "url": "https://pactverity.com/media/pactverity-mcp-server-0.1.0.tgz",
+      "sha256": "0a910e4916b560aae3a784983311d65dafdcbccd843adc03cddb6597d1407a8f"
+    }
+  ],
+  "boundaries": [
+    "Release artifacts are provided for evaluation.",
+    "Registry publication, independent review and production hardening are not complete.",
+    "Receipt validity does not prove that caller-supplied evidence is true or complete."
+  ]
+}

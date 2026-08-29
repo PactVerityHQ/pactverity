@@ -58,6 +58,15 @@ export class PactVerityClient {
   verifyReceipt(receipt) {
     return this.request("/api/v1/receipts/verify", { method: "POST", body: receipt });
   }
+
+  publishReceipt(receipt) {
+    return this.request("/api/v1/public-receipts", { method: "POST", body: receipt });
+  }
+
+  getPublicReceipt(digest) {
+    if (!/^[a-f0-9]{64}$/i.test(digest)) throw new TypeError("Receipt digest must be a 64-character hexadecimal SHA-256 value.");
+    return this.request(`/api/v1/public-receipts/${digest.toLowerCase()}`);
+  }
 }
 
 export const createClient = (options) => new PactVerityClient(options);

@@ -76,19 +76,18 @@ export function ReceiptRescueGame() {
   const [finished, setFinished] = useState(false);
   const [best, setBest] = useState(0);
   const [shareStatus, setShareStatus] = useState("");
-  const [startedAt, setStartedAt] = useState(() => Date.now());
   const round = rounds[index];
 
   useEffect(() => {
     try {
       const stored = Number(window.localStorage.getItem("pactverity-receipt-rescue-best") || 0);
-      if (Number.isFinite(stored)) setBest(stored);
+      if (Number.isFinite(stored)) window.setTimeout(() => setBest(stored), 0);
     } catch {
       // The game remains fully playable when a mobile browser blocks storage.
     }
     const challenge = new URLSearchParams(window.location.search).get("challenge");
     const challengeIndex = rounds.findIndex((item) => item.id === challenge);
-    if (challengeIndex >= 0) setIndex(challengeIndex);
+    if (challengeIndex >= 0) window.setTimeout(() => setIndex(challengeIndex), 0);
   }, []);
 
   const progress = useMemo(() => `${Math.min(index + 1, rounds.length)} / ${rounds.length}`, [index]);
@@ -97,8 +96,7 @@ export function ReceiptRescueGame() {
     if (choice) return;
     setChoice(value);
     if (value === round.expected) {
-      const speedBonus = Math.max(0, 300 - Math.floor((Date.now() - startedAt) / 100));
-      setScore((current) => current + 700 + speedBonus + streak * 75);
+      setScore((current) => current + 700 + streak * 75);
       setStreak((current) => current + 1);
     } else {
       setStreak(0);
@@ -121,13 +119,12 @@ export function ReceiptRescueGame() {
     }
     setIndex((current) => current + 1);
     setChoice(null);
-    setStartedAt(Date.now());
     const nextRound = rounds[index + 1];
     window.history.replaceState(null, "", `/receipt-rescue?challenge=${encodeURIComponent(nextRound.id)}`);
   }
 
   function restart() {
-    setIndex(0); setScore(0); setStreak(0); setChoice(null); setFinished(false); setShareStatus(""); setStartedAt(Date.now());
+    setIndex(0); setScore(0); setStreak(0); setChoice(null); setFinished(false); setShareStatus("");
     window.history.replaceState(null, "", "/receipt-rescue?challenge=hash-mismatch");
   }
 

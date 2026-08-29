@@ -18,6 +18,7 @@ export function GET() {
       circulatingSupplyNumber: "/api/v1/token-supply/circulating",
       programmeStatus: "/api/v1/programme-status",
       publicReceiptActivity: "/api/v1/public-receipts",
+      publicReceiptSummary: "/api/v1/public-receipts/{sha256Digest}",
       openApi: "/specs/pactverity-openapi-v1.json",
     },
     custody: "none",

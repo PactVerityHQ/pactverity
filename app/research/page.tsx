@@ -28,6 +28,7 @@ const dataset = {
     { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: absoluteUrl("/research/ai-agent-evidence-benchmark-v0.1.csv") },
     { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/research/benchmark-run-2026-08-22.json") },
     { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/research/benchmark-run-2026-08-28.json") },
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/research/datapackage.json") },
   ],
 };
 
@@ -41,7 +42,7 @@ export default function ResearchPage() {
       <div className="content-grid-3">
         <article className="content-card highlight"><div className="card-kicker"><span>JSON</span><span>Machine-readable</span></div><h3>Complete benchmark record</h3><p>Scenario descriptions, expected check states, criteria, supplied observations and explicit limitations.</p><a className="text-link" href="/research/ai-agent-evidence-benchmark-v0.1.json" download>Download JSON <span aria-hidden="true">↓</span></a></article>
         <article className="content-card blue"><div className="card-kicker"><span>CSV</span><span>Analysis-ready</span></div><h3>Scenario comparison table</h3><p>A flat version for spreadsheets, notebooks, data catalogues and reproducibility reports.</p><a className="text-link" href="/research/ai-agent-evidence-benchmark-v0.1.csv" download>Download CSV <span aria-hidden="true">↓</span></a></article>
-        <article className="content-card"><div className="card-kicker"><span>CFF</span><span>Citation</span></div><h3>Stable attribution record</h3><p>Dataset title, version, release date, repository and licence in Citation File Format.</p><a className="text-link" href="/research/CITATION.cff" download>Download citation file <span aria-hidden="true">↓</span></a></article>
+        <article className="content-card"><div className="card-kicker"><span>CFF + Data Package</span><span>Citation</span></div><h3>Stable attribution record</h3><p>Dataset title, version, release date, repository, licence, schema and file hashes in standard machine-readable formats.</p><a className="text-link" href="/research/CITATION.cff" download>Download citation file <span aria-hidden="true">↓</span></a><br /><a className="text-link" href="/research/datapackage.json">Inspect data package <span aria-hidden="true">→</span></a></article>
       </div>
     </section>
     <section className="content-section shell">

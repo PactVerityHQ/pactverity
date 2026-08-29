@@ -26,7 +26,11 @@ class PactVerityClient:
             f"{self.base_url}{path}",
             data=data,
             method="GET" if payload is None else "POST",
-            headers={} if data is None else {"Content-Type": "application/json"},
+            headers={
+                "Accept": "application/json",
+                "User-Agent": "pactverity-python/0.1.0",
+                **({} if data is None else {"Content-Type": "application/json"}),
+            },
         )
         try:
             with urlopen(request, timeout=self.timeout) as response:
@@ -51,3 +55,12 @@ class PactVerityClient:
 
     def verify_receipt(self, receipt: dict[str, Any]) -> Any:
         return self._request("/api/v1/receipts/verify", receipt)
+
+    def publish_receipt(self, receipt: dict[str, Any]) -> Any:
+        return self._request("/api/v1/public-receipts", receipt)
+
+    def get_public_receipt(self, digest: str) -> Any:
+        normalized = digest.strip().lower()
+        if len(normalized) != 64 or any(character not in "0123456789abcdef" for character in normalized):
+            raise ValueError("Receipt digest must be a 64-character hexadecimal SHA-256 value.")
+        return self._request(f"/api/v1/public-receipts/{normalized}")

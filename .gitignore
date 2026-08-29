@@ -42,6 +42,11 @@ next-env.d.ts
 /outputs/
 /work/
 
+# nested package and build output
+**/node_modules/
+sdk/python/build/
+sdk/python/src/*.egg-info/
+
 # python
 __pycache__/
 *.py[cod]
