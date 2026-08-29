@@ -1,0 +1,31 @@
+{
+  "schema": "pactverity.liquidity-policy.v1",
+  "mint": "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+  "pool": "LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt",
+  "decidedAt": "2026-08-29T11:39:57.688Z",
+  "decision": "do-not-deepen-now",
+  "nextReviewNotBefore": "2026-09-05",
+  "reason": "Current organic activity is low, third-party identity remains inconsistent and no independently verified Receipt Challenge entry is public. Adding founder capital now would reduce slippage but would not establish durable demand or product adoption.",
+  "baseline": {
+    "dexScreenerLiquidityUsd": 2529.32,
+    "displayedMarketCapUsd": 39724,
+    "jupiterOrganicScore": 0,
+    "jupiterOrganicScoreLabel": "low",
+    "jupiterIndexedHolders": 33,
+    "verifiedReceiptChallengeEntries": 0,
+    "jupiterIdentity": "PactLayer / PACT legacy cache"
+  },
+  "reassessmentGates": [
+    "Jupiter publicly returns PactVerity / PVTY for the unchanged mint.",
+    "Two consecutive weekly snapshots show an Organic Score label above low without paid, coordinated or self-trading activity.",
+    "At least three external Receipt Challenge entries are independently reproduced and published.",
+    "Any proposed deposit states the exact assets, post-deposit ownership, withdrawal control and effect on LP custody before signing."
+  ],
+  "prohibitedPurpose": [
+    "moving price or market capitalization",
+    "manufacturing volume or rankings",
+    "absorbing sales to imply demand",
+    "coordinating timed buys or self-trades"
+  ],
+  "executionBoundary": "This policy does not authorize a wallet transaction. Any future liquidity deposit requires a separate proposal and the disclosed 2-of-3 vault approvals."
+}

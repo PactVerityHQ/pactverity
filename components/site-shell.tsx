@@ -19,6 +19,7 @@ const mobileNavItems = [
   ["Verification hub", "/insights/ai-agent-verification"],
   ["Receipt Rescue", "/receipt-rescue"],
   ["Receipt Challenge", "/receipt-challenge"],
+  ["Developer adoption", "/developer-adoption"],
   ["Public activity", "/activity"],
   ["Use cases", "/use-cases"],
   ["Token", "/token"],
@@ -152,6 +153,7 @@ export function SiteFooter() {
             <Link href="/token-verification">Token verification</Link>
             <Link href="/phantom-readiness">Phantom readiness</Link>
             <Link href="/receipt-challenge">Receipt Challenge</Link>
+            <Link href="/developer-adoption">Developer adoption</Link>
             <Link href="/updates">Updates</Link>
             <Link href="/media">Media kit</Link>
             <Link href="/contact">Contact</Link>

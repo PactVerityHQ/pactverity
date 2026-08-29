@@ -1,0 +1,127 @@
+{
+  "schema": "pactverity.token-control-register.v1",
+  "network": "solana-mainnet",
+  "mint": "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+  "verifiedAt": "2026-08-29T11:39:57.688Z",
+  "verifiedSlotRange": {
+    "from": 442597321,
+    "to": 442597405
+  },
+  "supplyPvty": "50000000",
+  "originalOwnerTokenAccount": {
+    "address": "B9RmyGL2Q4YdknWbuJTq6RnbVaLzB9gxxEtmETWc4PgD",
+    "owner": "6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck",
+    "balancePvty": "0"
+  },
+  "founderVesting": {
+    "allocationPvty": "6250000",
+    "streamflowFeePvty": "11875",
+    "contract": "J8VceGdPyQ8rjs6vEfqGdZfvRHsD5VoQi6aEuu9FJ9AR",
+    "contractProgram": "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m",
+    "escrowTokenAccount": "DLMpBckSFRnYHo6guVMktV5YgSffwghFbbUuCqhb7xWp",
+    "escrowBalancePvty": "6261875",
+    "fundingSignature": "2afHEkHkcgrfkX6SDAQ2LP2QmJ9RhgW8mGJW2FkXQNhH5SuhFm4VeJSsRV3t5eXLimDKqceS8D2BQj63LW3wHegc",
+    "fundingSlot": 442373643,
+    "fundingStatus": "finalized",
+    "cliffEnds": "2027-08-28",
+    "vestingEnds": "2030-08-26",
+    "cancelable": false,
+    "transferable": false
+  },
+  "treasuries": [
+    {
+      "label": "Development and security",
+      "vault": "2HUdPqQKp5nHaZktodeN4pZoXkHnUgV496onQA2MniHD",
+      "multisig": "HoYG4aZahY7CbE6qwQdcZEJHGGFStWgUp7Cgcq1CKV7m",
+      "multisigProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+      "threshold": 2,
+      "members": 3,
+      "tokenAccount": "3Maa7TCuLZmL2JYyXi1KUcjsK5HfvraNvb6YezRbt54z",
+      "balancePvty": "11250000",
+      "transferSignature": "FP4pYGQBpnFo1ydqbmYha9ydY1C6vBSj8wv1jQas4rXTeB5FHxm6dx8yTH4znVdes1yNiJX5ftxp6E6iXYojnDk",
+      "transferSlot": 442375912,
+      "transferStatus": "finalized"
+    },
+    {
+      "label": "Ecosystem and builders",
+      "vault": "A7CqL3pB8NogjGavXmTfo7oKKBQ496xcr6nhojHxzz23",
+      "multisig": "EVcuJYkGvJzaTePcLH4MkQJ2uoApBSVgMZdxuV5E8yrK",
+      "multisigProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+      "threshold": 2,
+      "members": 3,
+      "tokenAccount": "DEcMzUdZa5qzmbjsh8QeCgFLQw86N1fd4RcNmFgGPmBm",
+      "balancePvty": "12500000",
+      "transferSignature": "4cQHh6Qc7RR9ZzTMZpor8TX9YHbsQJzSucwipi23uoBkzWjbnLPjUWRybULwmNKMiovBUMxPQBeJfnkCEVper4Wm",
+      "transferSlot": 442376064,
+      "transferStatus": "finalized"
+    },
+    {
+      "label": "Community incentives",
+      "vault": "DZr6CtHUEagXcFAo5enJQUyqjYFQYd5qVvJpWop3ytDa",
+      "multisig": "66eooiCeGAzXSEkaAtSz7eS7XhumQ1GD24rBZPuNSMiu",
+      "multisigProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+      "threshold": 2,
+      "members": 3,
+      "tokenAccount": "FL3856xj4AWRuVQPpdq6hi9vLM5FxE4pb9dHF5zi8n4p",
+      "balancePvty": "7500000",
+      "transferSignature": "5Kq1qVejsc866ETytzRhrahrtE4VnZpuguzY31zhh2aJkr94fWiXGzgU7xUQfw1qTrDykivkd1vcZCa3Fnjo9sFz",
+      "transferSlot": 442376180,
+      "transferStatus": "finalized"
+    },
+    {
+      "label": "Liquidity",
+      "vault": "DM2vEUj9U12oYKMsBSdpQ3sFzetgDetatj9w2ydaJuP",
+      "multisig": "9dybWpAdDHVAajrD1BBeU8Yj6hPsGXPFU7Uu93a5AFPS",
+      "multisigProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+      "threshold": 2,
+      "members": 3,
+      "tokenAccount": "DHrTzqppyBJkofFZZAe98qfdaBJzsnzVXQetMcyBz6Qy",
+      "balancePvty": "0",
+      "transferSignature": "s4e31NLjzABhcW3rgQpDS41WahKu8Lkx6pNLT15xhTS15ZadyaVEGYhBi4rTeQbbS1sAsmRd17Fycuab2SZqT14",
+      "transferSlot": 442376308,
+      "transferStatus": "finalized"
+    },
+    {
+      "label": "Operations and reserve",
+      "vault": "hCxpNjigQsEsU1DHzgmZnxAScKs3niiLS9pMjsjdvg7",
+      "multisig": "ByXtdy6C4i8dP1swJ3usu2nCrphy2E6ywjoPkh6KSavH",
+      "multisigProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+      "threshold": 2,
+      "members": 3,
+      "tokenAccount": "FgMmXiWWr98ktEppWnFAfc5YKTQJfZ8rWaFyPiRvXAfn",
+      "balancePvty": "7488125",
+      "transferSignature": "61EV4hdanFUuQgzaZs3vTmy7Fi7yViP6VcUiCbkutUQzZKQNcFMrefFYtokEmi4k94iVHQt4t5ubAD2nJzzVUagx",
+      "transferSlot": 442376444,
+      "transferStatus": "finalized"
+    }
+  ],
+  "liquidityPosition": {
+    "pool": "LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt",
+    "poolProgram": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+    "poolCreationSignature": "43Nis8QFiJWP89DCGAKy1sXqj55UrAeeEPKpGbBAYihK8fawXZyJnfXfv3M8HdaBtEVkv5ZBPZGjKcmSDRmUjjG2",
+    "poolCreationSlot": 442380440,
+    "poolCreationStatus": "finalized",
+    "poolPvtyTokenAccount": "E2HFkpAF7gc6h9UKvSeKnsphyhf7y9ab8NNw8uFVyBFs",
+    "poolPvtyBalanceAtVerification": "1591810.191688938",
+    "lpMint": "B8Rp4i9o4XkjkKFn4T4cDRzey7wygKNm3YsYXGvkucVp",
+    "lpOwner": "DM2vEUj9U12oYKMsBSdpQ3sFzetgDetatj9w2ydaJuP",
+    "lpTokenAccount": "HfArobHmxiSEEJmkinUSik1jVN41smNhYEDSk5hBpCFm",
+    "lpBalance": "4358.89894344",
+    "lpControl": "held-by-disclosed-2-of-3-squads-vault",
+    "lpLocked": false,
+    "lpBurned": false
+  },
+  "concentrationReconciliation": {
+    "projectControlledNonCirculatingPvty": "45000000",
+    "projectControlledNonCirculatingPercent": "90",
+    "circulatingAllocationPvty": "5000000",
+    "circulatingAllocationPercent": "10",
+    "interpretation": "The five largest disclosed treasury and vesting token accounts account for exactly 90% of supply. The remaining 10% is the declared liquidity allocation and tokens acquired from that pool. Splitting controlled balances across extra wallets would not improve economic distribution and is not used."
+  },
+  "sources": [
+    "https://api.mainnet-beta.solana.com",
+    "https://api.rugcheck.xyz/v1/tokens/8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML/report",
+    "https://api.dexscreener.com/latest/dex/pairs/solana/LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt"
+  ],
+  "evidenceBoundary": "This is a dated public-chain verification snapshot. Balances, pool reserves, market values and third-party classifications can change after the verified time."
+}

@@ -69,7 +69,7 @@ export default function TokenAllocationPage() {
 
     <section className="content-section shell">
       <SectionTitle index="01 / Allocation" title="Every token has a declared on-chain destination." text="Percentages total 100%. The schedule confers no equity, guaranteed return, redemption right or promise of future value." />
-      <p style={{ marginBottom: 24 }}><a className="text-link" href="/token/pvty-allocation-v1.json">Inspect the machine-readable allocation register <span aria-hidden="true">→</span></a></p>
+      <p style={{ marginBottom: 24 }}><a className="text-link" href="/token/pvty-allocation-v1.json">Inspect the machine-readable allocation register <span aria-hidden="true">→</span></a> · <a className="text-link" href="/token/pvty-control-register-2026-08-29.json">Open the independently rechecked control register <span aria-hidden="true">→</span></a></p>
       <table className="data-table responsive-data-table">
         <caption className="sr-only">Implemented PVTY token allocation schedule</caption>
         <thead><tr><th scope="col">Category</th><th scope="col">Share</th><th scope="col">Tokens</th><th scope="col">Implementation</th></tr></thead>
@@ -78,7 +78,7 @@ export default function TokenAllocationPage() {
     </section>
 
     <section className="content-section shell">
-      <SectionTitle index="02 / Treasury register" title="Five purpose-specific vaults use 2-of-3 control." text="Each vault, Squads multisig, PVTY token account and initial transfer is published below. Balances were rechecked after pool execution on 28 August 2026." />
+      <SectionTitle index="02 / Treasury register" title="Five purpose-specific vaults use 2-of-3 control." text="Each vault, Squads multisig, PVTY token account and initial transfer is published below. Balances and program ownership were independently rechecked against Solana mainnet on 29 August 2026." />
       <table className="data-table responsive-data-table">
         <caption className="sr-only">PVTY treasury implementation register</caption>
         <thead><tr><th scope="col">Treasury</th><th scope="col">Current PVTY status</th><th scope="col">Vault and multisig</th><th scope="col">Initial transfer</th></tr></thead>
@@ -89,6 +89,7 @@ export default function TokenAllocationPage() {
           <td data-label="Initial transfer"><a className="text-link" href={explorerTx(treasury.transfer)} target="_blank" rel="noopener noreferrer">Open transaction</a></td>
         </tr>)}</tbody>
       </table>
+      <div className="callout" style={{ marginTop: 28 }}><h3>Concentration reconciled—not disguised</h3><p>The five disclosed treasury and vesting accounts hold exactly 45,000,000 PVTY, or 90% of supply, as non-circulating balances. The remaining 5,000,000 PVTY is the declared circulating liquidity allocation. Creating extra wallets merely to reduce a concentration score would not change economic control and is prohibited by the published market-conduct policy.</p></div>
     </section>
 
     <section className="content-section shell">
@@ -113,6 +114,7 @@ export default function TokenAllocationPage() {
         <tr><th scope="row" data-label="Evidence">Live routing</th><td data-label="Value"><a className="text-link" href="/api/v1/market-status">Open the current Jupiter route check</a></td></tr>
       </tbody></table>
       <StatusBanner tone="dark"><strong>Liquidity risk:</strong><span>The initial pool was founder-funded and shallow. A live route does not guarantee depth, stable pricing, exit capacity or continued liquidity. Review a fresh quote, price impact and minimum received before any transaction.</span></StatusBanner>
+      <div className="callout" style={{ marginTop: 28 }}><h3>Current liquidity decision: do not deepen yet</h3><p>The 29 August 2026 review found low organic activity, unresolved third-party identity metadata and zero independently verified Receipt Challenge entries. Additional founder liquidity could reduce slippage but would not create durable demand, so no additional deposit is recommended now. <a className="text-link" href="/liquidity-policy">Read the decision and reassessment gates <span aria-hidden="true">→</span></a></p></div>
     </section>
 
     <section className="content-section shell">

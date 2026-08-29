@@ -1,6 +1,15 @@
 const CANONICAL_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
 const POOL_ADDRESS = "LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt";
 
+const KNOWN_TOKEN_ACCOUNTS = new Map<string, { label: string; classification: string }>([
+  ["DEcMzUdZa5qzmbjsh8QeCgFLQw86N1fd4RcNmFgGPmBm", { label: "Ecosystem and builders treasury", classification: "project-controlled non-circulating" }],
+  ["3Maa7TCuLZmL2JYyXi1KUcjsK5HfvraNvb6YezRbt54z", { label: "Development and security treasury", classification: "project-controlled non-circulating" }],
+  ["FL3856xj4AWRuVQPpdq6hi9vLM5FxE4pb9dHF5zi8n4p", { label: "Community incentives treasury", classification: "project-controlled non-circulating" }],
+  ["FgMmXiWWr98ktEppWnFAfc5YKTQJfZ8rWaFyPiRvXAfn", { label: "Operations and reserve treasury", classification: "project-controlled non-circulating" }],
+  ["DLMpBckSFRnYHo6guVMktV5YgSffwghFbbUuCqhb7xWp", { label: "Founder Streamflow escrow plus recorded fee", classification: "project-controlled non-circulating" }],
+  ["E2HFkpAF7gc6h9UKvSeKnsphyhf7y9ab8NNw8uFVyBFs", { label: "Raydium pool PVTY reserve", classification: "market pool" }],
+]);
+
 type DexPair = {
   priceUsd?: string;
   liquidity?: { usd?: number };
@@ -79,16 +88,24 @@ export async function getTokenTrustSnapshot() {
 
   const pair = dexBody?.pair ?? dexBody?.pairs?.[0] ?? null;
   const jupiter = jupiterBody?.find((token) => token.name || token.symbol) ?? null;
-  const topHolders = (rugcheck?.topHolders ?? []).slice(0, 10).map((holder, index) => ({
-    rank: index + 1,
-    tokenAccount: holder.address ?? null,
-    owner: holder.owner ?? null,
-    balancePvty: round(holder.uiAmount, 6),
-    supplyPercentage: round(holder.pct, 6),
-  }));
+  const topHolders = (rugcheck?.topHolders ?? []).slice(0, 10).map((holder, index) => {
+    const known = holder.address ? KNOWN_TOKEN_ACCOUNTS.get(holder.address) : null;
+    return {
+      rank: index + 1,
+      tokenAccount: holder.address ?? null,
+      owner: holder.owner ?? null,
+      balancePvty: round(holder.uiAmount, 6),
+      supplyPercentage: round(holder.pct, 6),
+      label: known?.label ?? "Unclassified public account",
+      classification: known?.classification ?? "unclassified",
+    };
+  });
   const top10Percentage = topHolders.length
     ? round(topHolders.reduce((sum, holder) => sum + (holder.supplyPercentage ?? 0), 0), 4)
     : round(jupiter?.audit?.topHoldersPercentage, 4);
+  const controlledNonCirculatingPercentage = round(topHolders
+    .filter((holder) => holder.classification === "project-controlled non-circulating")
+    .reduce((sum, holder) => sum + (holder.supplyPercentage ?? 0), 0), 4);
   const market = rugcheck?.markets?.find((entry) => entry.pubkey === POOL_ADDRESS);
   const rugMismatch = (rugcheck?.risks ?? []).some((risk) => risk.name === "Name Mismatch" || risk.name === "Symbol Mismatch");
   const jupiterAligned = jupiter?.name === "PactVerity" && jupiter?.symbol === "PVTY";
@@ -119,6 +136,8 @@ export async function getTokenTrustSnapshot() {
       tokenAccountCount: rugcheck?.totalHolders ?? null,
       top10Percentage,
       largestHolderPercentage: topHolders[0]?.supplyPercentage ?? null,
+      controlledNonCirculatingPercentage,
+      declaredCirculatingAllocationPercentage: 10,
       topHolders,
       source: rugcheck?.topHolders?.length ? "Rugcheck public token report" : "Jupiter Tokens V2 audit",
     },
@@ -166,7 +185,7 @@ export async function getTokenTrustSnapshot() {
       identity: jupiterAligned && !rugMismatch
         ? "The checked public profiles use the canonical PactVerity / PVTY identity."
         : "At least one third-party index still exposes legacy PactLayer / PACT metadata. The mint is unchanged; the profile cache remains unresolved.",
-      concentration: "Treasury, vesting, pool and public balances are included. High concentration is disclosed and is not presented as broad distribution.",
+      concentration: "The five disclosed treasury and vesting accounts reconcile to 90% non-circulating supply. The remaining 10% is the declared liquidity allocation and tokens acquired from the pool. No extra wallets are created to disguise economic control.",
       organicActivity: "Organic Score and organic volume are third-party heuristics, not proof of safety, buyers, adoption or future demand.",
     },
   };

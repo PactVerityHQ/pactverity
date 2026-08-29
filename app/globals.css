@@ -1096,6 +1096,8 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .challenge-leaderboard { min-width: 0; border: 2px solid var(--ink); background: var(--paper); box-shadow: 10px 10px 0 var(--cobalt); }
 .challenge-leaderboard .activity-stats { grid-template-columns: repeat(3, 1fr); }
 .challenge-leaderboard .activity-stats article:nth-child(3) { border-right: 0; background: var(--lime); }
+.adoption-dashboard { border: 2px solid var(--ink); background: var(--paper); box-shadow: 12px 12px 0 var(--cobalt); }
+.adoption-dashboard .activity-stats article:last-child { background: var(--lime); }
 .challenge-form { position: sticky; top: 22px; box-shadow: 9px 9px 0 var(--lime); }
 .challenge-form h2 { margin: 12px 0 10px; font-size: clamp(32px, 4vw, 48px); line-height: 1; letter-spacing: -.05em; }
 .challenge-form > p:not(.section-index):not(.growth-form-status) { margin: 0 0 24px; color: var(--muted); line-height: 1.6; }
@@ -1112,6 +1114,7 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 
 @media (max-width: 560px) {
   .trust-dashboard, .challenge-leaderboard { box-shadow: 7px 7px 0 var(--cobalt); }
+  .adoption-dashboard { box-shadow: 7px 7px 0 var(--cobalt); }
   .trust-stats { grid-template-columns: minmax(0, 1fr); }
   .trust-stats article, .trust-stats article:nth-child(even), .trust-stats article:nth-child(4n), .trust-stats article:nth-last-child(-n+2) { border-right: 0; border-bottom: 1px solid var(--ink); }
   .trust-stats article:last-child { border-bottom: 0; }
