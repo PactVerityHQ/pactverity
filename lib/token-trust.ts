@@ -147,7 +147,9 @@ export async function getTokenTrustSnapshot() {
       valuationUsd,
       liquidityToValuationPercentage: liquidityUsd && valuationUsd ? round((liquidityUsd / valuationUsd) * 100, 2) : null,
       lpLockedPercentage: round(market?.lp?.lpLockedPct, 8),
-      lpControl: "LP tokens are held by the disclosed 2-of-3 Liquidity Squads vault; they are not burned or time-locked.",
+      lpControl: typeof market?.lp?.lpLockedPct === "number" && market.lp.lpLockedPct > 0
+        ? `${round(market.lp.lpLockedPct, 8)}% of Raydium LP supply is reported locked through the disclosed Streamflow escrow until 29 August 2027 at 18:00 UTC.`
+        : "No current third-party LP-lock percentage was returned; verify the Streamflow escrow and finalized lock transaction directly.",
       source: "DexScreener pair API and Rugcheck public token report",
     },
     activity: {

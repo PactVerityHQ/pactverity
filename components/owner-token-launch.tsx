@@ -93,6 +93,10 @@ type LaunchRecord = {
   metadataSignature?: string;
   metadataBlockhash?: string;
   metadataLastValidBlockHeight?: string;
+  immutabilityAttemptedAt?: number;
+  immutabilitySignature?: string;
+  immutabilityBlockhash?: string;
+  immutabilityLastValidBlockHeight?: string;
 };
 
 type ChainState =
@@ -101,7 +105,7 @@ type ChainState =
   | { phase: "prefunded"; mint: string; lamports: bigint }
   | { phase: "ready"; mint: string; treasuryAta: string; freezeAuthorityActive: boolean }
   | { phase: "metadata-migration"; mint: string; treasuryAta: string; currentName: string; currentSymbol: string }
-  | { phase: "verified"; mint: string; treasuryAta: string }
+  | { phase: "verified"; mint: string; treasuryAta: string; metadataMutable: boolean }
   | { phase: "invalid"; mint: string; reason: string };
 
 function createPactVerityClient() {
@@ -150,6 +154,10 @@ function parseRecord(): LaunchRecord | null {
       metadataSignature: typeof value.metadataSignature === "string" ? value.metadataSignature : undefined,
       metadataBlockhash: typeof value.metadataBlockhash === "string" ? value.metadataBlockhash : undefined,
       metadataLastValidBlockHeight: typeof value.metadataLastValidBlockHeight === "string" ? value.metadataLastValidBlockHeight : undefined,
+      immutabilityAttemptedAt: typeof value.immutabilityAttemptedAt === "number" ? value.immutabilityAttemptedAt : undefined,
+      immutabilitySignature: typeof value.immutabilitySignature === "string" ? value.immutabilitySignature : undefined,
+      immutabilityBlockhash: typeof value.immutabilityBlockhash === "string" ? value.immutabilityBlockhash : undefined,
+      immutabilityLastValidBlockHeight: typeof value.immutabilityLastValidBlockHeight === "string" ? value.immutabilityLastValidBlockHeight : undefined,
     };
   } catch {
     return null;
@@ -240,7 +248,6 @@ async function inspectMint(client: PactVerityClient, mintValue: string): Promise
     String(metadata.updateAuthority) !== TOKEN_CONFIG.ownerWallet ||
     metadata.sellerFeeBasisPoints !== 0 ||
     metadata.primarySaleHappened ||
-    !metadata.isMutable ||
     metadata.creators.__option !== "None" ||
     (metadata.tokenStandard.__option === "Some" && metadata.tokenStandard.value !== TokenStandard.Fungible)
   ) {
@@ -316,6 +323,9 @@ async function inspectMint(client: PactVerityClient, mintValue: string): Promise
     currentSymbol !== TOKEN_CONFIG.symbol ||
     cleanMetadataText(metadata.uri) !== TOKEN_CONFIG.metadataUri
   ) {
+    if (!metadata.isMutable) {
+      return { phase: "invalid", mint: mintValue, reason: "PVTY metadata is immutable but does not match the published canonical identity." };
+    }
     return {
       phase: "metadata-migration",
       mint: mintValue,
@@ -324,7 +334,7 @@ async function inspectMint(client: PactVerityClient, mintValue: string): Promise
       currentSymbol,
     };
   }
-  return { phase: "verified", mint: mintValue, treasuryAta: String(treasuryAta) };
+  return { phase: "verified", mint: mintValue, treasuryAta: String(treasuryAta), metadataMutable: metadata.isMutable };
 }
 
 async function waitForChainPhase(
@@ -341,7 +351,7 @@ async function waitForChainPhase(
   return latest;
 }
 
-type AttemptKind = "create" | "finalize" | "metadata";
+type AttemptKind = "create" | "finalize" | "metadata" | "immutability";
 
 function attemptLifetime(record: LaunchRecord, kind: AttemptKind) {
   return kind === "create"
@@ -356,11 +366,17 @@ function attemptLifetime(record: LaunchRecord, kind: AttemptKind) {
         savedBlockhash: record.finalizeBlockhash,
         savedLastValidBlockHeight: record.finalizeLastValidBlockHeight,
       }
-      : {
-        savedSignature: record.metadataSignature,
-        savedBlockhash: record.metadataBlockhash,
-        savedLastValidBlockHeight: record.metadataLastValidBlockHeight,
-      };
+      : kind === "metadata"
+        ? {
+            savedSignature: record.metadataSignature,
+            savedBlockhash: record.metadataBlockhash,
+            savedLastValidBlockHeight: record.metadataLastValidBlockHeight,
+          }
+        : {
+            savedSignature: record.immutabilitySignature,
+            savedBlockhash: record.immutabilityBlockhash,
+            savedLastValidBlockHeight: record.immutabilityLastValidBlockHeight,
+          };
 }
 
 async function assertAttemptMayRetry(client: PactVerityClient, record: LaunchRecord, kind: AttemptKind) {
@@ -456,6 +472,7 @@ export function OwnerTokenLaunch() {
   const [status, setStatus] = useState("Connect the authorised owner wallet to begin.");
   const [busy, setBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [immutabilityConfirmed, setImmutabilityConfirmed] = useState(false);
 
   const connectedWallet = connected ? String(connected.account.address) : null;
   const ownerConnected = connectedWallet === TOKEN_CONFIG.ownerWallet && connected?.signer !== null;
@@ -953,6 +970,92 @@ export function OwnerTokenLaunch() {
     }
   }
 
+  async function finaliseMetadataImmutability() {
+    if (!ownerConnected || !connected?.signer) {
+      setStatus("Connect the authorised signing wallet first.");
+      return;
+    }
+    if (!immutabilityConfirmed) {
+      setStatus("Confirm that the canonical metadata fields and URL are final before continuing.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const inspected = await inspectMint(client, CANONICAL_MINT);
+      setChainState(inspected);
+      if (inspected.phase !== "verified") {
+        throw new Error(inspected.phase === "invalid" ? inspected.reason : "Canonical metadata must be verified before it can be made immutable.");
+      }
+      if (!inspected.metadataMutable) {
+        setStatus("Verified from Solana: PVTY metadata is already immutable. No transaction was submitted.");
+        return;
+      }
+      await assertAttemptMayRetry(client, record, "immutability");
+      const ownerSigner = connected.signer as TransactionSigner;
+      const metadataAuthorityMeta: AccountSignerMeta = {
+        address: ownerSigner.address,
+        role: AccountRole.READONLY_SIGNER,
+        signer: ownerSigner,
+      };
+      const metadataInstruction: Instruction = {
+        programAddress: METADATA_PROGRAM_ADDRESS,
+        accounts: [
+          { address: address(CANONICAL_METADATA), role: AccountRole.WRITABLE },
+          metadataAuthorityMeta,
+        ],
+        data: getUpdateMetadataAccountV2InstructionDataSerializer().serialize({
+          data: {
+            name: TOKEN_CONFIG.name,
+            symbol: TOKEN_CONFIG.symbol,
+            uri: TOKEN_CONFIG.metadataUri,
+            sellerFeeBasisPoints: 0,
+            creators: null,
+            collection: null,
+            uses: null,
+          },
+          newUpdateAuthority: null,
+          primarySaleHappened: null,
+          isMutable: false,
+        }),
+      };
+      const attempting: LaunchRecord = { ...record, immutabilityAttemptedAt: Date.now() };
+      saveRecord(attempting);
+      setRecord(attempting);
+      setStatus("Awaiting Phantom approval to make the verified PactVerity / PVTY metadata permanently immutable. This cannot be reversed.");
+      let signedAttempt = attempting;
+      const transactionSignature = await signSendTracked(client, ownerSigner, [metadataInstruction], (tracked) => {
+        signedAttempt = {
+          ...attempting,
+          immutabilitySignature: tracked.signature,
+          immutabilityBlockhash: tracked.blockhash,
+          immutabilityLastValidBlockHeight: tracked.lastValidBlockHeight,
+        };
+        saveRecord(signedAttempt);
+        setRecord(signedAttempt);
+      });
+      const sent = { ...signedAttempt, immutabilitySignature: transactionSignature };
+      saveRecord(sent);
+      setRecord(sent);
+      setStatus("Metadata finalisation confirmed. Waiting for finalized Solana verification…");
+      const deadline = Date.now() + 50_000;
+      let verifiedState = await inspectMint(client, CANONICAL_MINT);
+      while (Date.now() < deadline && (verifiedState.phase !== "verified" || verifiedState.metadataMutable)) {
+        if (verifiedState.phase === "invalid") break;
+        await new Promise((resolve) => window.setTimeout(resolve, 2_000));
+        verifiedState = await inspectMint(client, CANONICAL_MINT);
+      }
+      setChainState(verifiedState);
+      if (verifiedState.phase !== "verified" || verifiedState.metadataMutable) {
+        throw new Error(verifiedState.phase === "invalid" ? verifiedState.reason : "The immutability transaction is not finalized yet. Use Reconcile before retrying.");
+      }
+      setStatus("Verified from Solana: PactVerity / PVTY metadata is permanently immutable.");
+    } catch (error) {
+      setStatus(errorMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const displayedStatus = connectAction.error
     ? errorMessage(connectAction.error)
     : connectedWallet && !ownerConnected
@@ -979,7 +1082,7 @@ export function OwnerTokenLaunch() {
         <div><dt>Token program</dt><dd>Original SPL Token Program</dd></div>
         <div><dt>Freeze authority</dt><dd>Removed before tokens circulate</dd></div>
         <div><dt>Mint authority</dt><dd>Permanently removed after minting</dd></div>
-        <div><dt>Metadata authority</dt><dd>Published owner wallet; retained for corrections</dd></div>
+        <div><dt>Metadata authority</dt><dd>Published owner wallet until permanent metadata finalisation</dd></div>
         <div><dt>Owner wallet</dt><dd className="wallet-value">{TOKEN_CONFIG.ownerWallet}</dd></div>
         <div><dt>Canonical mint</dt><dd className="wallet-value">{CANONICAL_MINT}</dd></div>
         <div><dt>Immutable legacy derivation seed</dt><dd>{TOKEN_CONFIG.canonicalMintSeed}</dd></div>
@@ -991,6 +1094,7 @@ export function OwnerTokenLaunch() {
         {record.createSignature ? <small>Create transaction: {record.createSignature}</small> : null}
         {record.finalizeSignature ? <small>Final transaction: {record.finalizeSignature}</small> : null}
         {record.metadataSignature ? <small>Metadata transaction: {record.metadataSignature}</small> : null}
+        {record.immutabilitySignature ? <small>Metadata immutability transaction: {record.immutabilitySignature}</small> : null}
         <div>
           <button className="button button-secondary" type="button" onClick={() => downloadRecoveryRecord(record)}>
             Download public recovery file
@@ -1074,10 +1178,22 @@ export function OwnerTokenLaunch() {
           <span>Verified from finalized Solana state</span>
           <strong>{record.mint}</strong>
           <small>Treasury token account: {chainState.treasuryAta}</small>
+          <small>Metadata: {chainState.metadataMutable ? "canonical but still mutable" : "canonical and permanently immutable"}</small>
           <div>
             <a href={`${EXPLORER}/address/${record.mint}`} target="_blank" rel="noopener noreferrer">Open mint in Solana Explorer <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
             {record.finalizeSignature ? <a href={`${EXPLORER}/tx/${record.finalizeSignature}`} target="_blank" rel="noopener noreferrer">Open final transaction <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a> : null}
           </div>
+          {chainState.metadataMutable ? <div className="launch-gate" style={{ marginTop: 24 }}>
+            <strong>Permanent metadata finalisation available</strong>
+            <p>This transaction preserves PactVerity / PVTY and the published PactVerity metadata URL, then permanently disables all future on-chain metadata changes. It cannot be reversed.</p>
+            <label className="launch-confirm">
+              <input type="checkbox" checked={immutabilityConfirmed} onChange={(event) => setImmutabilityConfirmed(event.target.checked)} />
+              <span>I have verified the name, symbol and metadata URL and understand that metadata immutability is permanent.</span>
+            </label>
+            <button className="button button-primary launch-button" type="button" onClick={() => void finaliseMetadataImmutability()} disabled={busy || !ownerConnected || !immutabilityConfirmed}>
+              {busy ? "Finalising metadata…" : "Make metadata permanently immutable"}
+            </button>
+          </div> : null}
         </div>
       ) : chainState.phase !== "metadata-migration" ? (
         <>

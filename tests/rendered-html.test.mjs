@@ -170,7 +170,7 @@ async function makeSignedCeremony(options = {}) {
       },
       newUpdateAuthority: null,
       primarySaleHappened: null,
-      isMutable: true,
+      isMutable: options.metadataMutable ?? true,
     }),
   }];
   const finalInstructions = [
@@ -641,6 +641,8 @@ test("pins the irreversible mint and recovery invariants in source", async () =>
   assert.match(ownerSource, /isBlockhashValid/);
   assert.match(ownerSource, /lastValidBlockHeight/);
   assert.match(ownerSource, /isRecoverablePrefundedSystemAccount/);
+  assert.match(ownerSource, /Make metadata permanently immutable/);
+  assert.match(ownerSource, /isMutable:\s*false/);
   assert.equal(packageJson.dependencies.react, "19.2.8");
   assert.equal(packageJson.dependencies["react-dom"], "19.2.8");
   assert.equal(packageJson.devDependencies["react-server-dom-webpack"], "19.2.8");
@@ -712,6 +714,9 @@ test("cryptographically permits only the exact signed PVTY mint ceremony", async
   await assert.doesNotReject(assertOwnerMintTransaction(valid.create, valid.spec));
   await assert.doesNotReject(assertOwnerMintTransaction(valid.finalise, valid.spec));
   await assert.doesNotReject(assertOwnerMintTransaction(valid.metadataUpdate, valid.spec));
+
+  const immutableMetadata = await makeSignedCeremony({ metadataMutable: false });
+  await assert.doesNotReject(assertOwnerMintTransaction(immutableMetadata.metadataUpdate, immutableMetadata.spec));
 
   const wrongBrand = await makeSignedCeremony({ updatedName: "Impostor Token" });
   await assert.rejects(

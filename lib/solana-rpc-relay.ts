@@ -703,6 +703,10 @@ function assertData(actual: Uint8Array, expected: ArrayLike<number>, label: stri
   }
 }
 
+function dataMatches(actual: Uint8Array, expected: ArrayLike<number>) {
+  return actual.length === expected.length && actual.every((byte, index) => byte === expected[index]);
+}
+
 function assertOwnerRole(message: ReturnType<typeof decompileTransactionMessage>, spec: PvtyRelaySpec) {
   for (const instruction of message.instructions) {
     for (const account of instruction.accounts ?? []) {
@@ -916,9 +920,8 @@ function assertMetadataUpdate(instruction: CeremonyInstruction, spec: PvtyRelayS
   ) {
     throw new OwnerRpcInputError(403, "Metadata update account roles do not match the PVTY specification.");
   }
-  assertData(
-    instruction.data,
-    getUpdateMetadataAccountV2InstructionDataSerializer().serialize({
+  const serializer = getUpdateMetadataAccountV2InstructionDataSerializer();
+  const expectedMutable = serializer.serialize({
       data: {
         name: TOKEN_CONFIG.name,
         symbol: TOKEN_CONFIG.symbol,
@@ -931,9 +934,24 @@ function assertMetadataUpdate(instruction: CeremonyInstruction, spec: PvtyRelayS
       newUpdateAuthority: null,
       primarySaleHappened: null,
       isMutable: true,
-    }),
-    "Metaplex metadata update",
-  );
+    });
+  const expectedImmutable = serializer.serialize({
+    data: {
+      name: TOKEN_CONFIG.name,
+      symbol: TOKEN_CONFIG.symbol,
+      uri: TOKEN_CONFIG.metadataUri,
+      sellerFeeBasisPoints: 0,
+      creators: null,
+      collection: null,
+      uses: null,
+    },
+    newUpdateAuthority: null,
+    primarySaleHappened: null,
+    isMutable: false,
+  });
+  if (!dataMatches(instruction.data, expectedMutable) && !dataMatches(instruction.data, expectedImmutable)) {
+    throw new OwnerRpcInputError(403, "Metaplex metadata update data does not match the PVTY specification.");
+  }
 }
 
 function assertCeremonyInstructions(rawInstructions: readonly Instruction[], spec: PvtyRelaySpec) {
