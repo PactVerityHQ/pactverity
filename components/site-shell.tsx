@@ -3,8 +3,6 @@ import { SocialIcon } from "./social-icon";
 import { MobileNavigation } from "./mobile-navigation";
 
 const CANONICAL_MINT = "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML";
-const OFFICIAL_INSTAGRAM_PROFILE = "https://www.instagram.com/pactverityhq/";
-const OFFICIAL_FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61593334054073";
 const OFFICIAL_YOUTUBE_CHANNEL = "https://www.youtube.com/@PactVerityHQ";
 const OFFICIAL_TELEGRAM_COMMUNITY = "https://t.me/PactVerityCommunity";
 const OFFICIAL_REDDIT_PROFILE = "https://www.reddit.com/user/PactVerityHQ/";
@@ -20,6 +18,7 @@ const mobileNavItems = [
   ["Proof Programme", "/proof-programme"],
   ["Verification hub", "/insights/ai-agent-verification"],
   ["Receipt Rescue", "/receipt-rescue"],
+  ["Receipt Challenge", "/receipt-challenge"],
   ["Public activity", "/activity"],
   ["Use cases", "/use-cases"],
   ["Token", "/token"],
@@ -37,6 +36,8 @@ const mobileNavItems = [
   ["Community", "/community"],
   ["Watch", "/watch"],
   ["Transparency", "/transparency"],
+  ["Token verification", "/token-verification"],
+  ["Phantom readiness", "/phantom-readiness"],
   ["Insights", "/insights"],
   ["Updates", "/updates"],
   ["Media", "/media"],
@@ -148,6 +149,9 @@ export function SiteFooter() {
             <Link href="/community">Community</Link>
             <Link href="/watch">Watch</Link>
             <Link href="/transparency">Transparency</Link>
+            <Link href="/token-verification">Token verification</Link>
+            <Link href="/phantom-readiness">Phantom readiness</Link>
+            <Link href="/receipt-challenge">Receipt Challenge</Link>
             <Link href="/updates">Updates</Link>
             <Link href="/media">Media kit</Link>
             <Link href="/contact">Contact</Link>
@@ -160,12 +164,6 @@ export function SiteFooter() {
           </div>
           <div>
             <p>Official channels</p>
-            <a className="social-link" href={OFFICIAL_INSTAGRAM_PROFILE} target="_blank" rel="me noopener noreferrer">
-              <SocialIcon platform="instagram" /> Instagram · @pactverityhq <span aria-hidden="true">↗</span>
-            </a>
-            <a className="social-link" href={OFFICIAL_FACEBOOK_PAGE} target="_blank" rel="me noopener noreferrer">
-              <SocialIcon platform="facebook" /> Facebook · PactVerity <span aria-hidden="true">↗</span>
-            </a>
             <a className="social-link" href={OFFICIAL_YOUTUBE_CHANNEL} target="_blank" rel="me noopener noreferrer">
               <SocialIcon platform="youtube" /> YouTube &middot; @PactVerityHQ <span aria-hidden="true">&#8599;</span>
             </a>

@@ -52,3 +52,24 @@ export const partnershipInquiries = sqliteTable("partnership_inquiries", {
   index("partnership_inquiries_submitted_at_idx").on(table.submittedAt),
   index("partnership_inquiries_status_idx").on(table.status),
 ]);
+
+export const receiptChallengeSubmissions = sqliteTable("receipt_challenge_submissions", {
+  id: text("id").primaryKey(),
+  displayName: text("display_name").notNull(),
+  email: text("email").notNull(),
+  projectName: text("project_name").notNull(),
+  publicUrl: text("public_url").notNull(),
+  evidenceUrl: text("evidence_url").notNull(),
+  track: text("track").notNull(),
+  environment: text("environment").notNull(),
+  reproductionCommand: text("reproduction_command").notNull(),
+  receiptHash: text("receipt_hash").notNull(),
+  resultSummary: text("result_summary").notNull(),
+  status: text("status").notNull(),
+  consentVersion: text("consent_version").notNull(),
+  submittedAt: text("submitted_at").notNull(),
+  verifiedAt: text("verified_at"),
+}, (table) => [
+  index("receipt_challenge_submissions_status_submitted_idx").on(table.status, table.submittedAt),
+  index("receipt_challenge_submissions_receipt_hash_idx").on(table.receiptHash),
+]);

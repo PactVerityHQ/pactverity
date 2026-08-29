@@ -39,8 +39,6 @@ export const organizationStructuredData = {
     "cryptographic assurance receipts",
   ],
   sameAs: [
-    "https://www.instagram.com/pactverityhq/",
-    "https://www.facebook.com/profile.php?id=61593334054073",
     "https://www.youtube.com/@PactVerityHQ",
     "https://t.me/PactVerityCommunity",
     "https://www.reddit.com/user/PactVerityHQ/",

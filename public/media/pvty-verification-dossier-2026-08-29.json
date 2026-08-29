@@ -1,0 +1,53 @@
+{
+  "schema": "pactverity.token-verification-dossier.v1",
+  "published_at": "2026-08-29T10:00:00Z",
+  "identity": {
+    "name": "PactVerity",
+    "symbol": "PVTY",
+    "network": "Solana mainnet",
+    "mint": "8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML",
+    "decimals": 9,
+    "total_supply": 50000000,
+    "website": "https://pactverity.com",
+    "logo": "https://pactverity.com/token/pactverity-token.png",
+    "metadata": "https://pactverity.com/token/metadata.json?v=20260828",
+    "pool": "LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt"
+  },
+  "official_channels": {
+    "telegram": "https://t.me/PactVerityCommunity",
+    "reddit": "https://www.reddit.com/user/PactVerityHQ/",
+    "github": "https://github.com/PactVerityHQ",
+    "youtube": "https://www.youtube.com/@PactVerityHQ",
+    "product_hunt": "https://www.producthunt.com/products/pactverity"
+  },
+  "authorities": {
+    "mint_authority": null,
+    "freeze_authority": null,
+    "metadata_mutable": true,
+    "metadata_update_authority": "6bEMS52m1Ue4wb3feKx8b8hSnvijracVN2ad1tA5mpck"
+  },
+  "market": {
+    "dex": "Raydium CPMM",
+    "pair_url": "https://dexscreener.com/solana/LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt",
+    "gecko_terminal_url": "https://www.geckoterminal.com/solana/pools/LmDnj8NzU5LF5wrXGRXyU8f6wj6vhZc64UfD86Zkwpt",
+    "market_status": "https://pactverity.com/api/v1/market-status",
+    "trust_status": "https://pactverity.com/api/v1/token-trust"
+  },
+  "profile_register": [
+    { "profile": "Official website metadata", "status": "canonical_source", "identity": "PactVerity / PVTY" },
+    { "profile": "DexScreener", "status": "live_aligned", "identity": "PactVerity / PVTY" },
+    { "profile": "GeckoTerminal", "status": "live_aligned", "identity": "PactVerity / PVTY" },
+    { "profile": "Jupiter", "status": "legacy_metadata_observed", "identity": "PactLayer / PACT", "action": "request index refresh using this dossier" },
+    { "profile": "Rugcheck", "status": "legacy_file_cache_observed", "identity": "on-chain PactVerity / PVTY; cached file PactLayer / PACT", "action": "allow or request cache refresh" },
+    { "profile": "CoinGecko", "status": "public_listing_not_confirmed", "action": "do not claim a listing until a public coin page exists" },
+    { "profile": "CoinMarketCap", "status": "public_listing_not_confirmed", "action": "do not claim a listing until a public coin page exists" },
+    { "profile": "Phantom", "status": "verification_not_confirmed", "action": "allow automated reclassification after upstream identity sources align" }
+  ],
+  "risk_disclosures": [
+    "Initial liquidity is founder-funded and shallow.",
+    "The LP position is held by the disclosed 2-of-3 Liquidity Squads vault and is not burned or time-locked.",
+    "Top-holder concentration is high because disclosed treasury, vesting and liquidity accounts hold most of the fixed supply.",
+    "No price, liquidity, exit capacity, exchange listing, return or future value is guaranteed.",
+    "The Proof Engine and Receipt API do not establish token demand, customers, revenue or adoption."
+  ]
+}

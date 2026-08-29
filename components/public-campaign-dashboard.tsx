@@ -27,7 +27,7 @@ export function PublicCampaignDashboard() {
       <article className="campaign-dashboard-lead"><span>Live market route</span><strong>{routeLabel}</strong><p>{market?.note ?? "Requesting a fresh read-only route check."}</p><small>{market?.checkedAt ? `Checked ${new Date(market.checkedAt).toLocaleString("en-GB")}` : "Live check pending"}</small></article>
       <article><span>Proof Engine</span><strong>V1 LIVE</strong><p>Public deterministic evidence evaluation and receipt export.</p></article>
       <article><span>Receipt API</span><strong>BETA LIVE</strong><p>Public creation, verification, OpenAPI and known-answer health surfaces.</p></article>
-      <article><span>Actual service / escrow volume</span><strong>$0</strong><p>No deployed custody or settlement program; simulation is not customer activity.</p></article>
+      <article><span>Public evidence register</span><strong>OPEN</strong><p>Challenge submissions remain unverified until their public evidence is independently reproduced.</p></article>
       <article><span>PVTY supply</span><strong>50,000,000</strong><p>Fixed Solana supply; mint and freeze authorities removed.</p></article>
       <article><span>Independent audit</span><strong>PENDING</strong><p>Internal testing and health checks are not an external security audit.</p></article>
     </div>
