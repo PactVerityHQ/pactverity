@@ -1,7 +1,7 @@
 # PactVerity receipt verification action
 
 ```yaml
-- uses: PactVerityHQ/pactverity/.github/actions/pactverity-verify@main
+- uses: PactVerityHQ/pactverity/.github/actions/pactverity-verify@sites-release-20260829
   with:
     receipt-path: pactverity-receipt.json
 ```

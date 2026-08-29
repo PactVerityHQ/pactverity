@@ -74,10 +74,10 @@ export default function DevelopersPage() {
           <article className="content-card"><div className="card-kicker"><span>MCP</span><span>v0.1.0</span></div><h3>Local stdio server</h3><p>Four MCP tools for health, receipt creation, receipt verification and public-summary lookup.</p><a className="text-link" href="/media/pactverity-mcp-server-0.1.0.tgz" download>Download MCP artifact <span aria-hidden="true">↓</span></a></article>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 28 }}>
-          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/main/sdk/javascript" target="_blank" rel="noopener noreferrer">JavaScript source <span aria-hidden="true">↗</span></a>
-          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/main/sdk/python" target="_blank" rel="noopener noreferrer">Python source <span aria-hidden="true">↗</span></a>
-          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/main/.github/actions/pactverity-verify" target="_blank" rel="noopener noreferrer">GitHub Action <span aria-hidden="true">↗</span></a>
-          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/main/mcp/pactverity-mcp" target="_blank" rel="noopener noreferrer">MCP source <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/sites-release-20260829/sdk/javascript" target="_blank" rel="noopener noreferrer">JavaScript source <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/sites-release-20260829/sdk/python" target="_blank" rel="noopener noreferrer">Python source <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/sites-release-20260829/.github/actions/pactverity-verify" target="_blank" rel="noopener noreferrer">GitHub Action <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="https://github.com/PactVerityHQ/pactverity/tree/sites-release-20260829/mcp/pactverity-mcp" target="_blank" rel="noopener noreferrer">MCP source <span aria-hidden="true">↗</span></a>
           <a className="text-link" href="/media/developer-release-v0.1.0.json">Release checksums <span aria-hidden="true">→</span></a>
         </div>
       </section>
