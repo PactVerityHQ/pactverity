@@ -14,6 +14,8 @@ PactVerity turns caller-supplied service evidence into deterministic, portable a
 - OpenAPI 3.1 specification: https://pactverity.com/specs/pactverity-openapi-v1.json
 - Receipt schema: https://pactverity.com/specs/pactverity-assurance-receipt-v1.schema.json
 - System status: https://pactverity.com/technology
+- PVTY market status and non-custodial Jupiter swap: https://pactverity.com/buy
+- Token allocation, vesting and liquidity proof: https://pactverity.com/token-allocation
 - Project updates: https://pactverity.com/updates
 
 ## Quick start
@@ -41,7 +43,7 @@ The public benchmark contains three first-party known-answer scenarios. The veri
 
 ## Evidence boundary
 
-Proof Engine v1 and the Receipt API beta are operational. Simulations are demonstrations, not evidence of customers, revenue, escrow volume or funds secured. Planned Solana custody, settlement and dispute programs are not deployed. Market availability for PVTY depends on independent liquidity and must be checked separately.
+Proof Engine v1 and the Receipt API beta are operational. Simulations are demonstrations, not evidence of customers, revenue, escrow volume or funds secured. Planned Solana custody, settlement and dispute programs are not deployed. PactVerity does not operate an issuer-run token sale. Public PVTY swaps use supported independent DEXs and wallets when a live route is available; verify the route, mint, liquidity and price impact at https://pactverity.com/buy.
 
 ## PVTY token identity
 
@@ -49,7 +51,7 @@ Canonical Solana mint:
 
 `8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML`
 
-Exactly 50,000,000 PVTY exist. Mint and freeze authorities are removed. Verify current facts at https://pactverity.com/token.
+Exactly 50,000,000 PVTY exist. Mint and freeze authorities are removed. Verify current facts at https://pactverity.com/token and the published allocation controls at https://pactverity.com/token-allocation.
 
 ## Security and responsible disclosure
 
@@ -57,11 +59,10 @@ Review the public security materials at https://pactverity.com/security. Send re
 
 ## Official channels
 
-- X: https://x.com/PactVerityHQ
-- Instagram: https://www.instagram.com/pactverityhq/
-- Facebook: https://www.facebook.com/profile.php?id=61593334054073
+- X: https://x.com/PVTYOfficial
 - YouTube: https://www.youtube.com/@PactVerityHQ
 - Telegram: https://t.me/PactVerityCommunity
 - Reddit: https://www.reddit.com/user/PactVerityHQ/
+- GitHub: https://github.com/PactVerityHQ
 
 This repository is the official public developer reference for PactVerity. Additional examples and versioned specifications will be published here as they are released.
