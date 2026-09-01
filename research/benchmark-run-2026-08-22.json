@@ -1,0 +1,33 @@
+{
+  "schema": "pactverity.benchmark-run.v1",
+  "benchmarkVersion": "0.1",
+  "executedAt": "2026-08-22T05:51:19.811Z",
+  "target": "https://pactverity.com",
+  "runner": "benchmark/run.mjs",
+  "operator": "PactVerity first-party reference run",
+  "result": "pass",
+  "passed": 3,
+  "total": 3,
+  "scenarios": [
+    {
+      "id": "healthy-agent-response",
+      "expectedOutcome": "pass",
+      "payloadHash": "41edf851a574e72b8bf8443ef0a1969b327ca3e32d2e4401c459eaeef451d0d5"
+    },
+    {
+      "id": "latency-threshold-breach",
+      "expectedOutcome": "fail",
+      "payloadHash": "acdb75d46051f3c808b4326147bd8234784cf93c670519e2d58d76fee5405cc6"
+    },
+    {
+      "id": "output-integrity-mismatch",
+      "expectedOutcome": "fail",
+      "payloadHash": "32bb2c9c7fd5775a6e5295f853398ae0158edc4dab3c6cc689eaf99010fcb15d"
+    }
+  ],
+  "limitations": [
+    "This is a first-party reference run, not an independent benchmark.",
+    "The benchmark tests deterministic handling of supplied observations, not whether those observations are true.",
+    "The result does not establish customers, production adoption, audit assurance, settlement or token value."
+  ]
+}

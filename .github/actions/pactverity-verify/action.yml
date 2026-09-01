@@ -1,0 +1,22 @@
+name: Verify PactVerity receipt
+description: Recheck a PactVerity receipt through the public deterministic Receipt API beta.
+inputs:
+  receipt-path:
+    description: Path to the complete PactVerity receipt JSON file.
+    required: true
+  base-url:
+    description: Compatible PactVerity API origin.
+    required: false
+    default: https://pactverity.com
+runs:
+  using: composite
+  steps:
+    - name: Verify receipt
+      shell: bash
+      env:
+        PACTVERITY_BASE_URL: ${{ inputs.base-url }}
+        PACTVERITY_RECEIPT_PATH: ${{ inputs.receipt-path }}
+      run: node "$GITHUB_ACTION_PATH/verify.mjs"
+branding:
+  icon: check-circle
+  color: blue

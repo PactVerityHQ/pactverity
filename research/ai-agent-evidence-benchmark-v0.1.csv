@@ -1,0 +1,4 @@
+scenario_id,expected_outcome,max_latency_ms,min_uptime_bps,max_freshness_seconds,measured_latency_ms,uptime_bps,freshness_seconds,expected_output_sha256,observed_output_sha256
+healthy-agent-response,pass,900,9950,120,642,9988,42,,
+latency-threshold-breach,fail,500,9900,180,781,9975,66,,
+output-integrity-mismatch,fail,1000,9900,300,410,9990,14,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb

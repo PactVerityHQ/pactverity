@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you reproduce or discuss the PactVerity benchmark, cite this project and disclose modifications."
+title: "PactVerity AI Agent Evidence Benchmark"
+type: dataset
+version: "0.1"
+date-released: 2026-08-21
+authors:
+  - name: "PactVerity"
+url: "https://pactverity.com/research"
+repository-code: "https://github.com/PactVerityHQ/pactverity"
+license: CC-BY-4.0
+keywords:
+  - AI agent verification
+  - deterministic receipts
+  - API SLA verification
+  - evidence benchmark

@@ -1,68 +1,66 @@
 # PactVerity
 
-**Evidence verification for APIs, AI agents and measurable digital services.**
+PactVerity is a public evidence-verification project for APIs, AI agents and measurable digital services. The repository contains the operational Proof Engine v1, Receipt API beta, portable receipt schema, reference SDK previews and reproducible AI-agent evidence benchmark.
 
-PactVerity turns caller-supplied service evidence into deterministic, portable assurance receipts. The public MVP includes Proof Engine v1, a bounded Receipt API beta, independent receipt rechecking and a reproducible scenario simulator.
+## Current scope
 
-- Website: https://pactverity.com
-- Proof Engine: https://pactverity.com/proof-engine
-- Developer documentation: https://pactverity.com/developers
-- Public benchmark: https://pactverity.com/benchmark
-- Benchmark methodology: https://pactverity.com/insights/ai-agent-evidence-benchmark-2026
-- Integration challenge: https://pactverity.com/build
-- Design-partner programme: https://pactverity.com/partners
-- OpenAPI 3.1 specification: https://pactverity.com/specs/pactverity-openapi-v1.json
-- Receipt schema: https://pactverity.com/specs/pactverity-assurance-receipt-v1.schema.json
-- System status: https://pactverity.com/technology
-- PVTY market status and non-custodial Jupiter swap: https://pactverity.com/buy
-- Token allocation, vesting and liquidity proof: https://pactverity.com/token-allocation
-- Project updates: https://pactverity.com/updates
+Working and publicly inspectable:
 
-## Quick start
+- deterministic receipt creation and verification;
+- tamper detection and receipt hash commitments;
+- optional Solana-format Ed25519 signature verification;
+- public health, market-status and receipt-activity endpoints;
+- JavaScript and Python reference clients;
+- three known-answer benchmark scenarios.
 
-Check the public API health endpoint:
+Not claimed as deployed or verified:
 
-```bash
-curl https://pactverity.com/api/v1/health
-```
+- custody, escrow, settlement or collateral programs;
+- independently observed service measurements;
+- completed independent security audit;
+- verified third-party integrations, customers or revenue;
+- guaranteed token liquidity, execution, price or value.
 
-Inspect the API descriptor:
+## Run locally
+
+Requirements: Node.js 24 or later and pnpm.
 
 ```bash
-curl https://pactverity.com/api/v1
+pnpm install
+pnpm test
 ```
 
-## Public evaluation paths
+The test suite builds the deployable application and exercises receipt construction, tamper detection, request boundaries, rendering, token invariants and public API behaviour.
 
-The public benchmark contains three first-party known-answer scenarios. The verified external-run register starts at zero. Design-partner enquiries, builder applications and selected pilots are not presented as completed integrations, customers or endorsements.
+## Reproduce the public benchmark
 
-- Reproduce the benchmark: https://pactverity.com/benchmark
-- Propose a reference integration: https://pactverity.com/build
-- Propose a bounded 30-day pilot: https://pactverity.com/partners
-- Review the verification gates: https://pactverity.com/integrations
+```bash
+node benchmark/run.mjs
+node benchmark/run.mjs --execute
+node benchmark/run.mjs --execute --json
+```
+
+The default command is a non-networked inventory. `--execute` submits three labelled test receipts to the configured Receipt API. The JSON mode records runtime details, source hashes, check results and receipt digests for public review.
+
+See [benchmark/README.md](benchmark/README.md) for disclosure and submission requirements.
+
+## Developer resources
+
+- [JavaScript reference SDK](sdk/javascript/README.md)
+- [Python reference SDK](sdk/python/README.md)
+- [Runnable examples](examples)
+- [Integration evidence checklist](docs/integration-evidence-checklist.md)
+- [Case-study template](docs/case-study-template.md)
+- [Independent review scope](public/media/pactverity-independent-review-scope-v0.1.md)
+- [Public security status](https://pactverity.com/security)
+- [Live evidence observatory](https://pactverity.com/observatory)
+
+## Contributing and review
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing an integration or benchmark result. Security reports follow [SECURITY.md](SECURITY.md). Public benchmark reproduction and integration proposals should use the repository issue templates.
 
 ## Evidence boundary
 
-Proof Engine v1 and the Receipt API beta are operational. Simulations are demonstrations, not evidence of customers, revenue, escrow volume or funds secured. Planned Solana custody, settlement and dispute programs are not deployed. PactVerity does not operate an issuer-run token sale. Public PVTY swaps use supported independent DEXs and wallets when a live route is available; verify the route, mint, liquidity and price impact at https://pactverity.com/buy.
+PactVerity evaluates explicitly supplied evidence against explicit rules. A valid receipt proves how the supplied inputs were processed and whether the receipt remains intact. It does not prove that an observation was collected independently or that an underlying real-world claim is true.
 
-## PVTY token identity
-
-Canonical Solana mint:
-
-`8a9P2My6dUhKYJacztYv6bSjKJ1XZwTYY3qz5VwgcGML`
-
-Exactly 50,000,000 PVTY exist. Mint and freeze authorities are removed. Verify current facts at https://pactverity.com/token and the published allocation controls at https://pactverity.com/token-allocation.
-
-## Security and responsible disclosure
-
-Review the public security materials at https://pactverity.com/security. Send reproducible security reports to contact@pactverity.com. Never send passwords, private keys, recovery phrases or personal customer data.
-
-## Official channels
-
-- X: https://x.com/PVTYOfficial
-- YouTube: https://www.youtube.com/@PactVerityHQ
-- Telegram: https://t.me/PactVerityCommunity
-- Reddit: https://www.reddit.com/user/PactVerityHQ/
-- GitHub: https://github.com/PactVerityHQ
-
-This repository is the official public developer reference for PactVerity. Additional examples and versioned specifications will be published here as they are released.
+Official project information: [pactverity.com](https://pactverity.com) · [X: @PVTYOfficial](https://x.com/PVTYOfficial)

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pactverity"
+version = "0.1.0"
+description = "Reference client for the PactVerity Receipt API beta"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pactverity = "pactverity.cli:main"
+
+[project.urls]
+Homepage = "https://pactverity.com/developers"
+Documentation = "https://pactverity.com/developers"
+Repository = "https://github.com/PactVerityHQ/pactverity"
+Issues = "https://github.com/PactVerityHQ/pactverity/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

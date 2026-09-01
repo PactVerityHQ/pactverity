@@ -1,0 +1,49 @@
+name: Benchmark reproduction
+description: Submit a reproducible PactVerity benchmark result for public review.
+title: "[Benchmark reproduction] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, wallet secrets, private customer data or undisclosed vulnerability details."
+  - type: input
+    id: source_revision
+    attributes:
+      label: Source revision
+      description: Commit or immutable source reference used for the run.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, architecture and Node.js version.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command
+      description: Include environment variables except secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Complete JSON output or public link
+    validations:
+      required: true
+  - type: textarea
+    id: relationship
+    attributes:
+      label: Identity and relationship disclosure
+      description: Identify the operator and disclose any material relationship to PactVerity.
+    validations:
+      required: true
+  - type: textarea
+    id: deviations
+    attributes:
+      label: Modifications, failures and deviations
+      description: State none when the published runner and fixtures were unmodified.
+    validations:
+      required: true

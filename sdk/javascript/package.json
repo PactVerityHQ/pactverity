@@ -1,0 +1,25 @@
+{
+  "name": "@pactverity/sdk",
+  "version": "0.1.0",
+  "description": "Zero-dependency reference client for the PactVerity Receipt API beta",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "types": "./index.d.ts",
+  "bin": {
+    "pactverity": "./cli.mjs"
+  },
+  "files": ["index.mjs", "index.d.ts", "cli.mjs", "README.md", "LICENSE"],
+  "license": "MIT",
+  "keywords": ["pactverity", "ai-agent", "verification", "receipt", "sla", "evidence"],
+  "homepage": "https://pactverity.com/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/PactVerityHQ/pactverity.git", "directory": "sdk/javascript" },
+  "publishConfig": { "access": "public", "provenance": true },
+  "engines": {
+    "node": ">=20"
+  }
+}
